@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --bg:#0A0E1C; --ink:#F4F1EA; --muted:#A9ADC2; --line:rgba(255,255,255,.14);
+    --coral:#FF7A59; --teal:#3FD1C1; --sun:#FFC857; --violet:#8C7BFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+  body{font-family:'Inter Display','Inter',sans-serif;color:var(--ink)}
+  #bg{position:absolute;inset:-200px;background:
+      radial-gradient(1200px 900px at 30% 20%, #1B2142 0%, transparent 60%),
+      radial-gradient(1000px 1000px at 80% 85%, #2A1830 0%, transparent 60%), var(--bg)}
+  #dots{position:absolute;left:-100px;top:-200px;width:1280px;height:2600px;
+      background-image:radial-gradient(rgba(255,255,255,.10) 2px, transparent 2.5px);background-size:48px 48px}
+  .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+  #cam{position:absolute;inset:0;transform-origin:540px 1000px}
+  .abs{position:absolute}
+  /* titles */
+  .tblock{position:absolute;left:70px;top:220px;width:940px}
+  .chip{display:inline-block;font-family:Inter;font-weight:700;font-size:34px;letter-spacing:.08em;
+        padding:8px 20px;border-radius:40px;background:var(--coral);color:#140C0A}
+  .title{font-weight:800;font-size:104px;line-height:1.02;letter-spacing:-.02em;margin-top:22px}
+  .sub{font-family:Inter;font-weight:500;font-size:46px;color:var(--muted);margin-top:26px}
+  .ch{display:inline-block;white-space:pre}
+  /* frame */
+  #frame{position:absolute;border:2px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+         box-shadow:0 40px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12)}
+  .blk{position:absolute;overflow:hidden}
+  .layer{position:absolute;inset:0}
+  .ltxt{font-family:Inter;font-weight:600;font-size:34px;color:#141826;display:flex;align-items:center;padding-left:24px;white-space:nowrap}
+  .hdr{font-family:Inter;font-weight:700;font-size:28px;letter-spacing:.14em;color:var(--muted)}
+  .tag{position:absolute;font-family:Inter;font-weight:700;font-size:28px;padding:6px 16px;border-radius:24px;background:var(--sun);color:#1A1405;white-space:nowrap}
+  .pill{position:absolute;font-family:Inter;font-weight:600;font-size:34px;padding:12px 26px;border-radius:40px;
+        border:2px solid var(--line);background:rgba(255,255,255,.06);white-space:nowrap}
+  .mono{font-family:'DejaVu Sans Mono',monospace}
+  #grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.10;pointer-events:none}
+  #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%, transparent 55%, rgba(0,0,0,.55) 100%);pointer-events:none}
+</style>
+</head>
+<body>
+<div id="bg"><div id="dots"></div>
+  <div class="orb" id="orb1" style="width:520px;height:520px;background:#FF7A59;left:-120px;top:300px;opacity:.22"></div>
+  <div class="orb" id="orb2" style="width:600px;height:600px;background:#3FD1C1;left:640px;top:1300px;opacity:.16"></div>
+  <div class="orb" id="orb3" style="width:420px;height:420px;background:#8C7BFF;left:700px;top:120px;opacity:.20"></div>
+</div>
+
+<div id="cam">
+  <!-- frame + its inner decorations -->
+  <div id="frame">
+    <div id="hookQ" class="abs" style="inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:260px;color:rgba(255,255,255,.14)">?</div>
+    <div id="hdr1" class="hdr abs" style="left:40px;top:34px">СЦЕНАРИЙ.txt</div>
+    <div id="hdr2" class="hdr abs" style="left:40px;top:34px">КАДРЛАР</div>
+    <div id="hdr3" class="hdr abs" style="left:40px;top:34px">ТАЙМЛАЙН <span id="tc" class="mono" style="color:var(--teal);margin-left:16px">00:00:00</span></div>
+    <div id="hdr4" class="hdr abs" style="left:40px;top:34px">ДИАГРАММА <span style="color:var(--sun);margin-left:14px;letter-spacing:.04em">· мысал деректер</span></div>
+    <!-- final player -->
+    <div id="player" class="abs" style="inset:0">
+      <div id="pbtn" class="abs" style="left:50%;top:50%;width:150px;height:150px;margin:-95px 0 0 -75px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(255,122,89,.45)">
+        <svg width="62" height="62" viewBox="0 0 10 10"><path d="M2.6 1.4 L8.6 5 L2.6 8.6 Z" fill="#140C0A"/></svg>
+      </div>
+      <div class="abs" style="left:40px;right:40px;bottom:40px;height:10px;border-radius:5px;background:rgba(255,255,255,.15)">
+        <div id="pprog" style="height:100%;width:0;border-radius:5px;background:var(--coral)"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- stage-level decorations (absolute in 1080x1920 coords) -->
+  <svg id="wave" class="abs" style="left:120px;top:1040px" width="840" height="80"></svg>
+  <div id="ruler" class="abs" style="left:120px;top:862px;width:840px;height:20px"></div>
+  <div id="scan" class="abs" style="top:850px;width:6px;height:460px;background:var(--teal);box-shadow:0 0 30px 8px rgba(63,209,193,.6);border-radius:3px"></div>
+  <div id="cutline" class="abs" style="top:885px;width:0;height:140px;border-left:4px dashed var(--coral)"></div>
+  <div id="phead" class="abs" style="top:880px;width:4px;height:250px;background:var(--ink)">
+    <div style="position:absolute;left:-14px;top:-18px;width:32px;height:22px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)"></div>
+  </div>
+  <svg id="lineChart" class="abs" style="left:0;top:0" width="1080" height="1920"><polyline id="poly" fill="none" stroke="#FFC857" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+
+  <div id="blocks"></div>
+  <div id="tags"></div>
+
+  <div id="pill2" class="pill" style="left:540px;top:1316px">6 кадр <span style="color:var(--teal)">→</span> 1 сипаттама</div>
+  <div id="chips3"></div>
+  <div id="code3" class="pill mono" style="left:120px;top:1272px;font-size:30px;font-weight:400;border-color:rgba(63,209,193,.5);color:var(--teal)"></div>
+  <div id="pill5" class="pill" style="left:540px;top:1384px">MP4 · 1080×1920 · <span style="color:var(--teal)">дайын ✓</span></div>
+
+  <!-- titles -->
+  <div id="titles"></div>
+
+  <!-- progress -->
+  <div id="prog" class="abs" style="left:110px;top:1500px;width:860px;height:40px"></div>
+</div>
+
+<canvas id="grain" width="540" height="960"></canvas>
+<div id="vig"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const oC=p=>1-Math.pow(1-p,3), iC=p=>p*p*p, ioC=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const oB=(p,s=1.4)=>1+(s+1)*Math.pow(p-1,3)+s*Math.pow(p-1,2);
+const oQ=p=>1-Math.pow(1-p,5);
+
+// scene boundaries (beats at 120 BPM)
+const B=[0,3.0,6.5,10.0,13.5,17.0,20.0];
+const sceneAt=t=>{for(let i=B.length-2;i>=0;i--) if(t>=B[i]) return i; return 0;};
+
+/* ---------- titles ---------- */
+const TITLES=[
+  {lines:['<a>Claude</a> видео','бойынша не','істей алады?'], size:116, top:250},
+  {chip:'01', lines:['Сценарий','жазады'], sub:'идеядан раскадровкаға дейін'},
+  {chip:'02', lines:['Кадрларды','талдайды'], sub:'әр кадрда не барын сипаттайды'},
+  {chip:'03', lines:['Кодпен','монтаждайды'], sub:'ffmpeg командаларын жазып, іске қосады'},
+  {chip:'04', lines:['Инфографика','жасайды'], sub:'HTML → MP4: бұл видео де солай жасалды'},
+  {kicker:'Claude өзі түсірмейді, бірақ —', lines:['Ойлайды.','Талдайды.','Жинайды.'], size:112, top:230},
+];
+const titleEls=[];
+function splitInto(el, html){
+  // supports <a>…</a> for accent
+  const parts=html.split(/(<a>.*?<\/a>)/);
+  for(const part of parts){
+    const acc=part.startsWith('<a>'); const txt=acc?part.slice(3,-4):part;
+    for(const c of txt){const s=document.createElement('span');s.className='ch';s.textContent=c;if(acc)s.style.color='var(--coral)';el.appendChild(s);}
+  }
+}
+TITLES.forEach((T,i)=>{
+  const b=document.createElement('div');b.className='tblock';b.style.top=(T.top||220)+'px';
+  const o={el:b,chip:null,lines:[],sub:null,kicker:null};
+  if(T.chip){const c=document.createElement('div');c.className='chip';c.textContent=T.chip;b.appendChild(c);o.chip=c;}
+  if(T.kicker){const k=document.createElement('div');k.className='sub';k.style.cssText='margin:0 0 18px;color:var(--teal);font-weight:600';k.textContent=T.kicker;b.appendChild(k);o.kicker=k;}
+  T.lines.forEach((ln,j)=>{const d=document.createElement('div');d.className='title';if(T.size)d.style.fontSize=T.size+'px';if(j>0||T.kicker)d.style.marginTop=(j>0?'0':'0');splitInto(d,ln);b.appendChild(d);o.lines.push(d);});
+  if(T.sub){const s=document.createElement('div');s.className='sub';s.textContent=T.sub;b.appendChild(s);o.sub=s;}
+  $('titles').appendChild(b);titleEls.push(o);
+});
+
+function animTitle(i,t){
+  const o=titleEls[i], a=B[i], e=B[i+1], last=i===TITLES.length-1;
+  const vis=t>=a-0.05 && t<e;
+  o.el.style.display=vis?'block':'none'; if(!vis) return;
+  const exitP=last?0:seg(t,e-0.32,e-0.02);
+  const inStart=a+(i===0?-0.08:0.12);
+  // chip / kicker
+  for(const c of [o.chip,o.kicker]) if(c){const p=oC(seg(t,inStart,inStart+0.45));
+    c.style.opacity=p*(1-exitP); c.style.transform=`translateX(${(1-p)*-60}px)`;}
+  let k=0;
+  o.lines.forEach((ln,j)=>{
+    const chars=ln.querySelectorAll('.ch');
+    chars.forEach((ch,ci)=>{
+      let st, dur=0.5, tx=0,ty=0,sc=1,op,bl;
+      if(last){ // final words slam on beats
+        st=17.45+j*0.5+ci*0.012; const p=seg(t,st,st+0.32);
+        sc=lerp(1.9,1,oB(p,1.2)); op=clamp(p*3); bl=(1-p)*10; ty=0;
+        ch.style.transform=`scale(${sc})`; ch.style.opacity=op; ch.style.filter=`blur(${bl}px)`; return;
+      }
+      st=inStart+0.08+k*0.024; k++;
+      const p=oC(seg(t,st,st+dur));
+      const dir=i%3; // vary entry
+      if(i===0){ty=(1-oB(seg(t,st,st+0.6),1.2))*-120;} // drop from above
+      else if(dir===1){ty=(1-p)*70;}
+      else if(dir===2){tx=(1-p)*90;}
+      else {sc=lerp(0.4,1,p);}
+      const q=iC(seg(t,e-0.34+ci*0.006+j*0.03,e-0.06+ci*0.006+j*0.03));
+      ty+= -60*q;
+      op=Math.min(clamp(seg(t,st,st+0.3)),1-q); bl=(1-p)*8+q*6;
+      ch.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`; ch.style.opacity=op; ch.style.filter=`blur(${bl.toFixed(2)}px)`;
+    });
+  });
+  if(o.sub){const st=inStart+0.55,p=oC(seg(t,st,st+0.5));o.sub.style.opacity=p*(1-exitP);o.sub.style.transform=`translateY(${(1-p)*24-exitP*30}px)`;}
+}
+
+/* ---------- frame ---------- */
+const F=[[540,1080,860,484,36],[540,1085,780,760,28],[540,1080,880,600,32],[540,1080,900,600,32],[540,1080,880,640,32],[540,1110,860,484,36]];
+function frameAt(t){
+  let s=sceneAt(t), cur=F[s];
+  // morph window around next boundary
+  for(let i=1;i<F.length;i++){const p=ioC(seg(t,B[i]-0.3,B[i]+0.4)); if(p>0&&p<1){return F[i-1].map((v,k)=>lerp(v,F[i][k],p));} if(t>=B[i]+0.4) cur=F[i];}
+  return cur;
+}
+
+/* ---------- blocks (the through-line) ---------- */
+const LINES=['КАДР 1 — таң, дала','Жылқылар шабады','КАДР 2 — ауыл, түтін','Әже шай құяды','КАДР 3 — титр','«Ұлы дала»'];
+const THUMB_BG=[
+ 'linear-gradient(#F7B267 0%,#F4845F 55%,#3A2E39 56%,#2B2233 100%)',
+ 'linear-gradient(#8EC5FC 0%,#E0C3FC 55%,#5B4B3A 56%,#3B2F25 100%)',
+ 'linear-gradient(#FFD6A5 0%,#F9A87A 50%,#6B705C 51%,#3F4238 100%)',
+ 'linear-gradient(#2C3E6B 0%,#4F5D99 55%,#C68B59 56%,#7A4E2D 100%)',
+ 'linear-gradient(#141826 0%,#141826 100%)',
+ 'linear-gradient(#FFB4A2 0%,#E5989B 52%,#6D6875 53%,#3E3A4A 100%)'];
+const CLIPC=['#FF7A59','#3FD1C1','#8C7BFF','#FFC857','#FF7A59','#3FD1C1'];
+const blocks=[];
+for(let i=0;i<6;i++){
+  const b=document.createElement('div');b.className='blk';
+  b.innerHTML=`<div class="layer thumb" style="background:${THUMB_BG[i]}">
+     ${i===4?'<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:38px;color:#F4F1EA">ҰЛЫ ДАЛА</div>':''}
+     ${i===1||i===3?`<div style="position:absolute;left:${i===1?60:150}px;bottom:52px;width:34px;height:${i===1?30:56}px;border-radius:12px 12px 4px 4px;background:#20160F"></div>`:''}
+     </div>
+     <div class="layer clip" style="background:${CLIPC[i]};"><div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 22px)"></div></div>
+     <div class="layer line" style="background:#F4F1EA"><div class="ltxt layer">${LINES[i]}</div></div>`;
+  const val=document.createElement('div');val.className='abs';val.style.cssText='font-family:Inter;font-weight:800;font-size:36px;text-align:center;width:120px';
+  $('blocks').appendChild(b);$('blocks').appendChild(val);
+  blocks.push({b,val,thumb:b.querySelector('.thumb'),clip:b.querySelector('.clip'),line:b.querySelector('.line'),txt:b.querySelector('.ltxt')});
+}
+const LW=[620,520,640,470,560,400];
+const L1=i=>[190,800+i*100,LW[i],64,12];
+const L2=i=>{const c=i%3,r=Math.floor(i/3);return [132+c*(256+24),868+r*(200+24),256,200,18];};
+const CW=[130,100,150,90,120,110];
+function L3(i,t){ // timeline clips; gaps close at ~11.3
+  const g=lerp(24,6,ioC(seg(t,11.25,11.6)));
+  let x=120; for(let k=0;k<i;k++) x+=CW[k]+g;
+  return [x,905,CW[i],110,12];
+}
+const BH=[170,240,210,320,280,400];
+function L4(i,t){const x=162+i*(96+36);const g=oB(seg(t,13.95+i*0.09,14.55+i*0.09),1.3);const h=lerp(40,BH[i],g);return [x,1320-h,96,h,12];}
+const L5=i=>[540-20+(i-2.5)*8,1110-20,40,40,20];
+const L0=i=>[540-10,1080-10,20,20,10];
+const LAY=[L0,L1,L2,L3,L4,L5];
+function blockRect(i,t){
+  const s=sceneAt(t);
+  for(let k=1;k<LAY.length;k++){
+    const st=B[k]-0.35+i*0.04, en=B[k]+0.45+i*0.04, p=seg(t,st,en);
+    if(t<en && t>=st){const a=LAY[k-1](i,t), b=LAY[k](i,t), e=ioC(p);return {r:a.map((v,j)=>lerp(v,b[j],e)),k,p:e,blur:Math.sin(Math.PI*e)*3};}
+  }
+  // after a boundary window, pick the scene whose window has finished
+  let k=0; for(let j=1;j<B.length-1;j++) if(t>=B[j]+0.45+i*0.04) k=j; else if(t>=B[j]-0.35+i*0.04) k=j;
+  return {r:LAY[k](i,t),k,p:1,blur:0};
+}
+// which skin per layout index
+const SKIN=['line','line','thumb','clip','clip','clip'];
+function animBlocks(t){
+  blocks.forEach((o,i)=>{
+    const {r,k,p,blur}=blockRect(i,t);
+    const [x,y,w,h,rad]=r;
+    Object.assign(o.b.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',borderRadius:rad+'px',filter:`blur(${blur.toFixed(2)}px)`});
+    // skins: cross-fade between previous & current layout skin during morph
+    const cur=SKIN[k], prev=SKIN[Math.max(0,k-1)];
+    for(const nm of ['line','thumb','clip']){
+      let op=(nm===cur?p:0)+(nm===prev&&prev!==cur?1-p:0); if(prev===cur&&nm===cur) op=1;
+      o[nm].style.opacity=op;
+    }
+    // visibility: hidden in hook, typed in S1, vanish in S5
+    let vis=1;
+    if(t<B[1]-0.35) vis=0;
+    // script typing reveal (S1): clip-path on line text width
+    if(t>=B[1]-0.35 && t<B[2]-0.35){
+      const st=3.25+i*0.34; const rv=oC(seg(t,st,st+0.4));
+      o.b.style.clipPath=`inset(0 ${(1-rv)*100}% 0 0 round ${rad}px)`;
+    } else o.b.style.clipPath='none';
+    if(t>=B[5]-0.35){vis=1-seg(t,B[5]+0.1+i*0.04,B[5]+0.45+i*0.04);}
+    o.b.style.opacity=vis;
+    o.b.style.display=vis<=0.001?'none':'block';
+    // scanned highlight in S2
+    const sc=scanX(t); const cx=x+w/2;
+    o.b.style.boxShadow=(k===2&&p>=1&&sc>cx&&t<B[3]-0.35)?'0 0 0 5px var(--teal)':'none';
+    // bar values S4
+    const vp=seg(t,14.35+i*0.09,14.7+i*0.09)*(1-seg(t,B[5]-0.4,B[5]-0.1));
+    o.val.style.left=(x+w/2-60)+'px';o.val.style.top=(y-52)+'px';o.val.style.opacity=(k===4?vp:0);
+    o.val.textContent=Math.round(BH[i]/10*seg(t,14.0+i*0.09,14.7+i*0.09));
+  });
+}
+
+/* ---------- scene 2 scan + tags ---------- */
+const scanX=t=>lerp(110,970,ioC(seg(t,7.15,8.75)));
+const TAGS=['дала','жылқы','ауыл','адам','мәтін','кеш'];
+const tagEls=TAGS.map(s=>{const d=document.createElement('div');d.className='tag';d.textContent=s;$('tags').appendChild(d);return d;});
+function animS2(t){
+  const on=t>B[2]-0.1&&t<B[3]+0.1;
+  const sc=$('scan'); sc.style.display=(t>7.1&&t<8.85)?'block':'none'; sc.style.left=scanX(t)+'px';
+  sc.style.opacity=seg(t,7.1,7.25)*(1-seg(t,8.7,8.85));
+  tagEls.forEach((d,i)=>{const [x,y,w,h]=L2(i);const cx=x+w/2;
+    // pop when scanned
+    const ts=lerp(7.15,8.75, (ioC.inv?0:0)) ; // placeholder
+    const hit=scanTime(cx); const p=seg(t,hit,hit+0.35); const q=seg(t,B[3]-0.45,B[3]-0.2);
+    d.style.display=on?'block':'none';
+    d.style.left=(x+12)+'px'; d.style.top=(y+12)+'px';
+    d.style.opacity=clamp(p*3)*(1-q); d.style.transform=`scale(${oB(p,2)*(1-q*0.4)})`; d.style.transformOrigin='0 0';
+  });
+  const pp=oC(seg(t,8.9,9.3)), pq=seg(t,B[3]-0.45,B[3]-0.2);
+  const pl=$('pill2'); pl.style.opacity=pp*(1-pq); pl.style.transform=`translate(-50%,${(1-pp)*30}px)`;
+}
+// invert scan timing numerically (when scan line reaches x)
+function scanTime(x){let lo=7.15,hi=8.75;for(let n=0;n<30;n++){const m=(lo+hi)/2; if(scanX(m)<x) lo=m; else hi=m;}return lo;}
+
+/* ---------- scene 3 timeline ---------- */
+const CH3=[['кесу',10.75],['біріктіру',11.35],['формат: MP4',11.95]];
+const ch3=CH3.map(([s])=>{const d=document.createElement('div');d.className='pill';d.textContent=s;d.style.top='1160px';$('chips3').appendChild(d);return d;});
+const CODE='$ ffmpeg -ss 4 -to 9 -i in.mp4 out.mp4';
+(function(){ // waveform + ruler
+  let h='';for(let i=0;i<84;i++){const a=18+28*Math.abs(Math.sin(i*0.9)*Math.cos(i*0.31));h+=`<rect x="${i*10}" y="${40-a/2}" width="5" height="${a}" rx="2.5" fill="rgba(63,209,193,.55)"/>`;}
+  $('wave').innerHTML=h;
+  let r='';for(let i=0;i<=42;i++){r+=`<div style="position:absolute;left:${i*20}px;bottom:0;width:2px;height:${i%5?8:18}px;background:rgba(255,255,255,.3)"></div>`;}
+  $('ruler').innerHTML=r;
+})();
+function animS3(t){
+  const inP=oC(seg(t,10.05,10.45)), outP=seg(t,B[4]-0.45,B[4]-0.15), on=t>B[3]-0.2&&t<B[4];
+  for(const id of ['wave','ruler','phead']){$(id).style.display=on?'block':'none';$(id).style.opacity=inP*(1-outP);}
+  $('phead').style.left=lerp(120,930,seg(t,10.2,13.3))+'px';
+  // cut line on clip 2
+  const cp=seg(t,10.6,10.75), cq=seg(t,11.2,11.3);
+  const c=$('cutline'); c.style.display=on?'block':'none'; const r=L3(2,t);
+  c.style.left=(r[0]+r[2]*0.55)+'px'; c.style.opacity=cp*(1-cq); c.style.transform=`scaleY(${oB(cp)})`;
+  let x=120;
+  ch3.forEach((d,i)=>{const p=oC(seg(t,CH3[i][1],CH3[i][1]+0.35)); d.style.display=on?'block':'none';
+    d.style.left=x+'px'; x+= d.offsetWidth+16; d.style.opacity=p*(1-outP); d.style.transform=`translateY(${(1-p)*30}px)`;
+    if(i<2){const hl=seg(t,CH3[i][1],CH3[i][1]+0.2)*(1-seg(t,CH3[i+1][1],CH3[i+1][1]+0.2)); d.style.borderColor=hl>0.5?'var(--coral)':'var(--line)';}
+    else {const hl=seg(t,CH3[2][1],CH3[2][1]+0.2); d.style.borderColor=hl>0.5?'var(--coral)':'var(--line)';}
+  });
+  const cd=$('code3'); cd.style.display=on?'block':'none';
+  const n=Math.floor(CODE.length*seg(t,12.1,12.9)); cd.textContent=CODE.slice(0,Math.max(1,n))+((Math.floor(t*4)%2||n<CODE.length)?'▌':' ');
+  cd.style.opacity=oC(seg(t,12.0,12.2))*(1-outP);
+  const secs=Math.floor(lerp(0,24,seg(t,10.2,13.3)));$('tc').textContent='00:00:'+String(secs).padStart(2,'0');
+}
+/* ---------- scene 4 line chart ---------- */
+function animS4(t){
+  const on=t>13.9&&t<B[5]+0.2; const poly=$('poly'); $('lineChart').style.display=on?'block':'none';
+  const pts=BH.map((h,i)=>[162+i*132+48,1320-h-80]);
+  poly.setAttribute('points',pts.map(p=>p.join(',')).join(' '));
+  let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+  poly.style.strokeDasharray=L; poly.style.strokeDashoffset=L*(1-ioC(seg(t,14.8,15.8)));
+  poly.style.opacity=1-seg(t,B[5]-0.4,B[5]-0.1);
+}
+/* ---------- final ---------- */
+function animS5(t){
+  const pl=$('player'); const p=oB(seg(t,17.35,17.8),1.6); pl.style.display=t>17.2?'block':'none';
+  $('pbtn').style.transform=`scale(${p*(1+0.04*Math.sin((t-17.8)*6.28*1)*seg(t,17.8,18.2))})`;
+  $('pprog').style.width=(seg(t,17.6,20)*100)+'%';
+  const q=oC(seg(t,18.9,19.3)); const pi=$('pill5'); pi.style.opacity=q; pi.style.transform=`translate(-50%,${(1-q)*30}px)`;
+}
+/* ---------- frame-level ---------- */
+function animFrame(t){
+  let [cx,cy,w,h,r]=frameAt(t);
+  // hook drop with weight
+  const d=seg(t,0.35,1.0); let dy=lerp(-1300,0,oB(d,1.1)); let sq=1;
+  const land=seg(t,0.85,1.15); if(land>0&&land<1) sq=1-0.05*Math.sin(Math.PI*land);
+  const fr=$('frame');
+  Object.assign(fr.style,{left:(cx-w/2)+'px',top:(cy-h/2+dy)+'px',width:w+'px',height:h+'px',borderRadius:r+'px',transform:`scale(${1/sq*0.0+ (2-sq)},${sq})`,transformOrigin:'50% 100%'});
+  fr.style.opacity=t<0.35?0:1;
+  $('hookQ').style.opacity=clamp(seg(t,1.0,1.3))*(1-seg(t,2.6,2.95));
+  const hd=[null,[3.1,6.15],[6.6,9.65],[10.1,13.15],[13.6,16.7]];
+  for(let i=1;i<=4;i++){const [a,b]=hd[i];$('hdr'+i).style.opacity=oC(seg(t,a,a+0.3))*(1-seg(t,b,b+0.25));}
+}
+/* ---------- progress ---------- */
+const segs=[];for(let i=0;i<4;i++){const d=document.createElement('div');d.className='abs';d.style.cssText=`left:${i*220}px;top:14px;width:200px;height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden`;
+  d.innerHTML='<div style="height:100%;width:0;background:var(--coral)"></div>';$('prog').appendChild(d);segs.push(d.firstChild);}
+function animProg(t){$('prog').style.opacity=oC(seg(t,3.0,3.4));segs.forEach((s,i)=>{s.style.width=(seg(t,B[i+1],B[i+2])*100)+'%';});}
+/* ---------- camera / parallax ---------- */
+function animCam(t){
+  let push=0; for(let i=1;i<6;i++){push+=Math.exp(-Math.pow((t-B[i])/0.25,2));}
+  const s=1+0.012*Math.sin(t*0.5)+0.025*push - 0.03*(1-oC(seg(t,0,1.2)));
+  $('cam').style.transform=`perspective(1800px) rotateX(${(1.6*Math.sin(t*0.55)).toFixed(3)}deg) rotateY(${(2.2*Math.sin(t*0.42+1)).toFixed(3)}deg) scale(${s.toFixed(4)})`;
+  $('dots').style.transform=`translate(${-t*3}px,${-t*14}px)`;
+  $('orb1').style.transform=`translate(${Math.sin(t*0.3)*80}px,${-t*20}px)`;
+  $('orb2').style.transform=`translate(${Math.cos(t*0.25)*-90}px,${-t*30}px)`;
+  $('orb3').style.transform=`translate(${-t*12}px,${Math.sin(t*0.4)*60}px)`;
+}
+/* ---------- grain ---------- */
+const gctx=$('grain').getContext('2d'); const GR=[];
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+for(let n=0;n<6;n++){const im=gctx.createImageData(540,960);for(let i=0;i<im.data.length;i+=4){const v=rnd()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}GR.push(im);}
+
+window.render=function(t){
+  animCam(t); animFrame(t); animBlocks(t); animS2(t); animS3(t); animS4(t); animS5(t); animProg(t);
+  for(let i=0;i<TITLES.length;i++) animTitle(i,t);
+  gctx.putImageData(GR[Math.floor(t*30)%GR.length],0,0);
+};
+render(0);
+</script>
+</body>
+</html>
