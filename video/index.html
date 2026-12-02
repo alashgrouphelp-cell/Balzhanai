@@ -150,7 +150,7 @@ function animTitle(i,t){
     chars.forEach((ch,ci)=>{
       let st, dur=0.5, tx=0,ty=0,sc=1,op,bl;
       if(last){ // final words slam on beats
-        st=17.45+j*0.5+ci*0.012; const p=seg(t,st,st+0.32);
+        st=[17.55,18.2,18.95][j]+ci*0.012; const p=seg(t,st,st+0.32);
         sc=lerp(1.9,1,oB(p,1.2)); op=clamp(p*3); bl=(1-p)*10; ty=0;
         ch.style.transform=`scale(${sc})`; ch.style.opacity=op; ch.style.filter=`blur(${bl}px)`; return;
       }
@@ -325,7 +325,7 @@ function animS5(t){
   const pl=$('player'); const p=oB(seg(t,17.35,17.8),1.6); pl.style.display=t>17.2?'block':'none';
   $('pbtn').style.transform=`scale(${p*(1+0.04*Math.sin((t-17.8)*6.28*1)*seg(t,17.8,18.2))})`;
   $('pprog').style.width=(seg(t,17.6,20)*100)+'%';
-  const q=oC(seg(t,18.9,19.3)); const pi=$('pill5'); pi.style.opacity=q; pi.style.transform=`translate(-50%,${(1-q)*30}px)`;
+  const q=oC(seg(t,19.25,19.6)); const pi=$('pill5'); pi.style.opacity=q; pi.style.transform=`translate(-50%,${(1-q)*30}px)`;
 }
 /* ---------- frame-level ---------- */
 function animFrame(t){
