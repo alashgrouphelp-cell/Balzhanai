@@ -117,9 +117,9 @@ for i in range(6): pop(13.95+i*0.09,300*2**(i/5),0.14)
 n=int(1.0*SR); tt=np.arange(n)/SR
 add(sfx,14.8,np.sin(2*np.pi*np.cumsum(600+600*tt)/SR)*np.sin(np.pi*tt)**2,0.03)
 # final: word slams on beats, play button, ding
-for s in (17.45,17.95,18.45): impact(s,0.28); tick(s,0.15,1500)
+for s in (17.55,18.2,18.95): impact(s,0.28); tick(s,0.15,1500)
 pop(17.4,440,0.1)
-ding(18.9,0.16)
+ding(19.25,0.16)
 
 mix=mus*0.9+sfx
 mix[-int(0.4*SR):]*=np.linspace(1,0,int(0.4*SR))**1.5
