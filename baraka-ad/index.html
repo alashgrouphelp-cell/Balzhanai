@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:local("Inter ExtraBold"),url(/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf);font-weight:800}
+@font-face{font-family:I;src:local("Inter SemiBold"),url(/usr/share/fonts/opentype/inter/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:IB;src:url(/usr/share/fonts/opentype/inter/Inter-BlackItalic.otf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1b2a86}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#fff}
+.layer{position:absolute;inset:0}
+canvas{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;text-align:center;will-change:transform,opacity}
+.big{font-weight:800;letter-spacing:-2px;line-height:.95}
+.it{font-family:IB}
+.chip{display:inline-block;padding:18px 36px;border-radius:60px;background:#fff;color:#1b2a86;font-weight:800;font-size:44px}
+.card{position:absolute;left:90px;right:90px;height:300px;border-radius:44px;background:#fff;color:#1b2a86;display:flex;align-items:center;padding:0 56px;gap:48px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.card b{font-size:72px;font-weight:800;letter-spacing:-1px;display:block}
+.card span{font-size:40px;font-weight:600;color:#3a4bb0}
+.ball{width:170px;height:170px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fffdf5 0,#efe4c6 45%,#cbb98d 100%);box-shadow:inset -10px -14px 24px rgba(120,90,40,.25),0 14px 24px rgba(0,0,0,.2)}
+.ball.smk{background:radial-gradient(circle at 35% 30%,#fff1d6 0,#d9b47a 45%,#9c6b33 100%)}
+.ball.pep{background:radial-gradient(circle at 35% 30%,#fff5ea 0,#efcfb4 45%,#c9784f 100%)}
+.ball.pep::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#c22 2px,transparent 3px) 0 0/34px 34px;opacity:.5}
+</style></head><body>
+<div id="st">
+  <div class="layer" id="bg" style="background:radial-gradient(1200px 1400px at 50% 40%,#2f43b8 0,#1b2a86 60%,#121c5c 100%)"></div>
+  <canvas id="cv" width="1080" height="1920"></canvas>
+
+  <!-- S1 -->
+  <div class="layer" id="s1">
+    <svg id="jar" style="position:absolute;left:340px;top:760px" width="400" height="520" viewBox="0 0 400 520">
+      <rect x="60" y="0" width="280" height="80" rx="18" fill="#111"/>
+      <rect x="20" y="70" width="360" height="450" rx="50" fill="#222"/>
+      <rect x="20" y="200" width="360" height="190" fill="#d22"/>
+      <text x="200" y="320" text-anchor="middle" font-family="I" font-weight="800" font-size="72" fill="#fff">WHEY</text>
+    </svg>
+    <div class="t big" id="s1a" style="top:330px;font-size:150px">ҚЫМБАТ</div>
+    <div class="t big" id="s1b" style="top:480px;font-size:150px;color:#ffd84a">ПРОТЕИН</div>
+    <div class="t big" id="s1c" style="top:1390px;font-size:96px">іздейсің бе?</div>
+    <svg id="x" style="position:absolute;left:300px;top:720px" width="480" height="600"><path id="xp" d="M40 40 L440 560 M440 40 L40 560" stroke="#ff3b3b" stroke-width="34" stroke-linecap="round" fill="none" stroke-dasharray="1400" stroke-dashoffset="1400"/></svg>
+  </div>
+
+  <!-- S2 -->
+  <div class="layer" id="s2">
+    <div class="t big" id="s2a" style="top:300px;font-size:92px">Ата-бабамыз</div>
+    <div class="t big" id="s2b" style="top:420px;font-size:220px;color:#ffd84a">ҚҰРТ</div>
+    <div class="t big" id="s2c" style="top:660px;font-size:92px">жеген</div>
+    <div class="t" id="s2d" style="top:1600px;font-size:46px;font-weight:600;opacity:.9">Ата-бабадан келе жатқан табиғи дәм</div>
+  </div>
+
+  <!-- S3 -->
+  <div class="layer" id="s3">
+    <div class="t big" id="s3h" style="top:240px;font-size:96px">Әр талғамға</div>
+    <div class="t" id="s3s" style="top:360px;font-size:46px;font-weight:600;color:#ffd84a">19 түрлі өнім</div>
+    <div class="card" id="c1" style="top:560px"><div class="ball"></div><div><b>BIO QURT</b><span>сүзбеден жасалған</span></div></div>
+    <div class="card" id="c2" style="top:910px"><div class="ball smk"></div><div><b>PREMIUM</b><span>ысталған · сүтті</span></div></div>
+    <div class="card" id="c3" style="top:1260px"><div class="ball pep"></div><div><b>SUPER QURT</b><span>ысталған · сүтті · бұрышты</span></div></div>
+  </div>
+
+  <!-- S4 -->
+  <div class="layer" id="s4">
+    <div class="t" id="s4a" style="top:330px;font-size:54px;font-weight:600">Сапаға адал</div>
+    <div class="t big" id="s4n" style="top:420px;font-size:330px;color:#ffd84a;letter-spacing:-10px">2014</div>
+    <div class="t big" id="s4b" style="top:780px;font-size:84px">жылдан бері</div>
+    <div class="t" id="s4c" style="top:1080px"><span class="chip">📍 Сайрам, Түркістан облысы</span></div>
+    <div class="t big" id="s4d" style="top:1300px;font-size:120px"><span id="s4cnt">0</span> м²</div>
+    <div class="t" id="s4e" style="top:1440px;font-size:50px;font-weight:600;opacity:.9">өндіріс алаңы</div>
+  </div>
+
+  <!-- S5 -->
+  <div class="layer" id="s5">
+    <svg id="cup" style="position:absolute;left:390px;top:330px" width="300" height="340" viewBox="0 0 300 340">
+      <path d="M60 20h180v70c0 70-40 120-90 120S60 160 60 90z" fill="#ffd84a"/>
+      <path d="M60 40H18c0 60 30 90 60 95M240 40h42c0 60-30 90-60 95" stroke="#ffd84a" stroke-width="16" fill="none"/>
+      <rect x="130" y="205" width="40" height="60" fill="#ffd84a"/><rect x="80" y="262" width="140" height="40" rx="8" fill="#ffd84a"/>
+    </svg>
+    <div class="t big" id="s5a" style="top:760px;font-size:96px;line-height:1.05">«ҚАЗАҚСТАНДА<br>ЖАСАЛҒАН»</div>
+    <div class="t" id="s5b" style="top:1010px"><span class="chip" style="background:#ffd84a">номинациясының жеңімпазы</span></div>
+    <div class="t big" id="s5c" style="top:1260px;font-size:110px">100%</div>
+    <div class="t" id="s5d" style="top:1390px;font-size:56px;font-weight:600">🌿 табиғи құрам</div>
+  </div>
+
+  <!-- S6 -->
+  <div class="layer" id="s6" style="background:#fff">
+    <svg id="logo" style="position:absolute;left:140px;top:640px" width="800" height="420" viewBox="0 0 800 420">
+      <ellipse cx="400" cy="230" rx="380" ry="170" fill="#1b2a86" stroke="#fff" stroke-width="0"/>
+      <ellipse cx="400" cy="230" rx="352" ry="144" fill="none" stroke="#fff" stroke-width="14"/>
+      <text x="400" y="272" text-anchor="middle" font-family="IB" font-size="104" textLength="560" lengthAdjust="spacingAndGlyphs" fill="#fff">BARAKA N1</text>
+      <g transform="translate(400,95)">
+        <path d="M0 30 C-10 -10 -60 -30 -90 -20 C-80 20 -40 40 0 30z" fill="#3fae49"/>
+        <path d="M0 30 C10 -10 60 -40 92 -30 C84 14 42 40 0 30z" fill="#58c24f"/>
+      </g>
+    </svg>
+    <div class="t big" id="s6a" style="top:1130px;font-size:74px;color:#1b2a86">Дәстүр —<br>заманауи дәмде</div>
+    <div class="t" id="s6b" style="top:1400px"><span class="chip" style="background:#1b2a86;color:#fff">@baraka_n1_kz</span></div>
+    <div class="t" id="s6c" style="top:1540px;font-size:44px;font-weight:600;color:#1b2a86">Дүкендерден сұраңыз</div>
+  </div>
+
+  <!-- wipe ball (sквозная нить) -->
+  <div id="wipe" style="position:absolute;left:540px;top:960px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffdf5 0,#efe4c6 50%,#d9c79a 100%);transform:translate(-50%,-50%) scale(0)"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const P=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.7,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const bounce=x=>{const n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d)return n*(x-=1.5/d)*x+.75;if(x<2.5/d)return n*(x-=2.25/d)*x+.9375;return n*(x-=2.625/d)*x+.984375};
+// in/out helper: element enters at a, leaves at b
+function pop(el,t,a,b,{dy=60,sc=.7,dur=.45,out=.3}={}){
+  const i=back(P(t,a,a+dur)), o=eio(P(t,b-out,b));
+  const v=P(t,a,a+dur*.6);
+  el.style.opacity=(t<a||t>b)?0:Math.min(v,1-o);
+  el.style.transform=`translateY(${(1-i)*dy - o*40}px) scale(${sc+(1-sc)*i})`;
+}
+const SC=[[0,4.2],[4.2,8.8],[8.8,14],[14,18.6],[18.6,22.6],[22.6,27]];
+// qurt balls for S2
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
+const balls=[];for(let i=0;i<26;i++){const r=55+rnd()*35;balls.push({x:150+rnd()*780,yEnd:1180+rnd()*300,r,t0:4.55+i*0.06+rnd()*.15,rot:rnd()*6,kind:rnd()<.3?1:0})}
+balls.sort((a,b)=>a.yEnd-b.yEnd);
+const cv=$('cv'),cx=cv.getContext('2d');
+function drawBall(x,y,r,kind,rot){
+  const g=cx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);
+  if(kind){g.addColorStop(0,'#fff1d6');g.addColorStop(.5,'#d9b47a');g.addColorStop(1,'#93622d')}
+  else{g.addColorStop(0,'#fffdf5');g.addColorStop(.5,'#eee2c2');g.addColorStop(1,'#c3ae7e')}
+  cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();
+  cx.fillStyle='rgba(120,90,40,.18)';const s=(s=>()=>(s=(s*48271)%2147483647)/2147483647)(Math.floor(r*100));
+  for(let k=0;k<14;k++){const a=s()*6.28+rot,d=s()*r*.8;cx.beginPath();cx.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,1.5+s()*3,0,7);cx.fill()}
+}
+function seek(t){
+  // scene visibility
+  ['s1','s2','s3','s4','s5','s6'].forEach((id,k)=>{$(id).style.display=(t>=SC[k][0]-.05&&t<SC[k][1]+.05)?'block':'none'});
+  // S1
+  pop($('s1a'),t,.15,4.0);pop($('s1b'),t,.4,4.0);
+  const jin=back(P(t,.6,1.2)), jx=P(t,2.6,3.2);
+  $('jar').style.opacity=t<.6?0:1;$('jar').style.transform=`translateY(${(1-jin)*500}px) rotate(${(1-jin)*-15 + Math.sin(t*3)*2}deg) scale(${1-eio(P(t,3.3,3.9))*.6})`;
+  $('xp').style.strokeDashoffset=1400*(1-eio(P(t,1.6,2.2)));
+  $('x').style.opacity=1-P(t,3.3,3.6);
+  pop($('s1c'),t,2.2,4.0);
+  // S2 canvas balls
+  cx.clearRect(0,0,1080,1920);
+  if(t>=SC[1][0]&&t<SC[1][1]){
+    // plate
+    const pIn=eo(P(t,4.3,4.8));
+    cx.save();cx.globalAlpha=pIn;cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(540,1480,470,130,0,0,7);cx.fill();
+    const pg=cx.createLinearGradient(0,1330,0,1560);pg.addColorStop(0,'#c8894c');pg.addColorStop(1,'#7a4a22');cx.fillStyle=pg;cx.beginPath();cx.ellipse(540,1450,460,120,0,0,7);cx.fill();cx.restore();
+    const out=eio(P(t,8.2,8.8));
+    for(const b of balls){const p=P(t,b.t0,b.t0+.7);if(p<=0)continue;
+      const y=-150+(b.yEnd-b.r*.6- -150)*bounce(p) - out*1400*(b.x/1080+.3);
+      cx.fillStyle=`rgba(0,0,0,${.25*p})`;cx.beginPath();cx.ellipse(b.x,b.yEnd,b.r*.9,b.r*.25,0,0,7);cx.fill();
+      drawBall(b.x,y,b.r,b.kind,b.rot+p*3)}
+  }
+  pop($('s2a'),t,4.3,8.6);pop($('s2b'),t,4.6,8.6,{sc:.4,dy:0});pop($('s2c'),t,4.9,8.6);pop($('s2d'),t,6.0,8.6);
+  // S3
+  pop($('s3h'),t,9.0,13.8);pop($('s3s'),t,9.25,13.8);
+  [['c1',9.5],['c2',10.1],['c3',10.7]].forEach(([id,a],k)=>{const e=$(id),i=back(P(t,a,a+.55)),o=eio(P(t,13.3+k*.1,13.8+k*.1));
+    e.style.opacity=t<a?0:1-o;e.style.transform=`translateX(${(1-i)*(k%2?1:-1)*1100 + o*(k%2?-1:1)*1100}px)`;
+    e.firstChild.style.transform=`rotate(${(t-a)*120}deg)`});
+  // S4
+  pop($('s4a'),t,14.1,18.4);pop($('s4n'),t,14.3,18.4,{sc:1.6,dy:0,dur:.5});pop($('s4b'),t,14.6,18.4);
+  pop($('s4c'),t,15.4,18.4);pop($('s4d'),t,16.2,18.4);pop($('s4e'),t,16.4,18.4);
+  $('s4cnt').textContent=Math.round(3000*eo(P(t,16.2,17.4))).toLocaleString('ru-RU');
+  // S5
+  const ci=back(P(t,18.8,19.4));$('cup').style.opacity=t<18.8?0:1-P(t,22.2,22.5);$('cup').style.transform=`translateY(${(1-ci)*-300}px) rotate(${Math.sin((t-18.8)*4)*6*(1-P(t,18.8,20.5))}deg)`;
+  pop($('s5a'),t,19.2,22.5);pop($('s5b'),t,19.7,22.5);pop($('s5c'),t,20.5,22.5,{sc:1.5,dy:0});pop($('s5d'),t,20.8,22.5);
+  // S6
+  const li=back(P(t,23.0,23.7));$('logo').style.transform=`scale(${.5+.5*li}) translateY(${Math.sin(t*2)*6}px)`;$('logo').style.opacity=P(t,23.0,23.3);
+  pop($('s6a'),t,23.6,27.5);pop($('s6b'),t,24.1,27.5);pop($('s6c'),t,24.5,27.5);
+  // wipe ball transitions at scene boundaries
+  let w=0;for(const b of [4.2,8.8,14,18.6,22.6]){const d=t-b;if(d>-.35&&d<.35){w=d<0?eio(P(d,-.35,0)):1-eio(P(d,0,.35))}}
+  $('wipe').style.transform=`translate(-50%,-50%) scale(${w*420})`;
+  // bg parallax
+  $('bg').style.transform=`scale(${1.05+Math.sin(t*.4)*.03}) rotate(${Math.sin(t*.25)*1.5}deg)`;
+}
+window.seek=seek;seek(0);
+</script></body></html>
