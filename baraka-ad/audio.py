@@ -1,5 +1,5 @@
 import numpy as np, wave
-SR=48000; D=27; N=SR*D; rng=np.random.default_rng(1)
+SR=48000; D=29; N=SR*D; rng=np.random.default_rng(1)
 out=np.zeros((N,2))
 def add(sig,t,g=1.0,pan=0.0):
     i=int(t*SR); s=sig[:max(0,N-i)]
@@ -23,16 +23,17 @@ bpm=120; beat=60/bpm
 notes=[220,261.6,329.6,392,329.6,261.6,293.7,329.6]
 for k in range(int(D/beat)):
     t=k*beat
-    if t>26: break
+    if t>28: break
     if t>=.5: add(kick(),t,.9)
     add(hat(),t+beat/2,.6,.3*((k%2)*2-1))
     if k%2==1 and t>4: add(clap(),t,.5)
     add(pluck(notes[k%8]*(.5 if k%4==0 else 1)),t,.5,-.2)
     add(pluck(notes[(k+2)%8]*2,.25),t+beat/2,.18,.3)
-for b in [4.2,8.8,14,18.6,22.6]: add(whoosh(),b-.45,.5)
-for t in [.15,.4,1.6,2.2,4.3,4.6,9.5,10.1,10.7,14.3,15.4,16.2,19.2,20.5,23.0,24.1]: add(pop(),t,.6)
-for i in range(26): add(pop()*.5,4.55+i*0.06+.35+rng.random()*.15,.4,rng.uniform(-.6,.6))  # ball landings
-add(pluck(523.3,1.2)+pluck(659.3,1.2)+pluck(784,1.2),23.0,.7)  # logo chord
+for b in [4.2,24.8]: add(whoosh(),b-.45,.5)
+for b in [8.4,12.6,16.8,21,22.9]: add(whoosh(.4),b-.3,.45); add(kick(),b,.6)
+for t in [.15,.4,1.6,2.2,4.5,4.75,8.7,9.2,10.0,12.9,13.5,17.1,17.5,18.3,21.2,23.1,25.0,26.1]: add(pop(),t,.6)
+for i in range(17): add(pop()*.4,12.9+i*1.1/17,.3)  # counter ticks
+add(pluck(523.3,1.2)+pluck(659.3,1.2)+pluck(784,1.2),25.0,.7)  # logo chord
 fade=np.ones(N); fade[-SR:]=np.linspace(1,0,SR); out*=fade[:,None]
 out/=np.abs(out).max()/0.85
 with wave.open('music.wav','wb') as w:
