@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="kk"><head><meta charset="utf-8">
+<link rel="stylesheet" href="media/fonts/gf.css">
 <style>
 @font-face{font-family:I;src:url(/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf);font-weight:800}
 @font-face{font-family:I;src:url(/usr/share/fonts/opentype/inter/Inter-SemiBold.otf);font-weight:600}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#141f66}
-#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#fff}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;color:#fff}
 .layer{position:absolute;inset:0;overflow:hidden;display:none}
 .navy{background:radial-gradient(1200px 1400px at 50% 40%,#2f43b8 0,#1b2a86 60%,#121c5c 100%)}
 .ph{position:absolute;left:-108px;top:-192px;width:1296px;height:2305px;will-change:transform}
@@ -13,13 +14,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#141f66}
 .dim{position:absolute;inset:0;background:#0d1650;opacity:.55}
 .scrT{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(#0d1650f2 0,#0d1650c0 55%,#0d165000 100%)}
 /* safe zone (from user frame): x 78–1000, y 222–1544; below y 1196 right edge is 889 */
-.t{position:absolute;left:96px;right:98px;text-align:center;will-change:transform,opacity;text-shadow:0 6px 24px rgba(0,0,0,.35)}
-.t.lo{right:209px}
-.big{font-weight:800;letter-spacing:-2px;line-height:1}
+.t{position:absolute;left:98px;right:98px;text-align:center;will-change:transform,opacity;text-shadow:0 6px 24px rgba(0,0,0,.35)}
+.t.lo{left:209px;right:209px}
+.big{font-weight:800;letter-spacing:-1px;line-height:1.05}
+.big.y,.disp{font-family:Oswald;font-weight:700;text-transform:uppercase;letter-spacing:1px;line-height:1}
 .y{color:#ffd84a}
 .chip{display:inline-block;padding:16px 32px;border-radius:60px;background:#fff;color:#1b2a86;font-weight:800;font-size:46px;text-shadow:none}
 .chip.y2{background:#ffd84a}.chip.r{background:#ff4d4d;color:#fff}
-.step{display:inline-flex;align-items:center;gap:22px;padding:18px 34px 18px 18px;border-radius:70px;background:#fff;color:#1b2a86;font-weight:800;font-size:46px;text-shadow:none}
+.step{display:inline-flex;align-items:center;gap:22px;padding:18px 40px 18px 18px;border-radius:70px;background:#fff;color:#1b2a86;font-weight:800;font-size:46px;text-shadow:none}
 .step i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:#ffd84a;font-size:40px}
 .card{position:absolute;border-radius:40px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .bar{position:absolute;left:96px;height:150px;border-radius:30px;width:0}
@@ -35,38 +37,38 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#141f66}
         <rect x="20" y="200" width="360" height="190" fill="#d22"/><text x="200" y="320" text-anchor="middle" font-family="I" font-weight="800" font-size="72" fill="#fff">WHEY</text></svg>
     </div>
     <div class="card" id="cB" style="left:564px;top:400px;width:420px;height:600px"><img src="media/premium_hand.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.35)"></div>
-    <div class="t" id="pA" style="top:1030px;left:96px;right:564px"><span class="chip r" style="font-size:58px">10 000 ₸</span></div>
-    <div class="t" id="pB" style="top:1030px;left:564px;right:98px"><span class="chip y2" style="font-size:58px">500 ₸</span></div>
+    <div class="t" id="pA" style="top:1030px;left:96px;right:564px"><span class="chip r disp" style="font-size:66px">10 000 ₸</span></div>
+    <div class="t" id="pB" style="top:1030px;left:564px;right:98px"><span class="chip y2 disp" style="font-size:66px">500 ₸</span></div>
     <div class="t big" id="eq" style="top:640px;font-size:120px">=</div>
-    <div class="t lo big" id="s1a" style="top:1210px;font-size:50px;line-height:1.15">Ұнтақ протеин мен<br>құрттың құрамы<br><span class="y" style="font-size:96px">БІРДЕЙ</span></div>
+    <div class="t lo big" id="s1a" style="top:1200px;font-size:46px;line-height:1.2">Ұнтақ протеин мен<br>құрттың құрамы<br><span class="y disp" style="font-size:120px;display:block;margin-top:14px">БІРДЕЙ</span></div>
   </div>
   <!-- S2 what is qurt -->
   <div class="layer" id="s2"><img class="ph vid" id="p2" data-seq="prodA" data-n="127"><div class="dim"></div>
     <div class="t big" id="s2a" style="top:560px;font-size:80px">Сонымен,</div>
-    <div class="t big y" id="s2b" style="top:680px;font-size:210px">ҚҰРТ</div>
-    <div class="t big" id="s2c" style="top:910px;font-size:80px">деген не?</div>
+    <div class="t big y" id="s2b" style="top:660px;font-size:250px">ҚҰРТ</div>
+    <div class="t big" id="s2c" style="top:940px;font-size:80px">деген не?</div>
   </div>
   <!-- S3 how qurt is made: reference shots + Baraka factory -->
   <div class="layer" id="s3"><img class="ph vid" id="p3"><div class="scrT" style="height:620px"></div>
-    <div class="t big" id="s3h" style="top:250px;font-size:72px">Құрт қалай жасалады?</div>
-    <div class="t lo" id="st1" style="top:1270px"><span class="step"><i>1</i>Мата арқылы сүзіледі</span></div>
-    <div class="t lo" id="st2" style="top:1270px"><span class="step"><i>2</i>Май мен су бөлінеді</span></div>
-    <div class="t lo" id="st3" style="top:1270px"><span class="step"><i>3</i>Дәміне қарай тұз</span></div>
-    <div class="t lo" id="st4" style="top:1270px"><span class="step"><i>4</i>Дайын құрт</span></div>
+    <div class="t big" id="s3h" style="top:250px;font-size:60px">Құрт қалай жасалады?</div>
+    <div class="t" id="st1" style="top:1070px"><span class="step"><i>1</i>Мата арқылы сүзіледі</span></div>
+    <div class="t" id="st2" style="top:1070px"><span class="step"><i>2</i>Май мен су бөлінеді</span></div>
+    <div class="t" id="st3" style="top:1070px"><span class="step"><i>3</i>Дәміне қарай тұз</span></div>
+    <div class="t" id="st4" style="top:1070px"><span class="step"><i>4</i>Дайын құрт</span></div>
   </div>
   <!-- S4 how protein is made: reference shots in a card -->
   <div class="layer navy" id="s4">
-    <div class="t big" id="s4h" style="top:250px;font-size:68px">Протеин қалай шығады?</div>
+    <div class="t big" id="s4h" style="top:260px;font-size:60px">Протеин қалай шығады?</div>
     <div class="card" id="pc" style="left:98px;top:410px;width:884px;height:604px"><img id="p4" style="width:884px;height:604px"></div>
     <div class="t big" id="c1" style="top:1060px;font-size:64px">Сүттен…</div>
     <div class="t big" id="c2" style="top:1050px;font-size:56px;line-height:1.15"><span class="y">қант, су мен май</span><br>бөлініп алынады</div>
-    <div class="t big" id="c3" style="top:1060px;font-size:64px">қалғаны — <span class="y">ПРОТЕИН</span></div>
+    <div class="t big" id="c3" style="top:1060px;font-size:64px">қалғаны — <span class="y disp" style="font-size:84px">ПРОТЕИН</span></div>
   </div>
   <!-- S5 2 pieces after gym -->
   <div class="layer" id="s5"><img class="ph" id="p5" src="media/bio_hand.jpg"><div class="scrT"></div>
-    <div class="t big" id="s5a" style="top:250px;font-size:64px">Жаттығу залынан кейін</div>
-    <div class="t big y" id="s5b" style="top:350px;font-size:150px">2 дана құрт</div>
-    <div class="t big" id="s5c" style="top:530px;font-size:64px">— ең керемет шешім</div>
+    <div class="t big" id="s5a" style="top:250px;font-size:56px">Жаттығу залынан кейін</div>
+    <div class="t big y" id="s5b" style="top:345px;font-size:140px">2 дана құрт</div>
+    <div class="t big" id="s5c" style="top:520px;font-size:64px">— ең керемет шешім</div>
   </div>
   <!-- S6 protein share bars -->
   <div class="layer navy" id="s6">
@@ -82,8 +84,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#141f66}
   <!-- S7 moderation -->
   <div class="layer" id="s7"><img class="ph" id="p7" src="media/premium_hang.jpg"><div class="scrT"></div>
     <div class="t big" id="s7a" style="top:250px;font-size:72px">Бірақ құртты</div>
-    <div class="t big y" id="s7b" style="top:350px;font-size:130px">МӨЛШЕРМЕН</div>
-    <div class="t big" id="s7c" style="top:510px;font-size:72px">тұтыну керек</div>
+    <div class="t big y" id="s7b" style="top:345px;font-size:160px">МӨЛШЕРМЕН</div>
+    <div class="t big" id="s7c" style="top:530px;font-size:72px">тұтыну керек</div>
   </div>
   <!-- S8 brand on packaging line -->
   <div class="layer" id="s8"><img class="ph vid" id="p8" data-seq="pack" data-n="108"><div class="scrT"></div>
@@ -94,7 +96,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#141f66}
   <div class="layer" id="s9" style="background:#fff">
     <img id="logo" src="media/logo.png" style="position:absolute;left:165px;top:150px;width:750px;height:750px">
     <div class="t big" id="s9a" style="top:830px;font-size:64px;color:#2e4189;text-shadow:none">Ақпарат пайдалы болса</div>
-    <div class="t big" id="s9b" style="top:930px;font-size:140px;color:#2e4189;text-shadow:none">САҚТАП АЛ</div>
+    <div class="t big disp" id="s9b" style="top:930px;font-size:170px;color:#2e4189;text-shadow:none">САҚТАП АЛ</div>
     <div class="t lo" id="s9c" style="top:1230px"><span class="chip" style="background:#2e4189;color:#fff">@baraka_n1_kz</span></div>
   </div>
   <div id="flash" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none"></div>
