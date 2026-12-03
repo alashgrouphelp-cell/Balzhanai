@@ -1,0 +1,255 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NSD;font-style:italic;font-weight:900;src:url(../fonts/nsd/package/files/noto-serif-display-cyrillic-900-italic.woff);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:NSD;font-style:italic;font-weight:900;src:url(../fonts/nsd/package/files/noto-serif-display-cyrillic-ext-900-italic.woff);unicode-range:U+0460-052F}
+@font-face{font-family:NSD;font-style:italic;font-weight:900;src:url(../fonts/nsd/package/files/noto-serif-display-latin-900-italic.woff);unicode-range:U+0000-00FF,U+2000-206F,U+00D7}
+
+@font-face{font-family:CG;font-weight:600;src:url(../fonts/fontsource-cormorant-garamond-5.3.0/package/files/cormorant-garamond-cyrillic-600-normal.woff);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:CG;font-weight:600;src:url(../fonts/fontsource-cormorant-garamond-5.3.0/package/files/cormorant-garamond-cyrillic-ext-600-normal.woff);unicode-range:U+0460-052F}
+@font-face{font-family:CG;font-weight:600;src:url(../fonts/fontsource-cormorant-garamond-5.3.0/package/files/cormorant-garamond-latin-600-normal.woff);unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+00D7}
+@font-face{font-family:MS;font-weight:600;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-cyrillic-600-normal.woff);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:MS;font-weight:600;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-cyrillic-ext-600-normal.woff);unicode-range:U+0460-052F}
+@font-face{font-family:MS;font-weight:600;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-latin-600-normal.woff);unicode-range:U+0000-00FF,U+2000-206F,U+00D7}
+@font-face{font-family:MS;font-weight:500;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-cyrillic-500-normal.woff);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:MS;font-weight:500;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-cyrillic-ext-500-normal.woff);unicode-range:U+0460-052F}
+@font-face{font-family:MS;font-weight:500;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-latin-500-normal.woff);unicode-range:U+0000-00FF,U+2000-206F,U+00D7}
+:root{--red:#8E1F1A;--gold:#E2C17C;--gold2:#B8893F}
+html,body{margin:0;width:1080px;height:1920px;background:#000;overflow:hidden}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 45%}
+#flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 45%,rgba(255,244,220,1),rgba(255,226,170,.6) 45%,rgba(255,210,150,0) 80%);mix-blend-mode:screen;opacity:0}
+#leak{position:absolute;left:-600px;top:-200px;width:1400px;height:2400px;background:radial-gradient(ellipse at center,rgba(255,170,90,.55),rgba(255,120,60,.18) 40%,transparent 70%);mix-blend-mode:screen;opacity:0}
+#vig{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse 75% 60% at 50% 46%,transparent 55%,rgba(0,0,0,.25) 100%)}
+#grain{display:none;position:absolute;left:0;top:0;width:1080px;height:1920px;mix-blend-mode:overlay;opacity:.05}
+.abs{position:absolute;left:0;top:0}
+#shade{width:1080px;height:1920px;background:linear-gradient(to bottom,rgba(20,8,6,.12) 0,rgba(20,8,6,0) 12%,rgba(20,8,6,0) 55%,rgba(20,8,6,.2) 75%,rgba(20,8,6,.24) 100%)}
+#tag{top:130px;width:1080px;text-align:center;font:600 32px MS;letter-spacing:.42em;color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+#tag i{display:inline-block;width:70px;height:2px;background:var(--gold);vertical-align:middle;margin:0 22px;font-style:normal}
+#intro{top:110px;width:1080px;text-align:center}
+#intro .name{font:600 128px/1 CG;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+#intro .name span{display:inline-block}
+.line{display:inline-block;height:2px;background:linear-gradient(90deg,transparent,var(--gold));vertical-align:middle}
+#cap{top:1400px;left:70px;width:940px;height:170px;display:flex;align-items:flex-end;justify-content:center;text-align:center;font:600 58px/1.25 MS;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.75),0 3px 18px rgba(0,0,0,.85)}
+#cap b{color:var(--gold);font-weight:600}
+#title{left:90px;top:1270px;width:900px}
+#title .lab{font:600 34px MS;letter-spacing:.38em;color:var(--gold);margin-bottom:18px}
+#title .big{font:600 120px/1.02 CG;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .02em .08em}
+.w>span{display:inline-block}
+#rule{left:90px;top:1250px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+#end{width:1080px;height:1920px;background:var(--red)}
+#end .glow{position:absolute;left:-200px;top:400px;width:1480px;height:1000px;background:radial-gradient(closest-side,rgba(255,200,140,.16),transparent)}
+#house{position:absolute;left:390px;top:560px;width:300px;height:260px}
+#ename{position:absolute;top:900px;width:1080px;text-align:center;font:600 170px/1 CG;color:#fff}
+#ename span{display:inline-block}
+#elines{position:absolute;top:700px;width:1080px}
+#elines div{position:absolute;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold))}
+#eaddr{position:absolute;top:1140px;width:1080px;text-align:center;font:500 54px/1.5 MS;color:#f6e7c8;letter-spacing:.02em}
+#eaddr .k{font:600 34px MS;letter-spacing:.4em;color:var(--gold);display:block;margin-bottom:10px}
+#wipe{width:1080px;height:1920px;background:var(--red)}
+#wipeline{height:6px;width:1080px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold2))}
+
+#blk{left:80px;top:250px;width:920px}
+#blk .lab{font:600 38px MS;letter-spacing:.36em;color:#F3D58F;text-shadow:0 0 6px rgba(0,0,0,.85),0 2px 16px rgba(0,0,0,.8)}
+#blk .big{font:600 150px/1.05 CG;color:#fff;text-shadow:0 4px 26px rgba(0,0,0,.55)}
+#blk ul{list-style:none;margin:10px 0 0;padding:0}
+#blk li{font:600 56px/1.3 MS;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.7),0 3px 16px rgba(0,0,0,.85);display:flex;align-items:center}
+#blk li:before{content:'';display:inline-block;width:14px;height:14px;transform:rotate(45deg);background:var(--gold);margin-right:24px;flex:none}
+#ttl{top:150px;width:1080px;text-align:center}
+#ttl .name{font:600 140px/1 CG;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+#ttl .name span{display:inline-block}
+.text-shadow{text-shadow:0 3px 18px rgba(0,0,0,.8)}
+#hook{left:60px;top:700px;width:960px;height:520px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;text-align:center;font:600 112px/1.08 CG;color:#fff;text-shadow:0 0 10px rgba(0,0,0,.55),0 6px 36px rgba(0,0,0,.7)}
+#hook .hw{display:inline-block;margin:0 .14em}
+#hook .g{color:var(--gold)}
+
+@font-face{font-family:BOSS;src:url(../fonts_drive/SF-Pro-Display-Heavy.otf)}
+
+@font-face{font-family:SOYUZ;src:url(../fonts_drive/SoyuzGroteskBold.otf)}
+:root{--R:#FF3B30}
+#cap{font:400 52px/1.2 BOSS;text-transform:uppercase;letter-spacing:.01em;color:#fff;text-shadow:0 0 5px rgba(0,0,0,.55),0 2px 14px rgba(0,0,0,.6)}
+#cap b{color:var(--R);font-weight:400;text-shadow:0 0 5px rgba(0,0,0,.35),0 2px 12px rgba(0,0,0,.45)}
+#hook{display:block;top:226px;height:auto;font:400 86px/1.0 BOSS;letter-spacing:.01em;text-transform:uppercase}
+#hook .hw{display:block;margin:0 0 6px}
+#hook .g{font:400 132px/.95 SOYUZ;text-transform:none;color:var(--R);text-shadow:0 0 6px rgba(0,0,0,.3),0 4px 24px rgba(0,0,0,.45)}
+#hook .s{font:400 66px/1.1 BOSS;display:inline-block;margin-top:4px}
+#blk .lab{font:400 96px/1 SOYUZ;letter-spacing:0;color:var(--R);text-shadow:0 0 6px rgba(0,0,0,.3),0 3px 18px rgba(0,0,0,.45)}
+#blk .big{font:400 156px/1.02 BOSS;letter-spacing:.01em;color:#fff;text-shadow:0 0 8px rgba(0,0,0,.45),0 4px 24px rgba(0,0,0,.5)}
+#end{background:#0B0B0B}
+#end .glow{background:radial-gradient(closest-side,rgba(232,38,43,.22),transparent)}
+#ename{font:400 118px/1 BOSS;letter-spacing:.04em;text-transform:uppercase;top:930px}
+#elines div{background:linear-gradient(90deg,transparent,var(--R))}
+#eaddr{top:1110px;font:400 50px/1.45 BOSS;text-transform:uppercase;color:#fff}
+#eaddr .k{font:400 72px/1.2 SOYUZ;letter-spacing:0;text-transform:none;color:var(--R);margin-bottom:14px}
+#wipe{background:#0B0B0B}
+#wipeline{background:var(--R)}
+
+@font-face{font-family:SFI;src:url(../fonts_drive/SF-Pro-Display-BoldItalic.otf)}
+/* reference style: small white Soyuz + big red SF Pro Heavy */
+#cap{font:400 60px/1.15 SOYUZ;text-transform:none;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.6),0 2px 14px rgba(0,0,0,.6)}
+#cap b{font:400 66px/1 BOSS;text-transform:uppercase;color:var(--R);letter-spacing:-.01em}
+#hook{top:228px;font:400 72px/1 SOYUZ;text-transform:none}
+#hook .w1{display:block}
+#hook .g{display:inline-block;font:400 176px/.9 BOSS;text-transform:uppercase;color:var(--R);transform:scaleX(.82);letter-spacing:-.01em}
+#hook .s{font:400 64px/1.1 SOYUZ;text-transform:none}
+#blk .lab{font:400 70px/1 SOYUZ;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.5),0 2px 14px rgba(0,0,0,.5)}
+#blk .big{font:400 180px/1 SFI;color:var(--R);letter-spacing:-.02em;text-shadow:0 0 6px rgba(0,0,0,.25),0 4px 22px rgba(0,0,0,.35)}
+#ename{font:400 150px/1 BOSS;color:var(--R);letter-spacing:-.01em;transform:scaleX(.84)}
+#eaddr{font:400 58px/1.35 SOYUZ;text-transform:none;color:#fff}
+#eaddr .k{font:400 44px/1.2 SOYUZ;color:rgba(255,255,255,.7)}
+
+/* safe zone + brighter red */
+:root{--R:#FF3B30}
+#cap{top:1340px;left:90px;width:790px;height:190px}
+#hook{left:80px;width:920px}
+#blk{left:90px;width:900px}
+#cap{font-size:56px}
+#cap>span{display:block;max-width:790px;white-space:normal}
+#cap b{font-size:60px}
+
+/* v7: big important words WHITE, small words around them RED, plain captions small white */
+#cap span:has(b){color:var(--R)}
+#cap b{font:400 74px/1 BOSS;color:#fff;text-shadow:0 0 8px rgba(0,0,0,.55),0 4px 22px rgba(0,0,0,.6)}
+#hook .w1,#hook .s{color:var(--R)}
+#hook .g{color:#fff;text-shadow:0 0 8px rgba(0,0,0,.55),0 4px 22px rgba(0,0,0,.6)}
+#blk .lab{color:var(--R)}
+#blk .big{color:#fff;text-shadow:0 0 8px rgba(0,0,0,.55),0 4px 22px rgba(0,0,0,.6)}
+#ename{color:#fff}
+#eaddr{color:var(--R)}
+#eaddr .k{color:rgba(255,255,255,.75)}
+
+#cap span:has(b),#hook .w1,#hook .s,#blk .lab,#eaddr{text-shadow:0 0 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.7),0 2px 18px rgba(0,0,0,.6)}
+#cap b{white-space:nowrap}
+
+/* end card: white bg + red Tasti Tiles logo (house, side lines, serif name as in the original logo) */
+#end{background:#fff}
+#end .glow{background:radial-gradient(closest-side,rgba(255,59,48,.07),transparent)}
+#ename{font:600 172px/1 CG;text-transform:none;letter-spacing:0;transform:none;color:var(--R);text-shadow:none;top:880px}
+#eaddr{top:1120px;color:#1c1c1c;text-shadow:none}
+#eaddr .k{color:var(--R);text-shadow:none}
+#elines div{height:4px}
+#end .glow{display:none}
+
+/* v8: reference-style composition: big serif-italic word, small words scattered at its corners, overlapping */
+.cmp{position:relative;width:790px;margin:0 auto}
+.cmp .r{position:relative;z-index:2;display:flex;justify-content:space-between;padding:0 60px;font:400 54px/1 SOYUZ;color:var(--R);text-shadow:0 0 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.7),0 2px 18px rgba(0,0,0,.6);white-space:nowrap}
+.cmp .r.top{margin-bottom:-.34em} .cmp .r.bot{margin-top:-.30em}
+.cmp .big{position:relative;z-index:1;font:italic 900 124px/1 NSD;text-transform:uppercase;color:#fff;white-space:nowrap;text-align:center;letter-spacing:-.01em;text-shadow:0 0 10px rgba(0,0,0,.45),0 5px 26px rgba(0,0,0,.55)}
+.cmp .hw{display:block}
+
+#cap{top:1250px;height:280px}
+#hook{top:222px;left:80px;width:920px;text-align:left}
+#hook .cmp{width:900px} #hook .cmp .r{font-size:66px;padding:0 50px} #hook .cmp .big{font-size:250px;line-height:.95}
+#blk .lab{font:400 70px/1 SOYUZ;color:var(--R);position:relative;z-index:2;margin-bottom:-.32em;padding-left:30px}
+#blk .big{font:italic 900 190px/1.05 NSD;color:#fff;letter-spacing:-.01em;text-shadow:0 0 10px rgba(0,0,0,.45),0 5px 26px rgba(0,0,0,.55)}
+#hook .cmp .r{display:flex;margin-left:0;margin-right:0} #hook .cmp .big{display:block;font-size:215px;margin:0}
+#hook{top:236px;transform-origin:50% 0} #cap{top:1236px}
+
+/* v9: thicker big words (same-colour stroke), no outline-looking shadow */
+.cmp .big,#blk .big{-webkit-text-stroke:5px #fff;paint-order:stroke fill;text-shadow:0 10px 60px rgba(0,0,0,.28);line-height:.92;letter-spacing:.01em}
+#hook .cmp .big{-webkit-text-stroke:7px #fff}
+#cap{top:1206px}
+
+/* v10: red small words without outline; thicker via same-colour stroke + wide soft shadow */
+.cmp .r,#blk .lab{-webkit-text-stroke:2px #FF3B30;paint-order:stroke fill;text-shadow:0 4px 40px rgba(0,0,0,.45),0 0 60px rgba(0,0,0,.25)}
+</style></head><body>
+<div id=cam><img id=bg></div><div id=leak></div><div id=flash></div><div id=vig></div><div id=shade class=abs></div>
+<div id=tag class=abs><i></i>TASTI TILES<i></i></div>
+<div id=ttl class=abs><div class=name></div><div style="margin-top:22px"><span class=line id=l1></span><span style="display:inline-block;width:24px"></span><span class=line id=l2 style="transform:scaleX(-1)"></span></div></div>
+<div id=hook class=abs></div><div id=blk class=abs><div class=lab></div><div class=big></div><ul></ul></div>
+<div id=cap class=abs></div>
+<canvas id=grain width=540 height=960></canvas><div id=wipe class=abs></div><div id=wipeline class=abs></div>
+<div id=end class=abs><div class=glow></div>
+ <svg id=house viewBox="0 0 300 260"><defs><linearGradient id=g x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#FF6A5E"/><stop offset=.55 stop-color="#FF3B30"/><stop offset=1 stop-color="#C81E1E"/></linearGradient></defs>
+  <g fill="url(#g)"><path id=roof d="M150 10 L295 135 L272 158 L150 53 L28 158 L5 135 Z"/><rect x="205" y="18" width="34" height="70"></rect>
+  <path id=body d="M60 150 L150 72 L240 150 L240 255 L172 255 L172 190 L128 190 L128 255 L60 255 Z"/></g></svg>
+ <div id=elines><div id=el1></div><div id=el2 style="transform:scaleX(-1)"></div></div>
+ <div id=ename></div>
+ <div id=eaddr><span class=k>мекен жайымыз</span>Бәйтерекова, 98<br>Тәуке хан, 223</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const BAR=60/112*4, T=k=>k*BAR;
+function letters(el,txt){el.innerHTML=[...txt].map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('');return [...el.children]}
+const nameL=letters(document.querySelector('#ttl .name'),'Tasti Tiles');
+const enameL=letters($('ename'),'Tasti Tiles');
+// blocks synced to the presenter's voice-over (video time)
+const ENDT=800/30;
+document.getElementById('hook').innerHTML='<div class=cmp><div class="hw r top"><span>үйіңізге</span><span></span></div><div class="hw big">плита</div><div class="hw r bot"><span>іздеп</span><span>жүрсіз бе?</span></div></div>';
+const hookW=[...document.querySelectorAll('#hook .hw')];
+const BLK=[{s:5.40,e:14.27,lab:'ҚАБЫРҒАҒА',big:'40×80',items:[]},{s:14.40,e:21.17,lab:'ЕДЕНГЕ',big:'60×60',items:[]}];
+const caps=[[0.05,1.25,{br:'дүкенінде',big:'Tasti Tiles'}],[1.25,2.56,{big:'40×80',br:'және де'}],[2.56,3.34,{big:'60×60'}],[3.34,5.40,'кафельдердің кең таңдауы бар.'],
+ [5.62,7.61,{big:'40×80',br:'форматында'}],[7.61,9.23,'кафельдер жуынатын бөлменің'],[9.23,10.61,'қабырғасына, душ аймағына,'],[10.61,12.11,'ас үй фартугына және де'],[12.11,14.40,'сәндік қабырғаларға өте қолайлы.'],
+ [14.66,16.31,{tl:'ал',big:'60×60',br:'форматы'}],[16.31,17.87,'еденге арналған модельдер'],[17.87,19.41,'ас үйге, қонақ бөлмесіне,'],[19.41,21.09,'дәліздерге тамаша үйлеседі.'],
+ [21.33,22.80,{tl:'мекен',tr:'жайымыз',big:'Бәйтерекова, 98'}],[22.80,24.82,{tl:'және',tr:'де',big:'Тәуке хан, 223'}],[24.82,26.32,'Келіңіз, сіздерді күтеміз!']];
+function cmpHTML(o){const row=(a,b,c)=>(a||b)?`<div class="r ${c}"><span>${a||''}</span><span>${b||''}</span></div>`:'';
+ return `<div class=cmp>${row(o.tl,o.tr,'top')}<div class=big>${o.big}</div>${row(o.bl,o.br,'bot')}</div>`}
+function fit(el,max,w){el.style.fontSize=max+'px';const sw=el.scrollWidth;if(sw>w)el.style.fontSize=(max*w/sw)+'px'}
+let curB=-1;
+function render(t){
+ $('shade').style.opacity= t<ENDT?1:0;
+ // opening title
+ const tt=$('ttl'); const tout=1; tt.style.opacity=0; tt.style.transform=`translateY(${-tout*40}px)`;
+ nameL.forEach((s,i)=>{const p=eo((t-0.05-i*0.04)/0.5);s.style.opacity=p;s.style.transform=`translateY(${(1-p)*40}px)`;s.style.filter=`blur(${(1-p)*8}px)`});
+ const lp=eo((t-0.35)/0.6); $('l1').style.width=$('l2').style.width=(lp*200)+'px';
+ const tagOn=false; $('tag').style.opacity= tagOn? eo((t-6.43)/0.4)*(1-eo((t-(T(13)-0.3))/0.3)) :0;
+ // hook 0-3s
+ {const out=eio((t-2.7)/0.3); $('hook').style.opacity=t<3.05?1-out:0; $('hook').style.transform=`scale(${1+0.06*out})`; $('hook').style.filter=`blur(${out*8}px)`;
+  hookW.forEach((w,i)=>{const p=back((t-0.05-i*0.28)/0.45); const q=cl((t-0.05-i*0.28)/0.25); w.style.opacity=q; w.style.transform=`translateY(${(1-p)*60}px) scale(${0.7+0.3*p})`;});}
+ // kinetic blocks
+ const bi=BLK.findIndex(b=>t>=b.s&&t<b.e); const blk=$('blk');
+ if(bi>=0){ const B=BLK[bi];
+   if(curB!==bi){curB=bi; blk.querySelector('.lab').textContent=B.lab; blk.querySelector('.big').innerHTML=`<span class=w><span>${B.big}</span></span>`;
+     blk.querySelector('ul').innerHTML=B.items.map(i=>`<li>${i[1]}</li>`).join('');}
+   const lt=t-B.s, out=eio((t-(B.e-0.3))/0.3);
+   const lab=blk.querySelector('.lab'); const lpp=eo(lt/0.45); lab.style.opacity=lpp; lab.style.letterSpacing='0em';
+   const big=blk.querySelector('.w>span'); const bp=eo((lt-0.08)/0.55); big.style.transform=`translateY(${(1-bp)*105}%)`;
+   [...blk.querySelectorAll('li')].forEach((li,k)=>{const p=eo((t-B.items[k][0]+0.1)/0.4); li.style.opacity=p; li.style.transform=`translateX(${(1-p)*-40}px)`; li.style.filter=`blur(${(1-p)*5}px)`;});
+   blk.style.opacity=1-out; blk.style.transform=`translateY(${-out*30}px)`; blk.style.filter=`blur(${out*6}px)`;
+ } else blk.style.opacity=0;
+ // address captions
+ const c=caps.find(c=>t>=c[0]&&t<c[1]); const cap=$('cap');
+ if(c){ const k=JSON.stringify(c[2]); if(cap.dataset.k!=k){cap.dataset.k=k; if(typeof c[2]=='string') cap.innerHTML="<span>"+c[2]+"</span>"; else {cap.innerHTML=cmpHTML(c[2]); fit(cap.querySelector('.big'),c[2].big.length>8?112:136,790);}}
+   const p=eo((t-c[0])/0.22); cap.style.opacity=p*(1-cl((t-(c[1]-0.08))/0.08));
+   const bg=cap.querySelector('.big');
+   if(bg){ cap.style.transform='none'; const pb=back((t-c[0])/0.4); bg.style.transform=`scale(${1.25-0.25*pb})`; bg.style.filter=`blur(${(1-cl((t-c[0])/0.25))*8}px)`;
+     cap.querySelectorAll('.r').forEach((r,i)=>{const q=eo((t-c[0]-0.12)/0.35); r.style.opacity=q; r.style.transform=`translateX(${(1-q)*(r.classList.contains('top')?-40:40)}px)`;}); }
+   else cap.style.transform=`translateY(${(1-p)*24}px) scale(${0.96+0.04*p})`;}
+ else cap.style.opacity=0;
+ // end card
+ const ws=ENDT-0.32, wp=eio((t-ws)/0.36);
+ $('wipe').style.transform=`translateY(${(1-wp)*1920}px)`; $('wipeline').style.transform=`translateY(${(1-wp)*1920-3}px)`;
+ $('wipeline').style.opacity= wp>0&&wp<1?1:0; $('wipe').style.opacity= wp>0?1:0;
+ const e=$('end'); const et=t-ENDT; e.style.opacity= et>=0?1:0;
+ if(et>=0){
+   const hp=back(et/0.55); $('house').style.transform=`translateY(${(1-hp)*-70}px) scale(${0.85+0.15*hp})`; $('house').style.opacity=eo(et/0.25);
+   enameL.forEach((s,i)=>{const p=eo((et-0.18-i*0.035)/0.5);s.style.opacity=p;s.style.transform=`translateY(${(1-p)*36}px)`;s.style.filter=`blur(${(1-p)*6}px)`});
+   const lp2=eo((et-0.1)/0.7); const L=$('el1'),R=$('el2'); L.style.width=R.style.width=(lp2*280)+'px'; L.style.left=(90+280*(1-lp2))+'px'; R.style.left='710px';
+   const ap=eo((et-0.6)/0.5); $('eaddr').style.opacity=ap; $('eaddr').style.transform=`translateY(${(1-ap)*20}px)`;
+   document.querySelector('#end .glow').style.transform=`translateX(${et*30}px)`;
+ }
+}
+const CUTS=[160,224,288,352,400,432,496,560,640].map(f=>f/30);
+const gctx=$('grain').getContext('2d'); const gimg=gctx.createImageData(540,960);
+function grain(f){let r=(f*2654435761)>>>0||1; const d=gimg.data; for(let i=0;i<d.length;i+=4){r^=r<<13;r>>>=0;r^=r>>>17;r^=r<<5;r>>>=0;const v=r&255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255} gctx.putImageData(gimg,0,0)}
+async function frame(t){
+  const f=Math.round(t*30); const bf=Math.min(f,799)+1; const bg=$('bg');
+  const src='frames5/'+String(bf).padStart(4,'0')+'.png';
+  if(!bg.src.endsWith(src)){bg.src=src; await bg.decode();}
+  let sc=1,bl=0,fl=0;
+  for(const c of CUTS){const d=t-c;
+    if(d>=-0.14&&d<0){const p=(d+0.14)/0.14; sc=1+0.22*p*p; bl=14*p*p; fl=Math.max(fl,0.5*p*p);}
+    else if(d>=0&&d<0.22){const p=1-d/0.22; sc=1+0.14*p*p*p; bl=Math.max(bl,12*p*p); fl=Math.max(fl,0.5*p*p);}
+  }
+  bg.style.transform=`scale(${sc})`; bg.style.filter=`blur(${bl}px)`; $('flash').style.opacity=fl;
+  const lk=$('leak');
+  if(t<ENDT){ lk.style.opacity=t>=5.33?0.3*Math.max(0,1-(t-5.33)/1.0):0; lk.style.transform=`translate(${(t*55)%1500}px,${Math.sin(t*0.5)*120}px)`; } else lk.style.opacity=0;
+  $('cam').style.opacity = t<ENDT+0.05?1:0;
+  $('vig').style.opacity = 0;
+  
+  render(t);
+}
+render(0);
+</script></body></html>
