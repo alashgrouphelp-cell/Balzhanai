@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url(/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf);font-weight:800}
+@font-face{font-family:I;src:url(/usr/share/fonts/opentype/inter/Inter-SemiBold.otf);font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#141f66}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#fff}
+.layer{position:absolute;inset:0;overflow:hidden;display:none}
+.navy{background:radial-gradient(1200px 1400px at 50% 40%,#2f43b8 0,#1b2a86 60%,#121c5c 100%)}
+.ph{position:absolute;left:-108px;top:-192px;width:1296px;height:2305px;will-change:transform}
+.ph.vid{left:0;top:0;width:1080px;height:1920px}
+.dim{position:absolute;inset:0;background:#0d1650;opacity:.55}
+.scrT{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(#0d1650f2 0,#0d1650c0 55%,#0d165000 100%)}
+/* safe zone (from user frame): x 78–1000, y 222–1544; below y 1196 right edge is 889 */
+.t{position:absolute;left:96px;right:98px;text-align:center;will-change:transform,opacity;text-shadow:0 6px 24px rgba(0,0,0,.35)}
+.t.lo{right:209px}
+.big{font-weight:800;letter-spacing:-2px;line-height:1}
+.y{color:#ffd84a}
+.chip{display:inline-block;padding:16px 32px;border-radius:60px;background:#fff;color:#1b2a86;font-weight:800;font-size:46px;text-shadow:none}
+.chip.y2{background:#ffd84a}.chip.r{background:#ff4d4d;color:#fff}
+.step{display:inline-flex;align-items:center;gap:22px;padding:18px 34px 18px 18px;border-radius:70px;background:#fff;color:#1b2a86;font-weight:800;font-size:46px;text-shadow:none}
+.step i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:#ffd84a;font-size:40px}
+.card{position:absolute;border-radius:40px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.bar{position:absolute;left:96px;height:150px;border-radius:30px;width:0}
+#safe{position:absolute;inset:0;background:url(media/safezone.jpg) 0 0/1080px 1920px;opacity:.0;pointer-events:none}
+</style></head><body>
+<div id="st">
+  <!-- S1 hook: 10 000 vs 500 -->
+  <div class="layer navy" id="s1">
+    <div class="t big" id="s1q" style="top:240px;font-size:72px">Білетін бе едіңіз?</div>
+    <div class="card" id="cA" style="left:96px;top:400px;width:420px;height:600px;background:#0f1850">
+      <svg style="position:absolute;left:60px;top:90px" width="300" height="400" viewBox="0 0 400 520">
+        <rect x="60" y="0" width="280" height="80" rx="18" fill="#111"/><rect x="20" y="70" width="360" height="450" rx="50" fill="#2a2a2a"/>
+        <rect x="20" y="200" width="360" height="190" fill="#d22"/><text x="200" y="320" text-anchor="middle" font-family="I" font-weight="800" font-size="72" fill="#fff">WHEY</text></svg>
+    </div>
+    <div class="card" id="cB" style="left:564px;top:400px;width:420px;height:600px"><img src="media/premium_hand.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.35)"></div>
+    <div class="t" id="pA" style="top:1030px;left:96px;right:564px"><span class="chip r" style="font-size:58px">10 000 ₸</span></div>
+    <div class="t" id="pB" style="top:1030px;left:564px;right:98px"><span class="chip y2" style="font-size:58px">500 ₸</span></div>
+    <div class="t big" id="eq" style="top:640px;font-size:120px">=</div>
+    <div class="t lo big" id="s1a" style="top:1210px;font-size:50px;line-height:1.15">Ұнтақ протеин мен<br>құрттың құрамы<br><span class="y" style="font-size:96px">БІРДЕЙ</span></div>
+  </div>
+  <!-- S2 what is qurt -->
+  <div class="layer" id="s2"><img class="ph vid" id="p2" data-seq="prodA" data-n="127"><div class="dim"></div>
+    <div class="t big" id="s2a" style="top:560px;font-size:80px">Сонымен,</div>
+    <div class="t big y" id="s2b" style="top:680px;font-size:210px">ҚҰРТ</div>
+    <div class="t big" id="s2c" style="top:910px;font-size:80px">деген не?</div>
+  </div>
+  <!-- S3 how qurt is made: reference shots + Baraka factory -->
+  <div class="layer" id="s3"><img class="ph vid" id="p3"><div class="scrT" style="height:620px"></div>
+    <div class="t big" id="s3h" style="top:250px;font-size:72px">Құрт қалай жасалады?</div>
+    <div class="t lo" id="st1" style="top:1270px"><span class="step"><i>1</i>Мата арқылы сүзіледі</span></div>
+    <div class="t lo" id="st2" style="top:1270px"><span class="step"><i>2</i>Май мен су бөлінеді</span></div>
+    <div class="t lo" id="st3" style="top:1270px"><span class="step"><i>3</i>Дәміне қарай тұз</span></div>
+    <div class="t lo" id="st4" style="top:1270px"><span class="step"><i>4</i>Дайын құрт</span></div>
+  </div>
+  <!-- S4 how protein is made: reference shots in a card -->
+  <div class="layer navy" id="s4">
+    <div class="t big" id="s4h" style="top:250px;font-size:68px">Протеин қалай шығады?</div>
+    <div class="card" id="pc" style="left:98px;top:410px;width:884px;height:604px"><img id="p4" style="width:884px;height:604px"></div>
+    <div class="t big" id="c1" style="top:1060px;font-size:64px">Сүттен…</div>
+    <div class="t big" id="c2" style="top:1050px;font-size:56px;line-height:1.15"><span class="y">қант, су мен май</span><br>бөлініп алынады</div>
+    <div class="t big" id="c3" style="top:1060px;font-size:64px">қалғаны — <span class="y">ПРОТЕИН</span></div>
+  </div>
+  <!-- S5 2 pieces after gym -->
+  <div class="layer" id="s5"><img class="ph" id="p5" src="media/bio_hand.jpg"><div class="scrT"></div>
+    <div class="t big" id="s5a" style="top:250px;font-size:64px">Жаттығу залынан кейін</div>
+    <div class="t big y" id="s5b" style="top:350px;font-size:150px">2 дана құрт</div>
+    <div class="t big" id="s5c" style="top:530px;font-size:64px">— ең керемет шешім</div>
+  </div>
+  <!-- S6 protein share bars -->
+  <div class="layer navy" id="s6">
+    <div class="t big" id="s6h" style="top:250px;font-size:72px">Ақуыз мөлшері</div>
+    <div class="t" id="l1" style="top:440px;text-align:left;font-size:54px;font-weight:800">ҚҰРТ</div>
+    <div class="bar" id="b1" style="top:520px;background:#ffd84a"></div>
+    <div class="t" id="v1" style="top:550px;text-align:right;font-size:72px;font-weight:800;color:#1b2a86;text-shadow:none;padding-right:30px">50%+</div>
+    <div class="t" id="l2" style="top:760px;text-align:left;font-size:54px;font-weight:800">ЕТ</div>
+    <div class="bar" id="b2" style="top:840px;background:#fff"></div>
+    <div class="t" id="v2" style="top:870px;text-align:left;font-size:72px;font-weight:800;color:#fff"></div>
+    <div class="t big" id="s6f" style="top:1080px;font-size:58px;line-height:1.15">Құрттың жартысынан<br>астамы — <span class="y">ақуыз</span></div>
+  </div>
+  <!-- S7 moderation -->
+  <div class="layer" id="s7"><img class="ph" id="p7" src="media/premium_hang.jpg"><div class="scrT"></div>
+    <div class="t big" id="s7a" style="top:250px;font-size:72px">Бірақ құртты</div>
+    <div class="t big y" id="s7b" style="top:350px;font-size:130px">МӨЛШЕРМЕН</div>
+    <div class="t big" id="s7c" style="top:510px;font-size:72px">тұтыну керек</div>
+  </div>
+  <!-- S8 brand on packaging line -->
+  <div class="layer" id="s8"><img class="ph vid" id="p8" data-seq="pack" data-n="108"><div class="scrT"></div>
+    <div class="t big" id="s8a" style="top:250px;font-size:96px">BARAKA құрты</div>
+    <div class="t" id="s8b" style="top:390px;font-size:50px;font-weight:600">Bio · Premium · Super Qurt</div>
+  </div>
+  <!-- S9 end card -->
+  <div class="layer" id="s9" style="background:#fff">
+    <img id="logo" src="media/logo.png" style="position:absolute;left:165px;top:150px;width:750px;height:750px">
+    <div class="t big" id="s9a" style="top:830px;font-size:64px;color:#2e4189;text-shadow:none">Ақпарат пайдалы болса</div>
+    <div class="t big" id="s9b" style="top:930px;font-size:140px;color:#2e4189;text-shadow:none">САҚТАП АЛ</div>
+    <div class="t lo" id="s9c" style="top:1230px"><span class="chip" style="background:#2e4189;color:#fff">@baraka_n1_kz</span></div>
+  </div>
+  <div id="flash" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none"></div>
+  <div id="safe"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), P=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.7,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function pop(el,t,a,b,{dy=60,sc=.85,dur=.45,out=.25,dx=0}={}){
+  const i=back(P(t,a,a+dur)), o=eio(P(t,b-out,b)), v=P(t,a,a+dur*.6);
+  el.style.opacity=(t<a||t>b)?0:Math.min(v,1-o);
+  el.style.transform=`translate(${(1-eo(P(t,a,a+dur)))*dx}px,${(1-i)*dy}px) scale(${Math.min(1,sc+(1-sc)*i)})`;
+}
+const SC=[['s1',0,5.5],['s2',5.5,9],['s3',9,15.4],['s4',15.4,21],['s5',21,26],['s6',26,32],['s7',32,35.6],['s8',35.6,39.2],['s9',39.2,44]];
+window.DUR=44;
+function photo(id,t,a,b,{z0=1.0,z1=1.1,dx=0,dy=0,y0=0,shake=1}={}){
+  const p=P(t,a,b), ent=1-eo(P(t,a,a+.5));
+  const sh=(Math.sin(t*1.7)*5+Math.sin(t*3.1)*3)*shake, sv=(Math.cos(t*1.3)*5+Math.sin(t*2.6)*3)*shake;
+  const z=z0+(z1-z0)*eio(p)+ent*.18;
+  $(id).style.transform=`translate(${sh+dx*p}px,${y0+sv+dy*p}px) scale(${z}) rotate(${Math.sin(t*.9)*.6*shake}deg)`;
+  $(id).style.filter=ent>.02?`blur(${ent*14}px)`:'none';
+}
+function vid(id,t,a){const e=$(id),n=+e.dataset.n,k=cl(Math.floor((t-a)*30)+1,1,n);
+  const src=`media/${e.dataset.seq}/${String(k).padStart(4,'0')}.jpg`; if(e.getAttribute('src')!==src)e.setAttribute('src',src);}
+function seqAt(id,t,L){for(const [a,b,seq,n] of L)if(t>=a&&t<b){const k=cl(Math.floor((t-a)*30)+1,1,n);const src=`media/${seq}/${String(k).padStart(4,'0')}.jpg`;const e=$(id);if(e.getAttribute('src')!==src)e.setAttribute('src',src);return}}
+function card(el,t,a,b,dx){const i=back(P(t,a,a+.55)),o=eio(P(t,b-.3,b));el.style.opacity=t<a?0:1-o;el.style.transform=`translateX(${(1-i)*dx}px) rotate(${(1-i)*dx/60}deg)`}
+function seek(t){
+  for(const [id,a,b] of SC) $(id).style.display=(t>=a&&t<b)?'block':'none';
+  // S1
+  card($('cA'),t,.2,5.5,-700);card($('cB'),t,.5,5.5,700);
+  pop($('pA'),t,.9,5.5,{sc:.5});pop($('pB'),t,1.3,5.5,{sc:.5});
+  pop($('eq'),t,2.0,5.5,{sc:.3,dy:0});pop($('s1a'),t,2.5,5.5);pop($('s1q'),t,3.4,5.5);
+  // S2
+  vid('p2',t,5.5);photo('p2',t,5.5,9,{z0:1.2,z1:1.28,shake:0});
+  pop($('s2a'),t,5.8,9);pop($('s2b'),t,6.05,9,{sc:.4,dy:0});pop($('s2c'),t,6.4,9);
+  // S3: shot list
+  seqAt('p3',t,[[9,11.5,'refBag',76],[11.5,12.5,'refPress',30],[12.5,13.7,'refSalt',36],[13.7,15.4,'prodB',192]]);
+  photo('p3',t,9,15.4,{z0:1.0,z1:1.06,shake:0});
+  pop($('s3h'),t,9.2,15.4);
+  [['st1',9.3,11.5],['st2',11.5,12.5],['st3',12.5,13.7],['st4',13.7,15.4]].forEach(([id,x,y])=>pop($(id),t,x,y,{dy:30,sc:.9,dur:.3,out:.12}));
+  // S4: protein card
+  seqAt('p4',t,[[15.4,16.45,'pPowder',32],[16.45,17.4,'pCow',31],[17.4,19.4,'pSep',60],[19.4,21,'pScoop',50]]);
+  card($('pc'),t,15.5,21,0);$('pc').style.transform=`scale(${.9+.1*back(P(t,15.5,16))})`;
+  pop($('s4h'),t,15.6,21);
+  pop($('c1'),t,16.5,17.4,{out:.12});pop($('c2'),t,17.5,19.4,{out:.12});pop($('c3'),t,19.5,21,{sc:.6});
+  // S5
+  photo('p5',t,21,26,{z0:1.0,z1:1.1,y0:180});
+  pop($('s5a'),t,21.3,26);pop($('s5b'),t,21.7,26,{sc:.4,dy:0});pop($('s5c'),t,22.4,26);
+  // S6 bars: full width 886px = 60%
+  pop($('s6h'),t,26.2,32);pop($('l1'),t,26.6,32,{dy:0,dx:60});pop($('l2'),t,26.9,32,{dy:0,dx:60});
+  const g1=eo(P(t,27.2,28.4)),g2=eo(P(t,27.6,28.8)),fo=1-eio(P(t,31.7,32));
+  $('b1').style.width=(886*g1)+'px';$('b1').style.opacity=fo;
+  $('b2').style.width=(886*22.5/55*g2)+'px';$('b2').style.opacity=fo;
+  pop($('v1'),t,28.2,32,{dy:0,sc:.5});
+  $('v2').style.paddingLeft=(886*22.5/55+30)+'px';$('v2').textContent='20–25%';pop($('v2'),t,28.6,32,{dy:0,sc:.5});
+  pop($('s6f'),t,29.4,32);
+  // S7
+  photo('p7',t,32,35.6,{z0:1.0,z1:1.08,y0:180});
+  pop($('s7a'),t,32.3,35.6);pop($('s7b'),t,32.6,35.6,{sc:.4,dy:0});pop($('s7c'),t,33.0,35.6);
+  // S8
+  vid('p8',t,35.6);photo('p8',t,35.6,39.2,{z0:1.15,z1:1.25,shake:0,y0:120});
+  pop($('s8a'),t,35.9,39.2);pop($('s8b'),t,36.3,39.2);
+  // S9 (logo unchanged, only scaled)
+  const li=back(P(t,39.4,40.1));$('logo').style.opacity=P(t,39.4,39.65);$('logo').style.transform=`scale(${.6+.4*li})`;
+  pop($('s9a'),t,40.0,44.5);pop($('s9b'),t,40.4,44.5,{sc:.4,dy:0});pop($('s9c'),t,41.0,44.5);
+  let f=0;for(const b of [5.5,9,15.4,21,26,32,35.6,39.2]){const d=t-b;if(d>=0&&d<.25)f=Math.max(f,.55*(1-d/.25))}
+  $('flash').style.opacity=f;
+}
+// safe-zone checker: returns violations for visible text
+window.checkSafe=function(){const out=[];
+  document.querySelectorAll('.t').forEach(el=>{if(el.offsetParent===null)return;
+    if(parseFloat(getComputedStyle(el).opacity)<.05)return;
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
+    while(n=w.nextNode()){if(!n.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(n);
+      for(const q of r.getClientRects()){const right=q.bottom>1196?889:1000;
+        if(q.left<78||q.top<222||q.bottom>1544||q.right>right)out.push(`${el.id}: ${n.textContent.trim().slice(0,20)} [${q.left|0},${q.top|0},${q.right|0},${q.bottom|0}]`)}}});
+  return out};
+window.seek=seek;seek(0);
+</script></body></html>
