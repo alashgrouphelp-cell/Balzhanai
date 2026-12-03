@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:CG;font-weight:600;src:url(../fonts/fontsource-cormorant-garamond-5.3.0/package/files/cormorant-garamond-cyrillic-600-normal.woff);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:CG;font-weight:600;src:url(../fonts/fontsource-cormorant-garamond-5.3.0/package/files/cormorant-garamond-cyrillic-ext-600-normal.woff);unicode-range:U+0460-052F}
+@font-face{font-family:CG;font-weight:600;src:url(../fonts/fontsource-cormorant-garamond-5.3.0/package/files/cormorant-garamond-latin-600-normal.woff);unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+00D7}
+@font-face{font-family:MS;font-weight:600;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-cyrillic-600-normal.woff);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:MS;font-weight:600;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-cyrillic-ext-600-normal.woff);unicode-range:U+0460-052F}
+@font-face{font-family:MS;font-weight:600;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-latin-600-normal.woff);unicode-range:U+0000-00FF,U+2000-206F,U+00D7}
+@font-face{font-family:MS;font-weight:500;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-cyrillic-500-normal.woff);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:MS;font-weight:500;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-cyrillic-ext-500-normal.woff);unicode-range:U+0460-052F}
+@font-face{font-family:MS;font-weight:500;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-latin-500-normal.woff);unicode-range:U+0000-00FF,U+2000-206F,U+00D7}
+:root{--red:#8E1F1A;--gold:#E2C17C;--gold2:#B8893F}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+.abs{position:absolute;left:0;top:0}
+#shade{width:1080px;height:1920px;background:linear-gradient(to bottom,rgba(20,8,6,.55) 0,rgba(20,8,6,0) 22%,rgba(20,8,6,0) 52%,rgba(20,8,6,.78) 80%,rgba(20,8,6,.6) 100%)}
+#tag{top:130px;width:1080px;text-align:center;font:600 30px MS;letter-spacing:.42em;color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+#tag i{display:inline-block;width:70px;height:2px;background:var(--gold);vertical-align:middle;margin:0 22px;font-style:normal}
+#intro{top:110px;width:1080px;text-align:center}
+#intro .name{font:600 128px/1 CG;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+#intro .name span{display:inline-block}
+.line{display:inline-block;height:2px;background:linear-gradient(90deg,transparent,var(--gold));vertical-align:middle}
+#cap{top:1400px;left:70px;width:940px;text-align:center;font:600 58px/1.25 MS;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.75)}
+#cap b{color:var(--gold);font-weight:600}
+#title{left:90px;top:1270px;width:900px}
+#title .lab{font:600 30px MS;letter-spacing:.38em;color:var(--gold);margin-bottom:18px}
+#title .big{font:600 120px/1.02 CG;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .02em .08em}
+.w>span{display:inline-block}
+#rule{left:90px;top:1250px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+#end{width:1080px;height:1920px;background:var(--red)}
+#end .glow{position:absolute;left:-200px;top:400px;width:1480px;height:1000px;background:radial-gradient(closest-side,rgba(255,200,140,.16),transparent)}
+#house{position:absolute;left:390px;top:560px;width:300px;height:260px}
+#ename{position:absolute;top:900px;width:1080px;text-align:center;font:600 170px/1 CG;color:#fff}
+#ename span{display:inline-block}
+#elines{position:absolute;top:700px;width:1080px}
+#elines div{position:absolute;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold))}
+#eaddr{position:absolute;top:1140px;width:1080px;text-align:center;font:500 44px/1.6 MS;color:#f6e7c8;letter-spacing:.02em}
+#eaddr .k{font:600 28px MS;letter-spacing:.4em;color:var(--gold);display:block;margin-bottom:10px}
+#wipe{width:1080px;height:1920px;background:var(--red)}
+#wipeline{height:6px;width:1080px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold2))}
+</style></head><body>
+<div id=shade class=abs></div>
+<div id=tag class=abs><i></i>TASTI TILES<i></i></div>
+<div id=intro class=abs><div class=name></div><div style="margin-top:22px"><span class=line id=l1></span><span style="display:inline-block;width:24px"></span><span class=line id=l2 style="transform:scaleX(-1)"></span></div></div>
+<div id=cap class=abs></div>
+<div id=rule class=abs></div>
+<div id=title class=abs><div class=lab></div><div class=big></div></div>
+<div id=wipe class=abs></div><div id=wipeline class=abs></div>
+<div id=end class=abs><div class=glow></div>
+ <svg id=house viewBox="0 0 300 260"><defs><linearGradient id=g x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#F6E0A6"/><stop offset=.55 stop-color="#D9B26A"/><stop offset=1 stop-color="#A97A35"/></linearGradient></defs>
+  <g fill="url(#g)"><path id=roof d="M150 10 L295 135 L272 158 L150 53 L28 158 L5 135 Z"/><rect x="205" y="18" width="34" height="70"></rect>
+  <path id=body d="M60 150 L150 72 L240 150 L240 255 L172 255 L172 190 L128 190 L128 255 L60 255 Z"/></g></svg>
+ <div id=elines><div id=el1></div><div id=el2 style="transform:scaleX(-1)"></div></div>
+ <div id=ename></div>
+ <div id=eaddr><span class=k>МЕКЕНЖАЙЫМЫЗ</span>Бәйтерекова, 98 · Тәуке хан, 223</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const BAR=60/112*4, T=k=>k*BAR;
+function letters(el,txt){el.innerHTML=[...txt].map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('');return [...el.children]}
+function words(el,txt){el.innerHTML=txt.split(' ').map(w=>`<span class=w><span>${w}</span></span>`).join(' ');return [...el.querySelectorAll('.w>span')]}
+const nameL=letters(document.querySelector('#intro .name'),'Tasti Tiles');
+const enameL=letters($('ename'),'Tasti Tiles');
+// captions (speech) : [start,end,html]
+const caps=[[0.15,2.0,'<b>Tasti Tiles</b>-та'],[2.0,4.4,'<b>40×80</b> және <b>60×60</b>'],[4.4,6.3,'кафельдердің<br>кең таңдауы бар'],
+ [T(10)+0.05,T(10)+1.4,'Мекенжайымыз:'],[T(10)+1.4,T(10)+2.85,'<b>Бәйтерекова, 98</b>'],[T(10)+2.85,T(10)+4.4,'және <b>Тәуке хан, 223</b>'],[T(10)+4.4,T(13)-0.05,'Келіңіз, күтеміз!']];
+// montage titles: bar index -> [label, big]
+const titles={3:['ФОРМАТТАР','40×80 · 60×60'],4:['ТЕКСТУРА','Мәрмәр нақышы'],5:['КОЛЛЕКЦИЯ','Өрнекті плиткалар'],6:['TASTI TILES','Кең таңдау'],8:['ИНТЕРЬЕР','Үйіңізге — сән']};
+let curT=null,tw=[];
+function render(t){
+ // shade: on whenever video visible
+ $('shade').style.opacity= t<T(13)?1:0;
+ // intro name (0 - 6.43)
+ const intro=$('intro'); intro.style.opacity= t<T(3)? 1-eo((t-(T(3)-0.35))/0.35):0;
+ nameL.forEach((s,i)=>{const p=eo((t-0.1-i*0.05)/0.6);s.style.opacity=p;s.style.transform=`translateY(${(1-p)*40}px)`;s.style.filter=`blur(${(1-p)*8}px)`});
+ const lp=eo((t-0.6)/0.9); $('l1').style.width=$('l2').style.width=(lp*200)+'px';
+ // top tag during montage + address
+ const tagOn=t>=T(3)&&t<T(13); $('tag').style.opacity= tagOn? eo((t-T(3))/0.4)*(1-eo((t-(T(13)-0.3))/0.3)) :0;
+ // captions
+ const c=caps.find(c=>t>=c[0]&&t<c[1]); const cap=$('cap');
+ if(c){ if(cap.dataset.k!=c[2]){cap.innerHTML=c[2];cap.dataset.k=c[2]} const p=eo((t-c[0])/0.22); cap.style.opacity=p*(1-cl((t-(c[1]-0.08))/0.08)); cap.style.transform=`translateY(${(1-p)*24}px) scale(${0.96+0.04*p})`;}
+ else cap.style.opacity=0;
+ // montage titles
+ const bar=Math.floor(t/BAR+1e-6), tt=titles[bar], ti=$('title');
+ if(tt && t<T(10)){
+   if(curT!==bar){curT=bar; ti.querySelector('.lab').textContent=tt[0]; tw=words(ti.querySelector('.big'),tt[1]);}
+   const lt=t-T(bar);
+   const out=eio((lt-(BAR-0.28))/0.28);
+   tw.forEach((s,i)=>{const p=eo((lt-0.08-i*0.09)/0.5); s.style.transform=`translateY(${(1-p)*105}%)`;});
+   const lab=ti.querySelector('.lab'); const lpp=eo((lt-0.02)/0.4); lab.style.opacity=lpp; lab.style.letterSpacing=(0.6-0.22*lpp)+'em';
+   ti.style.opacity=1-out; ti.style.transform=`translateY(${-out*30}px)`; ti.style.filter=`blur(${out*6}px)`;
+   const rp=eo((lt-0.0)/0.45); $('rule').style.width=(rp*140)+'px'; $('rule').style.opacity=1-out;
+   // slow drift of title (parallax vs footage push-in)
+   ti.style.translate=`${-lt*6}px 0`;
+ } else { ti.style.opacity=0; $('rule').style.opacity=0; }
+ // end card: wipe up from bottom
+ const ws=T(13)-0.32, wp=eio((t-ws)/0.36);
+ $('wipe').style.transform=`translateY(${(1-wp)*1920}px)`; $('wipeline').style.transform=`translateY(${(1-wp)*1920-3}px)`;
+ $('wipeline').style.opacity= wp>0&&wp<1?1:0; $('wipe').style.opacity= wp>0?1:0;
+ const e=$('end'); const et=t-T(13);
+ e.style.opacity= et>=0?1:0;
+ if(et>=0){
+   const hp=back((et-0.0)/0.55); $('house').style.transform=`translateY(${(1-hp)*-70}px) scale(${0.85+0.15*hp})`; $('house').style.opacity=eo(et/0.25);
+   enameL.forEach((s,i)=>{const p=eo((et-0.18-i*0.035)/0.5);s.style.opacity=p;s.style.transform=`translateY(${(1-p)*36}px)`;s.style.filter=`blur(${(1-p)*6}px)`});
+   const lp2=eo((et-0.1)/0.7); const L=$('el1'),R=$('el2'); L.style.width=R.style.width=(lp2*300)+'px'; L.style.left=(70+300*(1-lp2))+'px'; R.style.left='710px';
+   const ap=eo((et-0.6)/0.5); $('eaddr').style.opacity=ap; $('eaddr').style.transform=`translateY(${(1-ap)*20}px)`;
+   const g=document.querySelector('#end .glow'); g.style.transform=`translateX(${et*30}px)`;
+ }
+}
+render(0);
+</script></body></html>
