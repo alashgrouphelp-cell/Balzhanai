@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NSD;font-style:italic;font-weight:900;src:url(../fonts/nsd/package/files/noto-serif-display-cyrillic-900-italic.woff);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:NSD;font-style:italic;font-weight:900;src:url(../fonts/nsd/package/files/noto-serif-display-cyrillic-ext-900-italic.woff);unicode-range:U+0460-052F}
+@font-face{font-family:NSD;font-style:italic;font-weight:900;src:url(../fonts/nsd/package/files/noto-serif-display-latin-900-italic.woff);unicode-range:U+0000-00FF,U+2000-206F,U+00D7}
+
+@font-face{font-family:CG;font-weight:600;src:url(../fonts/fontsource-cormorant-garamond-5.3.0/package/files/cormorant-garamond-cyrillic-600-normal.woff);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:CG;font-weight:600;src:url(../fonts/fontsource-cormorant-garamond-5.3.0/package/files/cormorant-garamond-cyrillic-ext-600-normal.woff);unicode-range:U+0460-052F}
+@font-face{font-family:CG;font-weight:600;src:url(../fonts/fontsource-cormorant-garamond-5.3.0/package/files/cormorant-garamond-latin-600-normal.woff);unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+00D7}
+@font-face{font-family:MS;font-weight:600;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-cyrillic-600-normal.woff);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:MS;font-weight:600;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-cyrillic-ext-600-normal.woff);unicode-range:U+0460-052F}
+@font-face{font-family:MS;font-weight:600;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-latin-600-normal.woff);unicode-range:U+0000-00FF,U+2000-206F,U+00D7}
+@font-face{font-family:MS;font-weight:500;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-cyrillic-500-normal.woff);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:MS;font-weight:500;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-cyrillic-ext-500-normal.woff);unicode-range:U+0460-052F}
+@font-face{font-family:MS;font-weight:500;src:url(../fonts/fontsource-montserrat-5.3.0/package/files/montserrat-latin-500-normal.woff);unicode-range:U+0000-00FF,U+2000-206F,U+00D7}
+:root{--gold:#E2C17C}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#sh{position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(to bottom,rgba(20,8,6,.30) 0,rgba(20,8,6,0) 22%,rgba(20,8,6,0) 58%,rgba(20,8,6,.45) 74%,rgba(20,8,6,.55) 100%)}
+#brand{position:absolute;top:255px;width:1080px;text-align:center;font:600 36px MS;letter-spacing:.42em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#brand svg{width:64px;height:56px;vertical-align:-10px;margin-right:18px}
+#t{position:absolute;top:1235px;width:1080px;text-align:center}
+#t .a{font:600 150px/1 CG;color:#fff;text-shadow:0 0 10px rgba(0,0,0,.45),0 6px 36px rgba(0,0,0,.6)}
+#t .a b{color:var(--gold);font-weight:600}
+#t .s{margin-top:28px;font:600 56px MS;color:#fff;letter-spacing:.04em;text-shadow:0 0 8px rgba(0,0,0,.7),0 3px 16px rgba(0,0,0,.8)}
+#t .s i{font-style:normal;color:var(--gold)}
+@font-face{font-family:BOSS;src:url(../fonts_drive/SF-Pro-Display-Heavy.otf)}
+
+@font-face{font-family:SOYUZ;src:url(../fonts_drive/SoyuzGroteskBold.otf)}
+#brand{font:400 42px BOSS;letter-spacing:.12em}
+#t{top:1180px}
+#t .a{font:400 108px/1.02 BOSS;text-transform:uppercase}
+#t .a b{display:block;font:400 190px/1 SOYUZ;text-transform:none;color:#C0121A;text-shadow:0 0 6px rgba(0,0,0,.3),0 4px 24px rgba(0,0,0,.45)}
+#t .s{font:400 64px BOSS;margin-top:18px}
+#t .s i{color:#fff}
+@font-face{font-family:SFI;src:url(../fonts_drive/SF-Pro-Display-BoldItalic.otf)}
+#t{top:1150px}
+#t .a{font:400 84px/1 SOYUZ;text-transform:none}
+#t .a b{font:400 230px/.9 BOSS;text-transform:uppercase;color:#C0121A;transform:scaleX(.82);letter-spacing:-.01em}
+#t .s{font:400 96px SFI;color:#C0121A;margin-top:10px}
+#t .s i{color:#C0121A}
+#brand{font:400 44px SOYUZ;letter-spacing:.02em}
+
+#t{top:1060px;left:80px;width:808px}
+
+#t .a{color:#C0121A}
+#t .a b{color:#fff;text-shadow:0 0 8px rgba(0,0,0,.55),0 4px 22px rgba(0,0,0,.6)}
+#t .s,#t .s i{color:#C0121A}
+#t .a,#t .s{text-shadow:0 0 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.7),0 2px 18px rgba(0,0,0,.6)}
+
+/* v8: reference-style composition: big serif-italic word, small words scattered at its corners, overlapping */
+.cmp{position:relative;width:790px;margin:0 auto}
+.cmp .r{position:relative;z-index:2;display:flex;justify-content:space-between;padding:0 60px;font:400 54px/1 SOYUZ;color:#C0121A;text-shadow:0 0 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.7),0 2px 18px rgba(0,0,0,.6);white-space:nowrap}
+.cmp .r.top{margin-bottom:-.34em} .cmp .r.bot{margin-top:-.30em}
+.cmp .big{position:relative;z-index:1;font:italic 900 124px/1 NSD;text-transform:uppercase;color:#fff;white-space:nowrap;text-align:center;letter-spacing:-.01em;text-shadow:0 0 10px rgba(0,0,0,.45),0 5px 26px rgba(0,0,0,.55)}
+.cmp .hw{display:block}
+
+#t{top:1120px;left:80px;width:808px}
+#t .cmp{width:808px} #t .cmp .r{font-size:76px;padding:0 40px} #t .cmp .big{font-size:250px;line-height:.95}
+#t .cmp .big{font-size:196px}
+
+/* v9: thicker big words (same-colour stroke), no outline-looking shadow */
+.cmp .big,#blk .big{-webkit-text-stroke:5px #fff;paint-order:stroke fill;text-shadow:0 10px 60px rgba(0,0,0,.28);line-height:.92;letter-spacing:.01em}
+#hook .cmp .big{-webkit-text-stroke:7px #fff}
+#t .cmp .big{-webkit-text-stroke:7px #fff}
+
+/* v10: red small words without outline; thicker via same-colour stroke + wide soft shadow */
+.cmp .r,#blk .lab{-webkit-text-stroke:2px #C0121A;paint-order:stroke fill;text-shadow:0 4px 40px rgba(0,0,0,.45),0 0 60px rgba(0,0,0,.25)}
+
+.cmp .r span:not(:empty){display:inline-block;padding:.10em .42em .14em;border-radius:40px;background:radial-gradient(ellipse at center,rgba(255,255,255,.55) 0%,rgba(255,255,255,.32) 42%,rgba(255,255,255,0) 72%);text-shadow:none!important}
+#t .cmp .big{font-size:126px}
+#t .cmp .r{font-size:64px;padding:0 20px}
+</style><style>/* ref look: flat red, no white blob, no glow; red words larger and tight to the big word */
+.cmp .r span:not(:empty),#blk .lab{background:none!important;padding:0 .06em!important;color:#C0121A!important;-webkit-text-stroke:1.5px #C0121A!important;paint-order:stroke fill;text-shadow:0 2px 10px rgba(0,0,0,.28)!important}
+.cmp .r span{font-size:1.2em}
+.cmp .r.top{margin-bottom:-.42em}.cmp .r.bot{margin-top:-.36em}
+#blk .lab{font-size:92px;margin-bottom:-.40em}
+.cmp .big,#blk .big{text-shadow:0 3px 16px rgba(0,0,0,.30)}</style></head><body>
+<img id=bg src="cov_spc.png"><div id=sh></div>
+<div id=brand><svg viewBox="0 0 300 260"><defs><linearGradient id=g x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0262C"/><stop offset=".55" stop-color="#C0121A"/><stop offset="1" stop-color="#8E0D12"/></linearGradient></defs><g fill="url(#g)"><path d="M150 10 L295 135 L272 158 L150 53 L28 158 L5 135 Z"></path><rect x="205" y="18" width="34" height="70"></rect><path d="M60 150 L150 72 L240 150 L240 255 L172 255 L172 190 L128 190 L128 255 L60 255 Z"></path></g></svg>TASTI TILES</div>
+<div id=t><div class=cmp><div class="r top"><span>SPC ме,</span><span></span></div><div class=big>ламинат</div><div class="r bot"><span>па?</span><span>қайсысы жақсы?</span></div></div></div>
+</body></html>
