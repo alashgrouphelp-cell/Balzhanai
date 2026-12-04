@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="kk"><head><meta charset="utf-8">
 <link rel="stylesheet" href="media/fonts/gf.css">
+<link rel="stylesheet" href="media/fonts/script.css">
 <style>
 @font-face{font-family:I;src:url(/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf);font-weight:800}
 @font-face{font-family:I;src:url(/usr/share/fonts/opentype/inter/Inter-SemiBold.otf);font-weight:600}
@@ -18,11 +19,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#141f66}
 .t.lo{left:209px;right:209px}
 .big{font-weight:800;letter-spacing:-1px;line-height:1.05}
 .big.y,.disp{font-family:Oswald;font-weight:700;text-transform:uppercase;letter-spacing:1px;line-height:1}
-.y{color:#ffd84a}
+.y{color:#f2f23a}
+.scr{font-family:Caveat;font-weight:700;color:#f2f23a;letter-spacing:0;text-transform:none;transform-origin:50% 50%;text-shadow:0 4px 18px rgba(0,0,0,.45)}
+#sub{position:absolute;left:209px;right:209px;top:1395px;text-align:center;font-family:Montserrat;font-weight:800;font-size:46px;line-height:1.12;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.55),0 8px 26px rgba(0,0,0,.6);pointer-events:none}
 .chip{display:inline-block;padding:16px 32px;border-radius:60px;background:#fff;color:#1b2a86;font-weight:800;font-size:46px;text-shadow:none}
-.chip.y2{background:#ffd84a}.chip.r{background:#ff4d4d;color:#fff}
+.chip.y2{background:#f2f23a}.chip.r{background:#ff4d4d;color:#fff}
 .step{display:inline-flex;align-items:center;gap:22px;padding:18px 40px 18px 18px;border-radius:70px;background:#fff;color:#1b2a86;font-weight:800;font-size:46px;text-shadow:none}
-.step i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:#ffd84a;font-size:40px}
+.step i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:#f2f23a;font-size:40px}
 .card{position:absolute;border-radius:40px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .bar{position:absolute;left:96px;height:150px;border-radius:30px;width:0}
 #safe{position:absolute;inset:0;background:url(media/safezone.jpg) 0 0/1080px 1920px;opacity:.0;pointer-events:none}
@@ -63,7 +66,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#141f66}
   <div class="layer" id="s2"><img class="ph vid" id="p2"><div class="scrT" style="height:820px"></div>
     <div class="t big" id="s2a" style="top:240px;font-size:72px">Сонымен,</div>
     <div class="t big y" id="s2b" style="top:330px;font-size:230px">ҚҰРТ</div>
-    <div class="t big" id="s2c" style="top:580px;font-size:72px">деген не?</div>
+    <div class="t scr" id="s2c" style="top:560px;font-size:120px">деген не?</div>
   </div>
   <!-- S3 how qurt is made: reference shots + Baraka factory -->
   <div class="layer" id="s3"><img class="ph vid" id="p3"><div class="scrT" style="height:620px"></div>
@@ -85,13 +88,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#141f66}
   <div class="layer" id="s5"><img class="ph vid" id="p5"><div class="scrT"></div>
     <div class="t big" id="s5a" style="top:250px;font-size:56px">Жаттығу залынан кейін</div>
     <div class="t big y" id="s5b" style="top:355px;font-size:110px;white-space:nowrap">2 дана құрт жеу</div>
-    <div class="t big" id="s5c" style="top:520px;font-size:64px">— ең керемет шешім</div>
+    <div class="t scr" id="s5c" style="top:470px;font-size:96px">ең керемет шешім</div>
   </div>
   <!-- S6 protein share bars -->
   <div class="layer navy" id="s6">
     <div class="t big" id="s6h" style="top:250px;font-size:72px">Ақуыз мөлшері</div>
     <div class="t" id="l1" style="top:440px;text-align:left;font-size:54px;font-weight:800">ҚҰРТ</div>
-    <div class="bar" id="b1" style="top:520px;background:#ffd84a"></div>
+    <div class="bar" id="b1" style="top:520px;background:#f2f23a"></div>
     <div class="t" id="v1" style="top:550px;text-align:right;font-size:72px;font-weight:800;color:#1b2a86;text-shadow:none;padding-right:30px">50%-дан астам</div>
     <div class="t" id="l2" style="top:760px;text-align:left;font-size:54px;font-weight:800">ЕТ</div>
     <div class="bar" id="b2" style="top:840px;background:#fff"></div>
@@ -102,20 +105,21 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#141f66}
   <div class="layer" id="s7"><img class="ph" id="p7" src="media/premium_hang.jpg"><div class="scrT"></div>
     <div class="t big" id="s7a" style="top:250px;font-size:72px">Бірақ құртты</div>
     <div class="t big y" id="s7b" style="top:345px;font-size:160px">МӨЛШЕРМЕН</div>
-    <div class="t big" id="s7c" style="top:530px;font-size:72px">тұтыну керек</div>
+    <div class="t scr" id="s7c" style="top:500px;font-size:104px">тұтыну керек</div>
   </div>
   <!-- S8 brand on packaging line -->
   <div class="layer" id="s8"><img class="ph vid" id="p8" data-seq="pack" data-n="108"><div class="scrT"></div>
     <div class="t big" id="s8a" style="top:250px;font-size:96px">BARAKA құрты</div>
     <div class="t" id="s8b" style="top:390px;font-size:50px;font-weight:600">Bio · Premium · Super Qurt</div>
   </div>
-  <!-- S9 end card -->
-  <div class="layer" id="s9" style="background:#fff">
-    <img id="logo" src="media/logo.png" style="position:absolute;left:165px;top:150px;width:750px;height:750px">
-    <div class="t big" id="s9a" style="top:830px;font-size:64px;color:#2e4189;text-shadow:none">Ақпарат пайдалы болса</div>
-    <div class="t big disp" id="s9b" style="top:930px;font-size:170px;color:#2e4189;text-shadow:none">САҚТАП АЛ</div>
-    <div class="t lo" id="s9c" style="top:1230px"><span class="chip" style="background:#2e4189;color:#fff">@baraka_n1_kz</span></div>
+  <!-- S9 end card: model throws the packs, picture blurs, text appears -->
+  <div class="layer" id="s9"><img class="ph vid" id="p9"><div id="d9" style="position:absolute;inset:0;background:#0d1650;opacity:0"></div>
+    <div id="lg" style="position:absolute;left:240px;top:250px;width:600px;height:300px;border-radius:40px;background:#fff;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)"><img src="media/logo.png" style="position:absolute;left:0;top:-150px;width:600px;height:600px"></div>
+    <div class="t scr" id="s9a" style="top:640px;font-size:86px;white-space:nowrap">Ақпарат пайдалы болса</div>
+    <div class="t big disp" id="s9b" style="top:790px;font-size:170px;color:#fff;white-space:nowrap">САҚТАП АЛ</div>
+    <div class="t lo" id="s9c" style="top:1230px"><span class="chip" style="background:#fff;color:#2e4189">@baraka_n1_kz</span></div>
   </div>
+  <div class="t lo" id="sub"></div>
   <div id="flash" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none"></div>
   <div id="safe"></div>
 </div>
@@ -131,11 +135,15 @@ function pop(el,t,a,b,{dy=60,sc=.85,dur=.45,out=.25,dx=0}={}){
 }
 const SC=[['s0',-4,0],['s1',0,5.5],['s2',5.5,9],['s3',9,15.4],['s4',15.4,21],['s5',21,26],['s6',26,32],['s7',32,35.6],['s8',35.6,39.2],['s9',39.2,44]];
 // time remap: design timeline -> actual timeline locked to the model's voice recording
-const MAP=[[-4,0],[0,8.0],[5.5,8.0],[9,10.0],[11.5,12.9],[12.5,14.5],[13.7,16.0],[15.4,17.0],[16.45,18.9],[17.4,19.5],[19.4,21.9],[21,23.5],[21.7,25.3],[26,28.2],[28.2,29.6],[28.6,33.1],[32,35.0],[32.6,36.0],[35.6,37.2],[39.2,37.2],[40.0,37.4],[40.4,38.8],[44,42.0]];
+const MAP=[[-4,0],[0,8.0],[5.5,8.0],[9,10.0],[11.5,12.9],[12.5,14.5],[13.7,16.0],[15.4,17.0],[16.45,18.9],[17.4,19.5],[19.4,21.9],[21,23.5],[21.7,25.3],[26,28.2],[28.2,29.6],[28.6,33.1],[32,35.0],[32.6,36.0],[35.6,37.2],[39.2,37.2],[40.0,38.2],[40.4,38.9],[44,42.0]];
 window.DUR=42.0;
 function toDes(t){for(let i=0;i<MAP.length-1;i++){const [d0,a0]=MAP[i],[d1,a1]=MAP[i+1];if(a1>a0&&(t<a1||i==MAP.length-2))return d0+(t-a0)*(d1-d0)/(a1-a0)}return MAP[MAP.length-1][0]}
 function toAct(T){for(let i=0;i<MAP.length-1;i++){const [d0,a0]=MAP[i],[d1,a1]=MAP[i+1];if(T<=d1||i==MAP.length-2)return a0+(T-d0)*(a1-a0)/(d1-d0)}}
 let TA=0;
+const SUB=[[0.32, 2.16, "10 000 теңге тұратын"], [2.16, 3.82, "ұнтақ протеиннің құрамы"], [3.82, 4.56, "шын мәнінде"], [4.56, 5.72, "500 теңге тұратын"], [5.72, 6.4, "құртпен бірдей"], [6.4, 7.9, "екенін білетін бе едіңіз?"], [8.0, 8.86, "Сонымен,"], [8.86, 10.0, "құрт деген не?"], [10.08, 10.94, "құрт — кәдімгі"], [10.94, 11.94, "мата арқылы"], [11.94, 12.94, "сүт құрамындағы"], [12.94, 13.62, "май мен су"], [13.62, 14.64, "бөлініп алынып"], [14.64, 15.48, "дәміне қарай"], [15.48, 17.0, "тұз қосылатын өнім"], [17.04, 18.52, "протеин өндіруде"], [18.52, 20.08, "кәдімгі сүттен қант,"], [20.08, 22.0, "сүттен май бөлініп,"], [22.02, 22.8, "қалған бөлігі"], [22.8, 23.5, "протеин болады"], [23.56, 24.1, "сондықтан"], [24.1, 25.5, "жаттығу залынан кейін"], [25.5, 26.94, "2 дана құрт жеу"], [26.94, 28.2, "ең керемет шешім"], [28.24, 29.1, "себебі құрттың"], [29.1, 30.4, "50 пайыздан астам"], [30.4, 32.1, "бөлігі ақуыздан тұрады"], [32.26, 33.7, "ал кәдімгі етте ол"], [33.7, 35.1, "20–25 пайыз"], [35.1, 36.04, "бірақ құртты"], [36.04, 37.3, "мөлшермен тұтыну керек"]];
+function subs(T){const e=$('sub');let cur=null;for(const x of SUB)if(T>=x[0]&&T<x[1])cur=x;
+  if(!cur){e.textContent='';e.style.opacity=0;return}
+  if(e.textContent!==cur[2])e.textContent=cur[2];const i=back(P(T,cur[0],cur[0]+.18));e.style.opacity=P(T,cur[0],cur[0]+.08);e.style.transform=`scale(${.85+.15*i})`;}
 function photo(id,t,a,b,{z0=1.0,z1=1.1,dx=0,dy=0,y0=0,shake=1}={}){
   const p=P(t,a,b), ent=1-eo(P(t,a,a+.5));
   const sh=(Math.sin(t*1.7)*5+Math.sin(t*3.1)*3)*shake, sv=(Math.cos(t*1.3)*5+Math.sin(t*2.6)*3)*shake;
@@ -158,7 +166,7 @@ function seekD(t){
     const c=eo(P(T,6.7,7.3));
     $('k1').style.filter=`grayscale(${c}) brightness(${1-.45*c})`;$('k1').style.transform+=` scale(${1-.12*c})`;
     $('kxp').style.strokeDashoffset=700*(1-c);
-    const g=back(P(T,6.8,7.4));$('k2').style.transform+=` scale(${1+.12*g})`;$('k2').style.boxShadow=`0 0 0 ${10*c}px #ffd84a, 0 30px 60px rgba(0,0,0,.35)`;
+    const g=back(P(T,6.8,7.4));$('k2').style.transform+=` scale(${1+.12*g})`;$('k2').style.boxShadow=`0 0 0 ${10*c}px #f2f23a, 0 30px 60px rgba(0,0,0,.35)`;
     $('ok').style.opacity=P(T,7.0,7.2);$('ok').style.transform=`scale(${back(P(T,7.0,7.45))})`;
     $('q1').style.opacity=Math.min(+$('q1').style.opacity,1-.6*c);
   }
@@ -168,7 +176,7 @@ function seekD(t){
   pop($('eq'),t,2.0,5.5,{sc:.3,dy:0});pop($('s1a'),t,2.5,5.5);pop($('s1q'),t,3.4,5.5);
   // S2
   seqAt('p2',t,[[5.5,9,'man_dump',283,99]]);photo('p2',t,5.5,9,{z0:1.2,z1:1.25,shake:0,y0:180});
-  pop($('s2a'),t,5.8,9);pop($('s2b'),t,6.05,9,{sc:.4,dy:0});pop($('s2c'),t,6.4,9);
+  pop($('s2a'),t,5.8,9);pop($('s2b'),t,6.05,9,{sc:.4,dy:0});pop($('s2c'),t,6.4,9);$('s2c').style.transform+=' rotate(-6deg)';
   // S3: shot list
   seqAt('p3',t,[[9,11.5,'prodA',127,0],[11.5,12.5,'prodB',192,0],[12.5,13.7,'prodB',192,50],[13.7,15.4,'prodB',192,100]]);
   photo('p3',t,9,15.4,{z0:1.12,z1:1.22,shake:0});
@@ -180,8 +188,8 @@ function seekD(t){
   pop($('s4h'),t,15.6,21);
   pop($('c1'),t,16.5,17.4,{out:.12});pop($('c2'),t,17.5,19.4,{out:.12});pop($('c3'),t,19.5,21,{sc:.6});
   // S5
-  seqAt('p5',t,[[21,26,'man_show',201,39]]);photo('p5',t,21,26,{z0:1.5,z1:1.54,shake:0,y0:520});
-  pop($('s5a'),t,21.3,26);pop($('s5b'),t,21.7,26,{sc:.4,dy:0});pop($('s5c'),t,22.4,26);
+  seqAt('p5',t,[[21,26,'man_show',201,87]]);photo('p5',t,21,26,{z0:1.5,z1:1.54,shake:0,y0:520});
+  pop($('s5a'),t,21.3,26);pop($('s5b'),t,21.7,26,{sc:.4,dy:0});pop($('s5c'),t,22.4,26);$('s5c').style.transform+=' rotate(-5deg)';
   // S6 bars: full width 886px = 60%
   pop($('s6h'),t,26.2,32);pop($('l1'),t,26.6,32,{dy:0,dx:60});pop($('l2'),t,26.9,32,{dy:0,dx:60});
   const g1=eo(P(t,27.2,28.4)),g2=eo(P(t,27.6,28.8)),fo=1-eio(P(t,31.7,32));
@@ -192,13 +200,16 @@ function seekD(t){
   pop($('s6f'),t,29.4,32);
   // S7
   photo('p7',t,32,35.6,{z0:1.0,z1:1.08,y0:180});
-  pop($('s7a'),t,32.3,35.6);pop($('s7b'),t,32.6,35.6,{sc:.4,dy:0});pop($('s7c'),t,33.0,35.6);
+  pop($('s7a'),t,32.3,35.6);pop($('s7b'),t,32.6,35.6,{sc:.4,dy:0});pop($('s7c'),t,33.0,35.6);$('s7c').style.transform+=' rotate(-5deg)';
   // S8
   vid('p8',t,35.6);photo('p8',t,35.6,39.2,{z0:1.15,z1:1.25,shake:0,y0:120});
   pop($('s8a'),t,35.9,39.2);pop($('s8b'),t,36.3,39.2);
-  // S9 (logo unchanged, only scaled)
-  const li=back(P(t,39.4,40.1));$('logo').style.opacity=P(t,39.4,39.65);$('logo').style.transform=`scale(${.6+.4*li})`;
-  pop($('s9a'),t,40.0,44.5);pop($('s9b'),t,40.4,44.5,{sc:.4,dy:0});pop($('s9c'),t,41.0,44.5);
+  // S9: throw plays sharp, then blurs; text on top
+  seqAt('p9',t,[[39.2,44,'man_dump',283,180]]);photo('p9',t,39.2,44,{z0:1.1,z1:1.16,shake:0,y0:120});
+  {const bl=eio(P(t,39.6,40.0));$('p9').style.filter=`blur(${bl*22}px)`;$('d9').style.opacity=.45*bl;}
+  {const li=back(P(t,39.9,40.3));$('lg').style.opacity=P(t,39.9,40.1);$('lg').style.transform=`scale(${.6+.4*li})`;}
+  pop($('s9a'),t,40.0,44.5,{sc:.6});pop($('s9b'),t,40.4,44.5,{sc:.4,dy:0});pop($('s9c'),t,41.0,44.5);
+  $('s9a').style.transform+=' rotate(-5deg)';
   let f=0;for(const b of [0,5.5,9,15.4,21,26,32,39.2]){const d=t-b;if(d>=0&&d<.25)f=Math.max(f,.55*(1-d/.25))}
   $('flash').style.opacity=f;
 }
@@ -211,5 +222,5 @@ window.checkSafe=function(){const out=[];
       for(const q of r.getClientRects()){const right=q.bottom>1196?889:1000;
         if(q.left<78||q.top<222||q.bottom>1544||q.right>right)out.push(`${el.id}: ${n.textContent.trim().slice(0,20)} [${q.left|0},${q.top|0},${q.right|0},${q.bottom|0}]`)}}});
   return out};
-window.seek=t=>{TA=t;seekD(toDes(t))};seek(0);
+window.seek=t=>{TA=t;seekD(toDes(t));subs(t)};seek(0);
 </script></body></html>
