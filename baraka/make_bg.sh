@@ -15,8 +15,13 @@ seg $U/*IMG_3845.mov 0.3 0.95 v06
 seg $U/*IMG_3844.mov 0.5 1.2  v07
 seg $U/*IMG_3854.mov 0.2 1.5  v08
 seg $U/*IMG_3853.mov 0.3 1.45 v09
-ffmpeg -v error -y -f lavfi -i color=c=0x1C2B63:s=1080x1920:r=30 -t 6.3 -pix_fmt yuv420p -c:v libx264 clips/v10.mp4
-for i in 00 01 02 03 04 05 06 07 08 09 10; do echo "file 'v$i.mp4'"; done > clips/list.txt
+ffmpeg -v error -y -f lavfi -i color=c=0x1C2B63:s=1080x1920:r=30 -t 6.1 -pix_fmt yuv420p -c:v libx264 clips/v10.mp4
+# meme: the closing meme of the original reference video (source.mov 19.3s-end), with its own sound
+ffmpeg -v error -y -ss 19.3 -i source.mov -t 3.866 -an -vf "$VF" -c:v libx264 -crf 14 -preset fast clips/v11.mp4
+for i in 00 01 02 03 04 05 06 07 08 09 10 11; do echo "file 'v$i.mp4'"; done > clips/list.txt
 ffmpeg -v error -y -f concat -i clips/list.txt -c:v libx264 -crf 14 -preset fast bg.mp4
 # voice: trim leading silence 0.7s, loudness-normalise
-ffmpeg -v error -y -ss 0.7 -i voice.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000" voice_n.wav
+ffmpeg -v error -y -ss 0.7 -i voice.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,atrim=0:29.133" voice_n.wav
+# meme sound appended after the voice
+ffmpeg -v error -y -ss 19.3 -i source.mov -t 3.866 -vn -af "loudnorm=I=-15:TP=-1.5,aresample=48000" -ac 1 meme.wav
+ffmpeg -v error -y -i voice_n.wav -i meme.wav -filter_complex "[0:a]apad=whole_dur=29.133[v0];[v0][1:a]concat=n=2:v=0:a=1[a]" -map "[a]" -ar 48000 voice_full.wav

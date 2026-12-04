@@ -45,6 +45,7 @@
   <div class="badge" id="b2" style="top:1204px"><div class="dot">✓</div>Жоғары сапа</div>
 </div>
 <div id="subs"></div>
+<div id="mememask" style="position:absolute;left:0;right:0;top:1402px;height:200px;background:#000;opacity:0"></div>
 <script>
 // Voice timings (s, after trimming 0.7s of leading silence). One card = what is on screen at once.
 const CARDS=[
@@ -81,7 +82,7 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const eo=x=>1-Math.pow(1-cl(x),3);
 const back=x=>{x=cl(x);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
 const lerp=(a,b,t)=>a+(b-a)*t;
-const CUT=12.6, END=23.03, BADGES=[24.2,25.7,26.6];
+const CUT=12.6, END=23.03, MEME=29.133, BADGES=[24.2,25.7,26.6];
 
 function render(t){
   CS.forEach(c=>{
@@ -93,7 +94,8 @@ function render(t){
   });
   {const f=document.getElementById('flash');const d=t-CUT;f.style.opacity=d>=-0.1&&d<0.3?(d<0?(d+0.1)/0.1*0.85:0.85*(1-d/0.3)):0;}
   const en=document.getElementById('end');
-  if(t>=END){const k=t-END;
+  document.getElementById('mememask').style.opacity=t>=MEME?1:0;
+  if(t>=END&&t<MEME){const k=t-END;
     en.style.clipPath=`circle(${lerp(0,1500,eo(k/0.45))}px at 540px 960px)`;en.style.opacity=1;
     document.getElementById('rays').style.transform=`rotate(${k*12}deg)`;
     const lg=document.getElementById('endlogo');
