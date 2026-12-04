@@ -148,8 +148,8 @@ function seekD(t){
   seqAt('p2',t,[[5.5,9,'man_dump',283,99]]);photo('p2',t,5.5,9,{z0:1.2,z1:1.25,shake:0,y0:180});
   pop($('s2a'),t,5.8,9);pop($('s2b'),t,6.05,9,{sc:.4,dy:0});pop($('s2c'),t,6.4,9);
   // S3: shot list
-  seqAt('p3',t,[[9,11.5,'refBag',76],[11.5,12.5,'refPress',30],[12.5,13.7,'refSalt',36],[13.7,15.4,'prodB',192]]);
-  photo('p3',t,9,15.4,{z0:1.0,z1:1.06,shake:0});
+  seqAt('p3',t,[[9,11.5,'man_think',298,102],[11.5,12.5,'man_dump',283,165],[12.5,13.7,'man_dump',283,213],[13.7,15.4,'prodB',192]]);
+  photo('p3',t,9,15.4,{z0:1.2,z1:1.25,shake:0,y0:180});
   pop($('s3h'),t,9.2,15.4);
   [['st1',9.3,11.5],['st2',11.5,12.5],['st3',12.5,13.7],['st4',13.7,15.4]].forEach(([id,x,y])=>pop($(id),t,x,y,{dy:30,sc:.9,dur:.3,out:.12}));
   // S4: protein card
