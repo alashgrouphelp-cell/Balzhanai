@@ -5,7 +5,7 @@ rng=np.random.default_rng(7)
 def rd(p):
     w=wave.open(p); x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(float)/32768
     return x.reshape(-1,w.getnchannels()).mean(1)
-voice=rd("voice.wav")[:N]; voice=np.pad(voice,(0,N-len(voice)))
+voice=rd("voice_c.wav")[:N]; voice=np.pad(voice,(0,N-len(voice)))
 mus=np.zeros(N); sfx=np.zeros(N)
 def midi(m): return 440*2**((m-69)/12)
 def add(buf,st,sig,g=1.0):
@@ -61,12 +61,12 @@ emph=set()
 for ch in TL["chunks"]:
     e=[j for j in ch if KEY.search(W[j]["w"])] or [max(ch,key=lambda j:len(W[j]["w"]))]
     emph|=set(e)
-    if W[ch[0]]["s"]>=4.0: swish(W[ch[0]]["s"])
+    if W[ch[0]]["s"]>=4.0: swish(W[ch[0]]["s"],.22,.04)
 for j,w in enumerate(W):
     if w["s"]<4.05: big=bool(HL.match(w["w"]))
     else: big=j in emph
-    if big: pop(w["s"],520+(j%4)*60,.16); add(sfx,w["s"],np.zeros(1))
-    else: tick2(w["s"],.045,2200+(j%3)*350)
+    if big: pop(w["s"],520+(j%4)*60,.10); add(sfx,w["s"],np.zeros(1))
+    else: tick2(w["s"],.025,2200+(j%3)*350)
 for b in TL["broll"]: tick2(b[1]+.1,.09,1800)   # chip lands
 sparkle(TL["aEnd"]-.05,.06); whoosh(TL["aEnd"]+.1,.45,.2); hit(TL["aEnd"]-.05,.22)
 for k in range(3): pop(TL["aEnd"]+.4+k*0.9,700,.05)   # button pulse blips
@@ -77,11 +77,11 @@ import os
 if os.path.exists("ny.wav"):
     ny=rd("ny.wav")[:N]; ny=np.pad(ny,(0,N-len(ny)))
     fi=int(.4*SR); ny[:fi]*=np.linspace(0,1,fi)
-    ny=ny/ (np.sqrt(np.mean(ny[:int(20*SR)]**2))+1e-9)*0.035   # quiet bed
+    ny=ny/ (np.sqrt(np.mean(ny[:int(20*SR)]**2))+1e-9)*0.026   # quiet bed
     mus=ny
 # sidechain: duck music under voice (~ -11 dB when speaking)
 ve=lp(np.abs(voice),0.0015); ve=ve/ (ve.max()+1e-9)
-duck=1-0.5*np.clip(ve*4,0,1); duck=lp(duck,0.0008)
+duck=1-0.78*np.clip(ve*5,0,1); duck=lp(duck,0.0008)
 mix=voice*1.0+mus*duck*0.85+sfx*0.6
 mix[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))
 mix=mix/np.max(np.abs(mix))*0.89
