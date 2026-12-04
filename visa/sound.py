@@ -46,14 +46,36 @@ hit(0.0,.3)
 for b in TL["broll"]: whoosh(b[1]); hit(b[1],.22)
 for c in TL["cuts"]:
     if not any(abs(c-b[1])<.05 for b in TL["broll"]): whoosh(c,.4,.14)
-for w in TL["words"]:
-    if w["s"]<4.05 and w["s"]>1.6: pop(w["s"],600,.05)
-hit(20.0,.3); pop(20.05,880,.12)
+import re
+KEY=re.compile(r"құжат|елге|заңды|жұмыс|бірге|бағыт|артық|нақты|кәсіби|ватсап",re.I)
+HL=re.compile(r"^(виза|қорқасыз|ба\?)$",re.I)
+def tick2(s,g=.05,f=2400):
+    n=int(.025*SR); tt=np.arange(n)/SR; add(sfx,s,np.sin(2*np.pi*f*tt)*np.exp(-tt*220)+.25*rng.standard_normal(n)*np.exp(-tt*350),g)
+def swish(s,L=.22,g=.07):
+    n=int(L*SR); tt=np.arange(n)/SR; y=lp(np.diff(rng.standard_normal(n),prepend=0),.5); add(sfx,s-L*.6,y*np.sin(np.pi*tt/L)**2,g)
+def sparkle(s,g=.05):
+    for k,m in enumerate((88,91,95,100)):
+        n=int(.25*SR); tt=np.arange(n)/SR; add(sfx,s+k*.045,np.sin(2*np.pi*midi(m)*tt)*np.exp(-tt*16),g)
+W=TL["words"]
+emph=set()
+for ch in TL["chunks"]:
+    e=[j for j in ch if KEY.search(W[j]["w"])] or [max(ch,key=lambda j:len(W[j]["w"]))]
+    emph|=set(e)
+    if W[ch[0]]["s"]>=4.0: swish(W[ch[0]]["s"])
+for j,w in enumerate(W):
+    if w["s"]<4.05: big=bool(HL.match(w["w"]))
+    else: big=j in emph
+    if big: pop(w["s"],520+(j%4)*60,.16); add(sfx,w["s"],np.zeros(1))
+    else: tick2(w["s"],.045,2200+(j%3)*350)
+for b in TL["broll"]: tick2(b[1]+.1,.09,1800)   # chip lands
+sparkle(TL["aEnd"]-.05,.06); whoosh(TL["aEnd"]+.1,.45,.2); hit(TL["aEnd"]-.05,.22)
+for k in range(3): pop(TL["aEnd"]+.4+k*0.9,700,.05)   # button pulse blips
+hit(20.0,.2)
 n=int(1.4*SR); tt=np.arange(n)/SR; add(sfx,TL["aEnd"]+.05,sum(a*np.sin(2*np.pi*midi(m)*tt) for m,a in((84,1),(91,.4)))*np.exp(-tt*3),.12)
 # sidechain: duck music under voice (~ -11 dB when speaking)
 ve=lp(np.abs(voice),0.0015); ve=ve/ (ve.max()+1e-9)
 duck=1-0.72*np.clip(ve*4,0,1); duck=lp(duck,0.0008)
-mix=voice*1.0+mus*duck*0.85+sfx*0.8
+mix=voice*1.0+mus*duck*0.85+sfx*1.15
 mix[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))
 mix=mix/np.max(np.abs(mix))*0.89
 st=np.stack([mix,mix],1); pcm=(np.clip(st,-1,1)*32767).astype(np.int16)

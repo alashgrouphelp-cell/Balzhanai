@@ -33,7 +33,7 @@
   #cap{position:absolute;left:60px;right:100px;top:1290px;text-align:center}
   #cap .bg{font-size:118px}
   /* CTA */
-  #cta{position:absolute;left:0;right:0;top:1070px;text-align:center;opacity:0}
+  #cta{position:absolute;left:0;right:0;top:260px;text-align:center;opacity:0}
   #ctaTop{font-weight:800;font-size:46px;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 4px 20px rgba(0,0,0,.6)}
   #btn{display:inline-flex;align-items:center;gap:26px;margin-top:20px;padding:30px 54px;border-radius:999px;background:var(--wa);
        font-weight:900;font-size:64px;color:#fff;text-transform:uppercase;box-shadow:0 20px 60px rgba(37,211,102,.45),0 0 0 6px rgba(255,255,255,.9)}
@@ -45,6 +45,7 @@
 <body>
 <div id="aw" style="background:radial-gradient(900px 1200px at 50% 40%,#16357F 0%,#0B1F4D 55%,#050C1E 100%)"><img id="abg"><img id="a"></div>
 <div id="shade"></div>
+<div id="topshade" style="position:absolute;left:0;right:0;top:0;height:700px;background:linear-gradient(180deg,rgba(5,12,30,.82) 0%,rgba(5,12,30,.7) 55%,rgba(5,12,30,0) 92%);pointer-events:none"></div>
 <div id="card"><img id="b"></div>
 <div id="bchip" class="chip"></div>
 
@@ -94,7 +95,6 @@ async function render(t){
   // punch-in alternates on each jump cut, slow drift inside
   const si=segIdx(t), s=T.segs[si], local=t-s[3];
   let z=(si%2?1.14:1.0)+local*0.008;
-  if(si===5 && t>18.05) z=1.22+(t-18.05)*0.01;            // "нақты ақпарат" punch
   if(t>T.aEnd) z+= (t-T.aEnd)*0.03;
   $('a').style.transform=`scale(${z})`;
   // B-roll card
@@ -123,7 +123,7 @@ async function render(t){
   const hook=$('hook');
   if(t<HOOK_END){
     hook.style.opacity=1-cl((t-(HOOK_END-0.12))/0.12);
-    hook.style.top=(br?1270:900)+'px';
+    hook.style.top=(br?1270:230)+'px';
     hook.style.transform=`scale(${br?0.8:1})`; hook.style.transformOrigin='50% 0';
     hookIdx.forEach(j=>{ const w=T.words[j], p=cl((t-w.s+0.06)/0.22), el=$('hw'+j);
       el.style.opacity=p; el.style.transform=`translateY(${(1-eo(p))*30}px) scale(${0.75+0.25*eob(p)})`+(el.parentNode.classList.contains('bg')?' skewX(-10deg)':''); });
@@ -140,12 +140,12 @@ async function render(t){
         el.style.opacity=on?1:0; el.style.transform=`translateY(${(1-eo(p))*18}px) scale(${on?0.85+0.15*eob(p):.85})`+(el.parentNode.classList.contains('bg')?' skewX(-10deg)':''); });
     }
   }
-  cap.style.top=(t>=19.95?1370:1290)+'px';
+  cap.style.top=(br?1290:240)+'px';
   // CTA
-  const cta=$('cta'); const cp=cl((t-20.0)/0.35);
-  cta.style.opacity=cp; const pulse=t>21.2?1+0.035*Math.sin((t-21.2)*7):1;
+  const cta=$('cta'); const cp=cl((t-T.aEnd+0.1)/0.35);
+  cta.style.opacity=cp; const pulse=t>T.aEnd+0.4?1+0.035*Math.sin((t-T.aEnd-0.4)*7):1;
   $('btn').style.transform=`scale(${(0.7+0.3*eob(cp))*pulse})`;
-  $('ctaTop').style.opacity=t>=T.aEnd-0.3?1:0;   // only after spoken, avoid duplicate with captions
+  $('ctaTop').style.opacity=1;
   grain(f);
   return true;
 }
