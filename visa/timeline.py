@@ -11,9 +11,9 @@ SEGS = [
     ("2578", 10.54, 12.64),
     ("2579", 0.12, 5.31),
     ("2581", 0.35, 3.41),
-    ("2581", 3.64, 5.93),
+    ("2581", 3.64, 5.62),
 ]
-FREEZE = 1.25  # hold last frame for the CTA
+FREEZE = 1.4   # end card (navy + NYC clip + CTA) after the last word
 
 # phrases: (clip, src_start, src_end, text) ; words spread by syllables inside
 PHRASES = [
@@ -77,6 +77,7 @@ for i, w in enumerate(words):
         chunks.append(cur); cur = []
 
 cuts = [o for _, _, _, o in out_segs[1:]]
+BROLL.append(("22938", round(A_END, 3), DUR, 2.0, ""))
 data = {"fps": FPS, "dur": DUR, "aEnd": round(A_END, 3), "segs": out_segs, "words": words,
         "chunks": chunks, "broll": BROLL, "cuts": cuts}
 open("timeline.json", "w").write(json.dumps(data, ensure_ascii=False, indent=1))
