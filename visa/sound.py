@@ -75,7 +75,7 @@ n=int(1.4*SR); tt=np.arange(n)/SR; add(sfx,TL["aEnd"]+.05,sum(a*np.sin(2*np.pi*m
 # sidechain: duck music under voice (~ -11 dB when speaking)
 ve=lp(np.abs(voice),0.0015); ve=ve/ (ve.max()+1e-9)
 duck=1-0.72*np.clip(ve*4,0,1); duck=lp(duck,0.0008)
-mix=voice*1.0+mus*duck*0.85+sfx*1.15
+mix=voice*1.0+mus*duck*0.85+sfx*0.6
 mix[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))
 mix=mix/np.max(np.abs(mix))*0.89
 st=np.stack([mix,mix],1); pcm=(np.clip(st,-1,1)*32767).astype(np.int16)
