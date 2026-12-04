@@ -28,10 +28,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#141f66}
 #safe{position:absolute;inset:0;background:url(media/safezone.jpg) 0 0/1080px 1920px;opacity:.0;pointer-events:none}
 </style></head><body>
 <div id="st">
-  <!-- S0 hook: model thinking -->
-  <div class="layer" id="s0"><img class="ph vid" id="p0"><div class="scrT" style="height:760px"></div>
-    <div class="t" id="s0a" style="top:250px"><span class="chip r disp" style="font-size:96px;padding:14px 44px">10 000 ₸</span></div>
-    <div class="t big" id="s0b" style="top:420px;font-size:64px">ұнтақ протеиннің құрамы…</div>
+  <!-- S0 hook: model thinks, protein on one side, qurt on the other, he chooses qurt -->
+  <div class="layer" id="s0"><img class="ph vid" id="p0"><div class="scrT" style="height:600px"></div>
+    <div class="card" id="k1" style="left:98px;top:560px;width:280px;height:400px;background:#0f1850">
+      <svg style="position:absolute;left:40px;top:70px" width="200" height="260" viewBox="0 0 400 520">
+        <rect x="60" y="0" width="280" height="80" rx="18" fill="#111"/><rect x="20" y="70" width="360" height="450" rx="50" fill="#2a2a2a"/>
+        <rect x="20" y="200" width="360" height="190" fill="#d22"/><text x="200" y="320" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="72" fill="#fff">WHEY</text></svg>
+      <svg id="kx" style="position:absolute;left:30px;top:50px" width="220" height="300"><path id="kxp" d="M20 20 L200 280 M200 20 L20 280" stroke="#ff3b3b" stroke-width="22" stroke-linecap="round" fill="none" stroke-dasharray="700" stroke-dashoffset="700"/></svg>
+    </div>
+    <div class="card" id="k2" style="left:702px;top:560px;width:280px;height:400px"><img src="media/premium_hand.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.4)"></div>
+    <div id="ok" style="position:absolute;left:910px;top:525px;width:96px;height:96px;border-radius:50%;background:#2e9e45;box-shadow:0 10px 24px rgba(0,0,0,.35);opacity:0">
+      <svg width="96" height="96"><path d="M26 50 L42 66 L72 32" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="t" id="q1" style="top:990px;left:98px;right:702px"><span class="chip r disp" style="font-size:58px">10 000 ₸</span></div>
+    <div class="t" id="q2" style="top:990px;left:702px;right:98px"><span class="chip y2 disp" style="font-size:58px">500 ₸</span></div>
+    <div class="t big" id="h1" style="top:250px;font-size:50px;white-space:nowrap">Ұнтақ протеин мен құрттың</div>
+    <div class="t big" id="h2" style="top:325px;font-size:56px">құрамы <span class="y disp" style="font-size:110px">БІРДЕЙ</span></div>
+    <div class="t lo" id="h3" style="top:1230px"><span class="chip" style="font-size:48px">Білетін бе едіңіз?</span></div>
   </div>
   <!-- S1 hook: 10 000 vs 500 -->
   <div class="layer navy" id="s1">
@@ -119,7 +131,7 @@ function pop(el,t,a,b,{dy=60,sc=.85,dur=.45,out=.25,dx=0}={}){
 }
 const SC=[['s0',-4,0],['s1',0,5.5],['s2',5.5,9],['s3',9,15.4],['s4',15.4,21],['s5',21,26],['s6',26,32],['s7',32,35.6],['s8',35.6,39.2],['s9',39.2,44]];
 // time remap: design timeline -> actual timeline locked to the model's voice recording
-const MAP=[[-4,0],[0,3.4],[5.5,8.0],[9,10.0],[11.5,12.9],[12.5,14.5],[13.7,16.0],[15.4,17.0],[16.45,18.9],[17.4,19.5],[19.4,21.9],[21,23.5],[21.7,25.3],[26,28.2],[28.2,29.6],[28.6,33.1],[32,35.0],[32.6,36.0],[35.6,37.2],[39.2,37.2],[40.0,37.4],[40.4,38.8],[44,42.0]];
+const MAP=[[-4,0],[0,8.0],[5.5,8.0],[9,10.0],[11.5,12.9],[12.5,14.5],[13.7,16.0],[15.4,17.0],[16.45,18.9],[17.4,19.5],[19.4,21.9],[21,23.5],[21.7,25.3],[26,28.2],[28.2,29.6],[28.6,33.1],[32,35.0],[32.6,36.0],[35.6,37.2],[39.2,37.2],[40.0,37.4],[40.4,38.8],[44,42.0]];
 window.DUR=42.0;
 function toDes(t){for(let i=0;i<MAP.length-1;i++){const [d0,a0]=MAP[i],[d1,a1]=MAP[i+1];if(a1>a0&&(t<a1||i==MAP.length-2))return d0+(t-a0)*(d1-d0)/(a1-a0)}return MAP[MAP.length-1][0]}
 function toAct(T){for(let i=0;i<MAP.length-1;i++){const [d0,a0]=MAP[i],[d1,a1]=MAP[i+1];if(T<=d1||i==MAP.length-2)return a0+(T-d0)*(a1-a0)/(d1-d0)}}
@@ -137,9 +149,19 @@ function seqAt(id,t,L){for(const [a,b,seq,n,off=0] of L)if(t>=a&&t<b){const A=to
 function card(el,t,a,b,dx){const i=back(P(t,a,a+.55)),o=eio(P(t,b-.3,b));el.style.opacity=t<a?0:1-o;el.style.transform=`translateX(${(1-i)*dx}px) rotate(${(1-i)*dx/60}deg)`}
 function seekD(t){
   for(const [id,a,b] of SC) $(id).style.display=(t>=a&&t<b)?'block':'none';
-  // S0
-  seqAt('p0',t,[[-4,0,'man_think',298,0]]);photo('p0',t,-4,0,{z0:1.0,z1:1.06,shake:0});
-  pop($('s0a'),t,-3.6,0,{sc:.5});pop($('s0b'),t,-1.6,0);
+  // S0 (timed in actual seconds, locked to the voice)
+  seqAt('p0',t,[[-4,0,'man_think',195,0]]);photo('p0',t,-4,0,{z0:1.0,z1:1.05,shake:0});
+  if(t<0.001){const T=TA;
+    card($('k1'),T,.2,8.0,-500);card($('k2'),T,3.9,8.0,500);
+    pop($('q1'),T,.5,8.0,{sc:.5});pop($('q2'),T,4.4,8.0,{sc:.5});
+    pop($('h1'),T,1.6,8.0);pop($('h2'),T,5.9,8.0,{sc:.6});pop($('h3'),T,6.6,8.0,{sc:.6});
+    const c=eo(P(T,6.7,7.3));
+    $('k1').style.filter=`grayscale(${c}) brightness(${1-.45*c})`;$('k1').style.transform+=` scale(${1-.12*c})`;
+    $('kxp').style.strokeDashoffset=700*(1-c);
+    const g=back(P(T,6.8,7.4));$('k2').style.transform+=` scale(${1+.12*g})`;$('k2').style.boxShadow=`0 0 0 ${10*c}px #ffd84a, 0 30px 60px rgba(0,0,0,.35)`;
+    $('ok').style.opacity=P(T,7.0,7.2);$('ok').style.transform=`scale(${back(P(T,7.0,7.45))})`;
+    $('q1').style.opacity=Math.min(+$('q1').style.opacity,1-.6*c);
+  }
   // S1
   card($('cA'),t,.2,5.5,-700);card($('cB'),t,.5,5.5,700);
   pop($('pA'),t,.9,5.5,{sc:.5});pop($('pB'),t,1.3,5.5,{sc:.5});
