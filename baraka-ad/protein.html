@@ -28,6 +28,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#141f66}
 #safe{position:absolute;inset:0;background:url(media/safezone.jpg) 0 0/1080px 1920px;opacity:.0;pointer-events:none}
 </style></head><body>
 <div id="st">
+  <!-- S0 hook: model thinking -->
+  <div class="layer" id="s0"><img class="ph vid" id="p0"><div class="scrT" style="height:760px"></div>
+    <div class="t" id="s0a" style="top:250px"><span class="chip r disp" style="font-size:96px;padding:14px 44px">10 000 ₸</span></div>
+    <div class="t big" id="s0b" style="top:420px;font-size:64px">ұнтақ протеиннің құрамы…</div>
+  </div>
   <!-- S1 hook: 10 000 vs 500 -->
   <div class="layer navy" id="s1">
     <div class="t big" id="s1q" style="top:240px;font-size:72px">Білетін бе едіңіз?</div>
@@ -42,11 +47,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#141f66}
     <div class="t big" id="eq" style="top:640px;font-size:120px">=</div>
     <div class="t lo big" id="s1a" style="top:1200px;font-size:46px;line-height:1.2">Ұнтақ протеин мен<br>құрттың құрамы<br><span class="y disp" style="font-size:120px;display:block;margin-top:14px">БІРДЕЙ</span></div>
   </div>
-  <!-- S2 what is qurt -->
-  <div class="layer" id="s2"><img class="ph vid" id="p2" data-seq="prodA" data-n="127"><div class="dim"></div>
-    <div class="t big" id="s2a" style="top:560px;font-size:80px">Сонымен,</div>
-    <div class="t big y" id="s2b" style="top:660px;font-size:250px">ҚҰРТ</div>
-    <div class="t big" id="s2c" style="top:940px;font-size:80px">деген не?</div>
+  <!-- S2 what is qurt: model dumps packs -->
+  <div class="layer" id="s2"><img class="ph vid" id="p2"><div class="scrT" style="height:820px"></div>
+    <div class="t big" id="s2a" style="top:240px;font-size:72px">Сонымен,</div>
+    <div class="t big y" id="s2b" style="top:330px;font-size:230px">ҚҰРТ</div>
+    <div class="t big" id="s2c" style="top:580px;font-size:72px">деген не?</div>
   </div>
   <!-- S3 how qurt is made: reference shots + Baraka factory -->
   <div class="layer" id="s3"><img class="ph vid" id="p3"><div class="scrT" style="height:620px"></div>
@@ -61,11 +66,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#141f66}
     <div class="t big" id="s4h" style="top:260px;font-size:60px">Протеин қалай шығады?</div>
     <div class="card" id="pc" style="left:98px;top:410px;width:884px;height:604px"><img id="p4" style="width:884px;height:604px"></div>
     <div class="t big" id="c1" style="top:1060px;font-size:64px">Сүттен…</div>
-    <div class="t big" id="c2" style="top:1050px;font-size:56px;line-height:1.15"><span class="y">қант, су мен май</span><br>бөлініп алынады</div>
+    <div class="t big" id="c2" style="top:1050px;font-size:56px;line-height:1.15">сүттен <span class="y">қант пен май</span><br>бөлініп алынады</div>
     <div class="t big" id="c3" style="top:1060px;font-size:64px">қалғаны — <span class="y disp" style="font-size:84px">ПРОТЕИН</span></div>
   </div>
   <!-- S5 2 pieces after gym -->
-  <div class="layer" id="s5"><img class="ph" id="p5" src="media/bio_hand.jpg"><div class="scrT"></div>
+  <div class="layer" id="s5"><img class="ph vid" id="p5"><div class="scrT"></div>
     <div class="t big" id="s5a" style="top:250px;font-size:56px">Жаттығу залынан кейін</div>
     <div class="t big y" id="s5b" style="top:355px;font-size:110px;white-space:nowrap">2 дана құрт жеу</div>
     <div class="t big" id="s5c" style="top:520px;font-size:64px">— ең керемет шешім</div>
@@ -112,11 +117,13 @@ function pop(el,t,a,b,{dy=60,sc=.85,dur=.45,out=.25,dx=0}={}){
   el.style.opacity=(t<a||t>b)?0:Math.min(v,1-o);
   el.style.transform=`translate(${(1-eo(P(t,a,a+dur)))*dx}px,${(1-i)*dy}px) scale(${Math.min(1,sc+(1-sc)*i)})`;
 }
-const SC=[['s1',0,5.5],['s2',5.5,9],['s3',9,15.4],['s4',15.4,21],['s5',21,26],['s6',26,32],['s7',32,35.6],['s8',35.6,39.2],['s9',39.2,44]];
-// time remap: design timeline (DES) stretched to voiceover-fitted timeline (ACT)
-const DES=[0,5.5,9,15.4,21,26,32,35.6,39.2,44], ACT=[0,8.7,12.0,19.5,27.2,32.8,41.1,44.5,47.5,52.3];
-window.DUR=ACT[ACT.length-1];
-function toDes(t){for(let i=0;i<ACT.length-1;i++)if(t<ACT[i+1]||i==ACT.length-2)return DES[i]+(t-ACT[i])*(DES[i+1]-DES[i])/(ACT[i+1]-ACT[i]);}
+const SC=[['s0',-4,0],['s1',0,5.5],['s2',5.5,9],['s3',9,15.4],['s4',15.4,21],['s5',21,26],['s6',26,32],['s7',32,35.6],['s8',35.6,39.2],['s9',39.2,44]];
+// time remap: design timeline -> actual timeline locked to the model's voice recording
+const MAP=[[-4,0],[0,3.4],[5.5,8.0],[9,10.0],[11.5,12.9],[12.5,14.5],[13.7,16.0],[15.4,17.0],[16.45,18.9],[17.4,19.5],[19.4,21.9],[21,23.5],[21.7,25.3],[26,28.2],[28.2,29.6],[28.6,33.1],[32,35.0],[32.6,36.0],[35.6,37.2],[39.2,37.2],[40.0,37.4],[40.4,38.8],[44,42.0]];
+window.DUR=42.0;
+function toDes(t){for(let i=0;i<MAP.length-1;i++){const [d0,a0]=MAP[i],[d1,a1]=MAP[i+1];if(a1>a0&&(t<a1||i==MAP.length-2))return d0+(t-a0)*(d1-d0)/(a1-a0)}return MAP[MAP.length-1][0]}
+function toAct(T){for(let i=0;i<MAP.length-1;i++){const [d0,a0]=MAP[i],[d1,a1]=MAP[i+1];if(T<=d1||i==MAP.length-2)return a0+(T-d0)*(a1-a0)/(d1-d0)}}
+let TA=0;
 function photo(id,t,a,b,{z0=1.0,z1=1.1,dx=0,dy=0,y0=0,shake=1}={}){
   const p=P(t,a,b), ent=1-eo(P(t,a,a+.5));
   const sh=(Math.sin(t*1.7)*5+Math.sin(t*3.1)*3)*shake, sv=(Math.cos(t*1.3)*5+Math.sin(t*2.6)*3)*shake;
@@ -126,16 +133,19 @@ function photo(id,t,a,b,{z0=1.0,z1=1.1,dx=0,dy=0,y0=0,shake=1}={}){
 }
 function vid(id,t,a){const e=$(id),n=+e.dataset.n,k=cl(Math.floor((t-a)*30)+1,1,n);
   const src=`media/${e.dataset.seq}/${String(k).padStart(4,'0')}.jpg`; if(e.getAttribute('src')!==src)e.setAttribute('src',src);}
-function seqAt(id,t,L){for(const [a,b,seq,n] of L)if(t>=a&&t<b){const k=cl(Math.floor((t-a)*30)+1,1,n);const src=`media/${seq}/${String(k).padStart(4,'0')}.jpg`;const e=$(id);if(e.getAttribute('src')!==src)e.setAttribute('src',src);return}}
+function seqAt(id,t,L){for(const [a,b,seq,n,off=0] of L)if(t>=a&&t<b){const A=toAct(a),D=toAct(b)-A,avail=n-off,rate=(avail/30>=D)?30:avail/D;const k=cl(Math.floor((TA-A)*rate)+1+off,1,n);const src=`media/${seq}/${String(k).padStart(4,'0')}.jpg`;const e=$(id);if(e.getAttribute('src')!==src)e.setAttribute('src',src);return}}
 function card(el,t,a,b,dx){const i=back(P(t,a,a+.55)),o=eio(P(t,b-.3,b));el.style.opacity=t<a?0:1-o;el.style.transform=`translateX(${(1-i)*dx}px) rotate(${(1-i)*dx/60}deg)`}
 function seekD(t){
   for(const [id,a,b] of SC) $(id).style.display=(t>=a&&t<b)?'block':'none';
+  // S0
+  seqAt('p0',t,[[-4,0,'man_think',298,0]]);photo('p0',t,-4,0,{z0:1.0,z1:1.06,shake:0});
+  pop($('s0a'),t,-3.6,0,{sc:.5});pop($('s0b'),t,-1.6,0);
   // S1
   card($('cA'),t,.2,5.5,-700);card($('cB'),t,.5,5.5,700);
   pop($('pA'),t,.9,5.5,{sc:.5});pop($('pB'),t,1.3,5.5,{sc:.5});
   pop($('eq'),t,2.0,5.5,{sc:.3,dy:0});pop($('s1a'),t,2.5,5.5);pop($('s1q'),t,3.4,5.5);
   // S2
-  vid('p2',t,5.5);photo('p2',t,5.5,9,{z0:1.2,z1:1.28,shake:0});
+  seqAt('p2',t,[[5.5,9,'man_dump',283,99]]);photo('p2',t,5.5,9,{z0:1.2,z1:1.25,shake:0,y0:180});
   pop($('s2a'),t,5.8,9);pop($('s2b'),t,6.05,9,{sc:.4,dy:0});pop($('s2c'),t,6.4,9);
   // S3: shot list
   seqAt('p3',t,[[9,11.5,'refBag',76],[11.5,12.5,'refPress',30],[12.5,13.7,'refSalt',36],[13.7,15.4,'prodB',192]]);
@@ -148,7 +158,7 @@ function seekD(t){
   pop($('s4h'),t,15.6,21);
   pop($('c1'),t,16.5,17.4,{out:.12});pop($('c2'),t,17.5,19.4,{out:.12});pop($('c3'),t,19.5,21,{sc:.6});
   // S5
-  photo('p5',t,21,26,{z0:1.0,z1:1.1,y0:180});
+  seqAt('p5',t,[[21,26,'man_show',201,39]]);photo('p5',t,21,26,{z0:1.5,z1:1.54,shake:0,y0:520});
   pop($('s5a'),t,21.3,26);pop($('s5b'),t,21.7,26,{sc:.4,dy:0});pop($('s5c'),t,22.4,26);
   // S6 bars: full width 886px = 60%
   pop($('s6h'),t,26.2,32);pop($('l1'),t,26.6,32,{dy:0,dx:60});pop($('l2'),t,26.9,32,{dy:0,dx:60});
@@ -167,7 +177,7 @@ function seekD(t){
   // S9 (logo unchanged, only scaled)
   const li=back(P(t,39.4,40.1));$('logo').style.opacity=P(t,39.4,39.65);$('logo').style.transform=`scale(${.6+.4*li})`;
   pop($('s9a'),t,40.0,44.5);pop($('s9b'),t,40.4,44.5,{sc:.4,dy:0});pop($('s9c'),t,41.0,44.5);
-  let f=0;for(const b of [5.5,9,15.4,21,26,32,35.6,39.2]){const d=t-b;if(d>=0&&d<.25)f=Math.max(f,.55*(1-d/.25))}
+  let f=0;for(const b of [0,5.5,9,15.4,21,26,32,39.2]){const d=t-b;if(d>=0&&d<.25)f=Math.max(f,.55*(1-d/.25))}
   $('flash').style.opacity=f;
 }
 // safe-zone checker: returns violations for visible text
@@ -179,5 +189,5 @@ window.checkSafe=function(){const out=[];
       for(const q of r.getClientRects()){const right=q.bottom>1196?889:1000;
         if(q.left<78||q.top<222||q.bottom>1544||q.right>right)out.push(`${el.id}: ${n.textContent.trim().slice(0,20)} [${q.left|0},${q.top|0},${q.right|0},${q.bottom|0}]`)}}});
   return out};
-window.seek=t=>seekD(toDes(t));seek(0);
+window.seek=t=>{TA=t;seekD(toDes(t))};seek(0);
 </script></body></html>
