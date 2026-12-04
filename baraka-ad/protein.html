@@ -136,7 +136,11 @@ function pop(el,t,a,b,{dy=60,sc=.85,dur=.45,out=.25,dx=0}={}){
 const SC=[['s0',-4,0],['s1',0,5.5],['s2',5.5,9],['s3',9,15.4],['s4',15.4,21],['s5',21,26],['s6',26,32],['s7',32,35.6],['s8',35.6,39.2],['s9',39.2,44]];
 // time remap: design timeline -> actual timeline locked to the model's voice recording
 const MAP=[[-4,0],[0,8.0],[5.5,8.0],[9,10.0],[11.5,12.9],[12.5,14.5],[13.7,16.0],[15.4,17.0],[16.45,18.9],[17.4,19.5],[19.4,21.9],[21,23.5],[21.7,25.3],[26,28.2],[28.2,29.6],[28.6,33.1],[32,35.0],[32.6,36.0],[35.6,37.2],[39.2,37.2],[40.0,38.2],[40.4,38.9],[44,42.0]];
-window.DUR=42.0;
+// pause-cut warp: old (voice_clean) time <-> new (voice_tight) time; each gap squeezed to GL s
+const GAPS=[[7.65,7.98],[8.52,8.90],[9.71,10.09],[16.93,17.22],[21.12,21.99],[27.97,28.25],[34.97,35.35]],GL=0.13;
+function fwd(t){let o=0;for(const [s,e] of GAPS){if(t>=e)o+=(e-s-GL);else if(t>s)return t-o-(t-s)+(t-s)*GL/(e-s);}return t-o}
+function inv(u){let o=0;for(const [s,e] of GAPS){const ns=s-o;if(u>=ns+GL)o+=(e-s-GL);else if(u>ns)return s+(u-ns)*(e-s)/GL;}return u+o}
+window.DUR=+fwd(42.0).toFixed(3);
 function toDes(t){for(let i=0;i<MAP.length-1;i++){const [d0,a0]=MAP[i],[d1,a1]=MAP[i+1];if(a1>a0&&(t<a1||i==MAP.length-2))return d0+(t-a0)*(d1-d0)/(a1-a0)}return MAP[MAP.length-1][0]}
 function toAct(T){for(let i=0;i<MAP.length-1;i++){const [d0,a0]=MAP[i],[d1,a1]=MAP[i+1];if(T<=d1||i==MAP.length-2)return a0+(T-d0)*(a1-a0)/(d1-d0)}}
 let TA=0;
@@ -222,5 +226,5 @@ window.checkSafe=function(){const out=[];
       for(const q of r.getClientRects()){const right=q.bottom>1196?889:1000;
         if(q.left<78||q.top<222||q.bottom>1544||q.right>right)out.push(`${el.id}: ${n.textContent.trim().slice(0,20)} [${q.left|0},${q.top|0},${q.right|0},${q.bottom|0}]`)}}});
   return out};
-window.seek=t=>{TA=t;seekD(toDes(t));subs(t)};seek(0);
+window.seek=u=>{const t=inv(u);TA=t;seekD(toDes(t));subs(t)};seek(0);
 </script></body></html>

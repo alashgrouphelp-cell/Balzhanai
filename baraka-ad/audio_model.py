@@ -6,7 +6,14 @@ DES=[m[0] for m in MAP]; ACT=[m[1] for m in MAP]
 def act(T):
     for i in range(len(DES)-1):
         if DES[i+1]>DES[i] and (T<=DES[i+1] or i==len(DES)-2): return ACT[i]+(T-DES[i])*(ACT[i+1]-ACT[i])/(DES[i+1]-DES[i])
-D=ACT[-1]; N=int(SR*D); rng=np.random.default_rng(1)
+GAPS=[[7.65,7.98],[8.52,8.90],[9.71,10.09],[16.93,17.22],[21.12,21.99],[27.97,28.25],[34.97,35.35]]; GL=0.13
+def fwd(t):
+    o=0
+    for s,e in GAPS:
+        if t>=e: o+=e-s-GL
+        elif t>s: return s-o+(t-s)*GL/(e-s)
+    return t-o
+D=fwd(ACT[-1]); N=int(SR*D); rng=np.random.default_rng(1)
 mus=np.zeros((N,2)); sfx=np.zeros((N,2)); vo=np.zeros(N)
 def add(buf,sig,t,g=1.0,pan=0.0):
     i=int(t*SR); s=sig[:max(0,N-i)]
@@ -28,13 +35,13 @@ for k in range(int(D/beat)):
     if k%2==1 and t>4: add(mus,clap(),t,.5)
     add(mus,pluck(notes[k%8]*(.5 if k%4==0 else 1)),t,.5,-.2)
     add(mus,pluck(notes[(k+2)%8]*2,.25),t+beat/2,.18,.3)
-for b in [8.0,10.0,17.0,23.5,28.2,35.0,37.2]: add(sfx,whoosh(.4),b-.3,.45); add(sfx,kick(),b,.5)
-for T in [5.8,6.05,9.2,9.3,11.5,12.5,13.7,15.6,16.5,17.5,19.5,21.3,21.7,26.2,28.2,28.6,32.3,32.6,35.9,40.0,40.4]: add(sfx,pop(),act(T),.45)
-for tt in [.2,.5,1.6,3.9,4.4,5.9,6.6]: add(sfx,pop(),tt,.45)
-add(sfx,whoosh(.35),6.6,.4); add(sfx,pluck(784,.6)+pluck(988,.6),7.0,.6)  # choice chime
-add(mus,pluck(523.3,1.2)+pluck(659.3,1.2)+pluck(784,1.2),act(39.4),.7)
+for b in [8.0,10.0,17.0,23.5,28.2,35.0,37.2]: b=fwd(b); add(sfx,whoosh(.4),b-.3,.45); add(sfx,kick(),b,.5)
+for T in [5.8,6.05,9.2,9.3,11.5,12.5,13.7,15.6,16.5,17.5,19.5,21.3,21.7,26.2,28.2,28.6,32.3,32.6,35.9,40.0,40.4]: add(sfx,pop(),fwd(act(T)),.45)
+for tt in [.2,.5,1.6,3.9,4.4,5.9,6.6]: add(sfx,pop(),fwd(tt),.45)
+add(sfx,whoosh(.35),fwd(6.6),.4); add(sfx,pluck(784,.6)+pluck(988,.6),fwd(7.0),.6)  # choice chime
+add(mus,pluck(523.3,1.2)+pluck(659.3,1.2)+pluck(784,1.2),fwd(act(39.4)),.7)
 # voiceover: model's own recording (trimmed 1.2 s, cleaned)
-w=wave.open('vo/voice_clean.wav'); x=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)/32768
+w=wave.open('vo/voice_tight.wav'); x=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)/32768
 add(vo,x,0.0)
 env_=np.abs(vo); k0=int(.05*SR); env_=np.convolve(env_,np.ones(k0)/k0,'same'); mask=(env_>0.02).astype(float)
 # smooth ducking: music down to 30% under voice
