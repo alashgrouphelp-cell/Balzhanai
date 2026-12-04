@@ -13,7 +13,7 @@
   #aw{position:absolute;inset:0;overflow:hidden}
   #a{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 820px}
   #abg{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;filter:blur(34px) brightness(.38) saturate(1.1);opacity:0}
-  #shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,30,.0) 45%,rgba(5,12,30,.55) 78%,rgba(5,12,30,.75) 100%)}
+  #shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,30,0) 70%,rgba(5,12,30,.25) 100%)}
   #card{position:absolute;left:60px;top:250px;width:960px;height:1000px;border-radius:36px;overflow:hidden;
         box-shadow:0 30px 80px rgba(0,0,0,.6);border:4px solid rgba(255,255,255,.9);opacity:0}
   #b{position:absolute;left:-48px;top:-50px;width:1056px;height:1100px}
@@ -24,7 +24,7 @@
   #hook{position:absolute;left:0;right:0;top:930px;text-align:center}
   .ln{display:block;white-space:nowrap}
   .sm{font-family:'Inter Display';font-weight:800;font-size:48px;line-height:1.12;color:var(--yel);letter-spacing:.005em;
-      text-shadow:0 3px 0 rgba(0,0,0,.45),0 4px 18px rgba(0,0,0,.85)}
+      text-shadow:0 2px 0 rgba(0,0,0,.55),0 3px 14px rgba(0,0,0,.9)}
   .bg{font-family:PF;font-weight:900;font-size:112px;line-height:.98;text-transform:uppercase;color:#fff;letter-spacing:-.01em;
       text-shadow:0 6px 0 rgba(0,0,0,.25),0 14px 44px rgba(0,0,0,.6)}
   .w{display:inline-block;margin:0 .12em}
@@ -38,15 +38,15 @@
   #btn{display:inline-flex;align-items:center;gap:18px;margin-top:16px;padding:20px 40px;border-radius:999px;
        background:linear-gradient(160deg,#1F4590 0%,#0F2550 55%,#0A1A3C 100%);border:4px solid #C9D1DE;
        font-weight:800;font-size:44px;letter-spacing:.02em;color:#fff;text-transform:uppercase;box-shadow:0 16px 44px rgba(5,15,40,.6),inset 0 1px 0 rgba(255,255,255,.25)}
-  #grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
-  #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(0,0,0,.45) 100%);pointer-events:none}
+  #grain{position:absolute;inset:0;opacity:.0;mix-blend-mode:overlay;pointer-events:none}
+  #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 70%,rgba(0,0,0,.15) 100%);pointer-events:none}
   #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
 <div id="aw" style="background:radial-gradient(900px 1200px at 50% 40%,#16357F 0%,#0B1F4D 55%,#050C1E 100%)"><img id="abg"><img id="a"></div>
 <div id="shade"></div>
-<div id="topshade" style="position:absolute;left:0;right:0;top:0;height:700px;background:linear-gradient(180deg,rgba(5,12,30,.82) 0%,rgba(5,12,30,.7) 55%,rgba(5,12,30,0) 92%);pointer-events:none"></div>
+<div id="topshade" style="position:absolute;left:0;right:0;top:0;height:700px;background:linear-gradient(180deg,rgba(5,12,30,.5) 0%,rgba(5,12,30,.32) 50%,rgba(5,12,30,0) 85%);pointer-events:none"></div>
 <div id="card"><img id="b"></div>
 <div id="bchip" class="chip"></div>
 
