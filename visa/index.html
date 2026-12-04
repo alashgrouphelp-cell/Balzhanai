@@ -23,15 +23,15 @@
   /* hook */
   #hook{position:absolute;left:0;right:0;top:930px;text-align:center}
   .ln{display:block;white-space:nowrap}
-  .sm{font-family:'Inter Display';font-weight:800;font-size:62px;line-height:1.12;color:var(--yel);letter-spacing:.005em;
+  .sm{font-family:'Inter Display';font-weight:800;font-size:48px;line-height:1.12;color:var(--yel);letter-spacing:.005em;
       text-shadow:0 3px 0 rgba(0,0,0,.45),0 4px 18px rgba(0,0,0,.85)}
-  .bg{font-family:PF;font-weight:900;font-size:150px;line-height:.98;text-transform:uppercase;color:#fff;letter-spacing:-.01em;
+  .bg{font-family:PF;font-weight:900;font-size:112px;line-height:.98;text-transform:uppercase;color:#fff;letter-spacing:-.01em;
       text-shadow:0 6px 0 rgba(0,0,0,.25),0 14px 44px rgba(0,0,0,.6)}
   .w{display:inline-block;margin:0 .12em}
   .bg .w{margin:0 .06em}
   /* captions */
   #cap{position:absolute;left:60px;right:100px;top:1290px;text-align:center}
-  #cap .bg{font-size:118px}
+  #cap .bg{font-size:88px}
   /* CTA */
   #cta{position:absolute;left:0;right:0;top:260px;text-align:center;opacity:0}
   #ctaTop{font-weight:800;font-size:46px;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 4px 20px rgba(0,0,0,.6)}
@@ -111,7 +111,7 @@ async function render(t){
     card.style.transform=`translateY(${prevAdj?0:(1-e)*80}px) scale(${sc})`;
     card.style.filter=`blur(${(1-e)*8}px)`;
     $('b').style.transform=`scale(${1+(t-br[1])*0.025})`;
-    $('abg').style.opacity=(T.segs[si][0]==='2579')?0:1;
+    $('abg').style.opacity=0; $('a').style.opacity=0;
     chip.textContent=br[4]; const cp=cl((t-br[1]-0.08)/0.3);
     chip.style.opacity=cp; chip.style.transform=`translateX(${(1-eo(cp))*-60}px)`;
     // hook moves up during b-roll so it does not cover the card centre too much

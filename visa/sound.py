@@ -72,9 +72,16 @@ sparkle(TL["aEnd"]-.05,.06); whoosh(TL["aEnd"]+.1,.45,.2); hit(TL["aEnd"]-.05,.2
 for k in range(3): pop(TL["aEnd"]+.4+k*0.9,700,.05)   # button pulse blips
 hit(20.0,.2)
 n=int(1.4*SR); tt=np.arange(n)/SR; add(sfx,TL["aEnd"]+.05,sum(a*np.sin(2*np.pi*midi(m)*tt) for m,a in((84,1),(91,.4)))*np.exp(-tt*3),.12)
+# background song from the user's New York clip replaces generated music
+import os
+if os.path.exists("ny.wav"):
+    ny=rd("ny.wav")[:N]; ny=np.pad(ny,(0,N-len(ny)))
+    fi=int(.4*SR); ny[:fi]*=np.linspace(0,1,fi)
+    ny=ny/ (np.sqrt(np.mean(ny[:int(20*SR)]**2))+1e-9)*0.035   # quiet bed
+    mus=ny
 # sidechain: duck music under voice (~ -11 dB when speaking)
 ve=lp(np.abs(voice),0.0015); ve=ve/ (ve.max()+1e-9)
-duck=1-0.72*np.clip(ve*4,0,1); duck=lp(duck,0.0008)
+duck=1-0.5*np.clip(ve*4,0,1); duck=lp(duck,0.0008)
 mix=voice*1.0+mus*duck*0.85+sfx*0.6
 mix[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))
 mix=mix/np.max(np.abs(mix))*0.89
