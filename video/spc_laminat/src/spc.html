@@ -257,7 +257,7 @@ function render(t){
    document.querySelector('#end .glow').style.transform=`translateX(${et*30}px)`;
  }
 }
-const CUTS=[102,204,272,323,357,425,476,544,612,681,749,817,868,919,1055].map(f=>f/30);
+const CUTS=[102,204,272,323,357,425,476,544,612,681,749,783,817,868,919,1055].map(f=>f/30);
 const gctx=$('grain').getContext('2d'); const gimg=gctx.createImageData(540,960);
 function grain(f){let r=(f*2654435761)>>>0||1; const d=gimg.data; for(let i=0;i<d.length;i+=4){r^=r<<13;r>>>=0;r^=r>>>17;r^=r<<5;r>>>=0;const v=r&255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255} gctx.putImageData(gimg,0,0)}
 async function frame(t){
