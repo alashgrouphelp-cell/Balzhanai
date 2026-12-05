@@ -1,2 +1,7 @@
 src/
 *.wav
+frames/
+broll/
+stills/
+aroll.mov
+video_noaudio.mp4
