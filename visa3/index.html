@@ -39,7 +39,8 @@
   #cap{position:absolute;left:60px;right:60px;top:1290px;text-align:center}
   #cap.box{left:50%;right:auto;transform:translateX(-50%);padding:18px 34px 22px;border-radius:26px;background:rgba(11,31,77,.78);border:3px solid rgba(201,209,222,.9);box-shadow:0 14px 40px rgba(5,15,40,.45)}
   #cap .bg{font-size:66px}
-  #hook .bg{font-size:96px}
+  #hook .bg{font-size:104px}
+  #hook .sm{font-size:52px}
   #cap .sm{font-size:40px}
   /* CTA */
   #cta{position:absolute;left:0;right:0;top:260px;text-align:center;opacity:0}
@@ -88,10 +89,10 @@ function lines(idx,isEmph){ const L=[]; for(const j of idx){ const e=isEmph(j); 
   if(last&&last.e===e&&(!e||last.w.length<2)) last.w.push(j); else L.push({e,w:[j]}); } return L; }
 function fit(root,max){ root.querySelectorAll('.bg,.sm').forEach(el=>{ el.style.fontSize=''; const w=el.scrollWidth; if(w>max){ const fs=parseFloat(getComputedStyle(el).fontSize); el.style.fontSize=(fs*max/w)+'px'; } }); }
 function html(L,pre){ return L.map(l=>`<div class="ln ${l.e?'bg':'sm'}">`+l.w.map(j=>`<span class="w" id="${pre}${j}">${l.e?T.words[j].w:T.words[j].w.toLowerCase()}</span>`).join(' ')+'</div>').join(''); }
-// hook = the first sentence, word-synced: small line / two big lines / small line
-const HOOK_LINES=[[0,7,0],[7,9,1],[9,11,1],[11,16,0]];
-$('hook').innerHTML=HOOK_LINES.map(([a,b,big])=>`<div class="ln ${big?'bg':'sm'}">`+T.words.slice(a,b).map((w,k)=>`<span class="w" id="hw${a+k}">${big?w.w:w.w.toLowerCase()}</span>`).join(' ')+'</div>').join('');
-fit($('hook'),920);
+// hook = the first sentence in three screens, each replaces the previous one
+const HOOK_SCREENS=[[[0,3,1],[3,7,0]],[[7,9,1],[9,11,1]],[[11,16,0],[16,17,1]]];
+function hookScreen(k){ $('hook').innerHTML=HOOK_SCREENS[k].map(([a,b,big])=>`<div class="ln ${big?'bg':'sm'}">`+T.words.slice(a,b).map((w,q)=>`<span class="w" id="hw${a+q}">${big?w.w:w.w.toLowerCase()}</span>`).join(' ')+'</div>').join(''); fit($('hook'),920); $('hook').dataset.k=k; }
+hookScreen(0);
 // caption chunks (after hook)
 const KEY=/^(учеб|границ|знакомства|другие|вместе|страну|мечтали|путешествия|работу|учёбу|знакомства|возможности|визой|документ|ербол|основатель|ts|visas|эксперт|помогу|визы|заявку|путь|границей|оформления)/i;
 const NUM=/^5$/;
@@ -143,10 +144,12 @@ async function render(t){
   // HOOK (first 4.9 s): above the head, words pop in as he says them
   const hook=$('hook');
   if(t<HOOK_END){
-    hook.style.opacity=1-cl((t-(HOOK_END-0.12))/0.12); hook.style.top='120px'; hook.style.transform='none';
-    for(let j=0;j<16;j++){ const w=T.words[j], p=cl((t-w.s+0.06)/0.22), el=$('hw'+j), big=el.parentNode.classList.contains('bg');
+    let k=0; HOOK_SCREENS.forEach((sc,q)=>{ if(t>=T.words[sc[0][0]].s-0.06) k=q; });
+    if(hook.dataset.k!==String(k)) hookScreen(k);
+    hook.style.opacity=1-cl((t-(HOOK_END-0.12))/0.12); hook.style.top='170px'; hook.style.transform='none';
+    HOOK_SCREENS[k].forEach(([a,b,big])=>{ for(let j=a;j<b;j++){ const w=T.words[j], p=cl((t-w.s+0.06)/0.22), el=$('hw'+j);
       el.style.opacity=p; el.style.transform=`translateY(${(1-eo(p))*30}px) scale(${0.75+0.25*eob(p)})`+(big?' skewX(-10deg)':'');
-      if(big) el.style.color=t>=T.words[7].s?'#FFD84D':'#fff'; }
+      if(big) el.style.color=k===1?'#FFD84D':'#fff'; } });
   } else hook.style.opacity=0;
   // question card (interviewer) at the top, sentence by sentence; words light up as she says them
   const qc=$('qcard'); let qs=null; for(const q of QS) if(t>=q.s-0.15&&t<q.e) qs=q;
