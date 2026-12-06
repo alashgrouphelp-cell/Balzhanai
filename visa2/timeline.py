@@ -92,6 +92,23 @@ def silences(a, b, thr=-33.0, mind=0.3):
     return out
 
 KEEP = 0.09
+# extend each range end to where speech really stops (word timestamps end early): stop at >= 0.12 s below -33 dB,
+# then leave a small tail; the next range starts no earlier than that.
+CAP = {110.46: 110.72, 123.36: 123.38}   # her last question runs straight into his answer
+def _quiet(t): return all(ENV[int(t * 100) + k] < -33.0 for k in range(12))
+_ord = sorted(range(len(R)), key=lambda k: R[k][1])
+for _p, _k in enumerate(_ord):
+    role, a, b, text, chip = R[_k]
+    if _p + 1 < len(_ord) and R[_ord[_p + 1]][1] - b < 0.1 and R[_ord[_p + 1]][0] == role: continue   # back-to-back split of one sentence
+    e = b
+    while e < b + 0.8 and not _quiet(e): e += 0.01
+    e = round(e + 0.1, 3)
+    if _p + 1 < len(_ord) and R[_ord[_p + 1]][0] == role: e = min(e, R[_ord[_p + 1]][1] - 0.02)
+    e = min(e, CAP.get(b, 999))
+    R[_k] = (role, a, e, text, chip)
+    if _p + 1 < len(_ord):
+        n = _ord[_p + 1]; r2 = R[n]
+        if r2[1] < e: R[n] = (r2[0], e, max(r2[2], e + 0.3)) + r2[3:]
 segs = [HOOK + ("h",)]
 for ri, (role, a, b, text, chip) in enumerate(R):
     parts = [[a, b]]
