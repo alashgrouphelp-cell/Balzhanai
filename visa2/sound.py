@@ -26,7 +26,7 @@ def tick2(s,g=.05,f=2400):
 H=TL["hookEnd"]
 whoosh(H,.5,.22); hit(H,.2)                              # hook -> interview
 for b in TL["broll"][:-1]: whoosh(b[1],.4,.12); tick2(b[1]+.1,.08,1800)
-for s in TL["sections"][1:]: whoosh(s[1],.45,.15)
+for q in TL["qblocks"][1:]: whoosh(q["s"],.45,.15)
 for k in (2,3,4): pop(0.15+[0,0,0,0.2,0.35,0.5][k],560+k*40,.08)   # hook words land
 KEY=re.compile(r"^(нью|pace|манхэттен|америка|мувинг|доставка|такси|интернет|файбер|студент|қымбат|қолайлы|work|study|ts|visas|виза|аэропорт|жұмыс|үй|хабарласыңыздар|жазыңыздар|тәжірибем|дайынбыз|шетелге|критерийлер|тік|5$)",re.I)
 for w in TL["words"]:

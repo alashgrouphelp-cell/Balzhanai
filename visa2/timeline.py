@@ -152,6 +152,10 @@ for k, i in enumerate(aw):
 
 broll = [(i, s2o(a), s2o(b), ss, chip) for i, a, b, ss, chip in BROLL_SRC]
 broll.sort(key=lambda x: x[1])
+_seen = {}
+for k, b in enumerate(broll):
+    n = _seen.get(b[0], 0); _seen[b[0]] = n + 1
+    if n: broll[k] = (f"{b[0]}@{n}",) + tuple(b[1:])
 broll.append(("22938", A_END, DUR, 2.0, ""))
 # answer chips: (start, end, label)
 achips = []

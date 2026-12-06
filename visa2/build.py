@@ -25,7 +25,7 @@ run("ffmpeg", "-loglevel", "error", "-y", "-i", "aroll.mov", "-vn", "-ac", "1", 
 run("ffmpeg", "-loglevel", "error", "-y", "-i", "aroll.mov", "-q:v", "1", "-qmin", "1", "frames/a/%05d.jpg")
 for bid, os_, oe, ss, chip in TL["broll"]:
     d = oe - os_ + 0.2; os.makedirs(f"frames/{bid}", exist_ok=True)
-    run("ffmpeg", "-loglevel", "error", "-y", "-ss", str(ss), "-i", f"broll/{bid}.mp4", "-t", f"{d:.2f}",
+    run("ffmpeg", "-loglevel", "error", "-y", "-ss", str(ss), "-i", f"broll/{bid.split('@')[0]}.mp4", "-t", f"{d:.2f}",
         "-vf", f"fps={FPS},crop='min(iw,ih*0.96)':'min(ih,iw/0.96)',scale=1056:1100:flags=lanczos,eq=saturation=1.05:contrast=1.04",
         "-q:v", "1", "-qmin", "1", f"frames/{bid}/%04d.jpg")
 print("ok", len(os.listdir("frames/a")))
