@@ -56,7 +56,7 @@
 <div id="shade"></div>
 <div id="topshade" style="position:absolute;left:0;right:0;top:0;height:700px;background:linear-gradient(180deg,rgba(5,12,30,.5) 0%,rgba(5,12,30,.32) 50%,rgba(5,12,30,0) 85%);pointer-events:none"></div>
 <div id="card"><img id="b"><img id="pimg" src="profile.jpg" style="position:absolute;left:0;top:0;width:1170px;transform-origin:0 0;display:none">
-<svg id="ring" width="952" height="992" style="position:absolute;left:0;top:0;display:none"><ellipse id="ell" cx="430" cy="500" rx="395" ry="100" fill="none" stroke="#FFD84D" stroke-width="10" stroke-linecap="round" transform="rotate(-3 430 500)" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg></div>
+<svg id="ring" width="952" height="992" style="position:absolute;left:0;top:0;display:none"><ellipse id="ell" cx="370" cy="497" rx="330" ry="88" fill="none" stroke="#FFD84D" stroke-width="10" stroke-linecap="round" transform="rotate(-3 370 497)" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg></div>
 <div id="bchip" class="chip"></div>
 <div id="qchip" class="chip"></div>
 <div id="qcard"><div id="qlab" class="chip">СҰРАҚ</div><div id="qtxt"></div></div>
@@ -117,7 +117,7 @@ async function render(t){
     const isP=br[0]==='profile';
     $('b').style.display=isP?'none':''; $('pimg').style.display=isP?'':'none'; $('ring').style.display=isP?'':'none';
     card.style.background=isP?'#fff':'';
-    if(isP){ const lt=t-br[1], p=eo(cl((lt-0.15)/0.9)), s0=952/1170, s1=2.0, sc=s0+(s1-s0)*p, ty=(496-s1*793)*p;
+    if(isP){ const lt=t-br[1], p=eo(cl((lt-0.15)/0.9)), s0=952/1170, s1=1.7, sc=s0+(s1-s0)*p, ty=(496-s1*793)*p;
       $('pimg').style.transform=`translate(0px,${ty}px) scale(${sc})`;
       const q=cl((lt-1.0)/0.5); $('ell').setAttribute('stroke-dashoffset',String(100*(1-eo(q)))); $('ring').style.opacity=q>0?1:0; }
     else { const bf=Math.min(Math.floor((t-br[1])*FPS)+1, 9999);
