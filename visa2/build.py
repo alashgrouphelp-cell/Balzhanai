@@ -23,9 +23,18 @@ run("ffmpeg", "-loglevel", "error", "-y", "-i", "aroll.mov", "-vn", "-ac", "1", 
     "highpass=f=85,afftdn=nf=-30,acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=2,"
     "equalizer=f=3000:t=q:w=1:g=2.5", "voice_c.wav")
 run("ffmpeg", "-loglevel", "error", "-y", "-i", "aroll.mov", "-q:v", "1", "-qmin", "1", "frames/a/%05d.jpg")
+PHOTO_Y = {"hollywood": 0.6, "miami": 1.0, "la_night": 1.0, "pilot": 0.3}   # vertical crop position
+CROP_Y = {"2305": "595"}                                                    # user's own clip: keep feet + car
 for bid, os_, oe, ss, chip in [b for b in TL["broll"] if b[0] != "profile"]:
     d = oe - os_ + 0.2; os.makedirs(f"frames/{bid}", exist_ok=True)
+    if bid.startswith("ph_"):
+        name = bid[3:].split("@")[0]
+        run("ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-i", f"photos/{name}.jpg", "-t", f"{d:.2f}",
+            "-vf", f"fps={FPS},crop=iw:iw/0.96:0:(ih-iw/0.96)*{PHOTO_Y[name]},scale=1056:1100:flags=lanczos",
+            "-q:v", "1", "-qmin", "1", f"frames/{bid}/%04d.jpg")
+        continue
+    cy = CROP_Y.get(bid.split("@")[0], "(ih-oh)/2")
     run("ffmpeg", "-loglevel", "error", "-y", "-ss", str(ss), "-i", f"broll/{bid.split('@')[0]}.mp4", "-t", f"{d:.2f}",
-        "-vf", f"fps={FPS},crop='min(iw,ih*0.96)':'min(ih,iw/0.96)',scale=1056:1100:flags=lanczos,eq=saturation=1.05:contrast=1.04",
+        "-vf", f"fps={FPS},crop='min(iw,ih*0.96)':'min(ih,iw/0.96)':(iw-ow)/2:{cy},scale=1056:1100:flags=lanczos,eq=saturation=1.05:contrast=1.04",
         "-q:v", "1", "-qmin", "1", f"frames/{bid}/%04d.jpg")
 print("ok", len(os.listdir("frames/a")))
