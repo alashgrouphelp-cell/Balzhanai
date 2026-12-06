@@ -23,7 +23,7 @@ run("ffmpeg", "-loglevel", "error", "-y", "-i", "aroll.mov", "-vn", "-ac", "1", 
     "highpass=f=85,afftdn=nf=-30,acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=2,"
     "equalizer=f=3000:t=q:w=1:g=2.5", "voice_c.wav")
 run("ffmpeg", "-loglevel", "error", "-y", "-i", "aroll.mov", "-q:v", "1", "-qmin", "1", "frames/a/%05d.jpg")
-for bid, os_, oe, ss, chip in TL["broll"]:
+for bid, os_, oe, ss, chip in [b for b in TL["broll"] if b[0] != "profile"]:
     d = oe - os_ + 0.2; os.makedirs(f"frames/{bid}", exist_ok=True)
     run("ffmpeg", "-loglevel", "error", "-y", "-ss", str(ss), "-i", f"broll/{bid.split('@')[0]}.mp4", "-t", f"{d:.2f}",
         "-vf", f"fps={FPS},crop='min(iw,ih*0.96)':'min(ih,iw/0.96)',scale=1056:1100:flags=lanczos,eq=saturation=1.05:contrast=1.04",
