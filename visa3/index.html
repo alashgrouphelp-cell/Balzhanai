@@ -89,11 +89,11 @@ function lines(idx,isEmph){ const L=[]; for(const j of idx){ const e=isEmph(j); 
 function fit(root,max){ root.querySelectorAll('.bg,.sm').forEach(el=>{ el.style.fontSize=''; const w=el.scrollWidth; if(w>max){ const fs=parseFloat(getComputedStyle(el).fontSize); el.style.fontSize=(fs*max/w)+'px'; } }); }
 function html(L,pre){ return L.map(l=>`<div class="ln ${l.e?'bg':'sm'}">`+l.w.map(j=>`<span class="w" id="${pre}${j}">${l.e?T.words[j].w:T.words[j].w.toLowerCase()}</span>`).join(' ')+'</div>').join(''); }
 // hook = the first sentence, word-synced: small line / two big lines / small line
-const HOOK_LINES=[[0,7,0],[7,9,1],[9,11,1],[11,17,0]];
+const HOOK_LINES=[[0,7,0],[7,9,1],[9,11,1],[11,16,0]];
 $('hook').innerHTML=HOOK_LINES.map(([a,b,big])=>`<div class="ln ${big?'bg':'sm'}">`+T.words.slice(a,b).map((w,k)=>`<span class="w" id="hw${a+k}">${big?w.w:w.w.toLowerCase()}</span>`).join(' ')+'</div>').join('');
 fit($('hook'),920);
 // caption chunks (after hook)
-const KEY=/^(страну|мечтали|путешествия|работу|учёбу|знакомства|возможности|визой|документ|ербол|основатель|ts|visas|эксперт|помогу|визы|заявку|путь|границей|оформления)/i;
+const KEY=/^(учеб|границ|знакомства|другие|вместе|страну|мечтали|путешествия|работу|учёбу|знакомства|возможности|визой|документ|ербол|основатель|ts|visas|эксперт|помогу|визы|заявку|путь|границей|оформления)/i;
 const NUM=/^5$/;
 const QS=[]; T.qblocks.forEach(b=>{ let cur=[]; b.w.forEach((j,k)=>{ cur.push(j); if(/[.?!]$/.test(T.words[j].w)||k===b.w.length-1){ QS.push({w:cur,b}); cur=[]; } }); });
 QS.forEach(q=>{ q.s=T.words[q.w[0]].s; }); QS.forEach((q,i)=>{ q.e=(i+1<QS.length&&QS[i+1].b===q.b)?QS[i+1].s:q.b.e+0.5; });
@@ -144,7 +144,7 @@ async function render(t){
   const hook=$('hook');
   if(t<HOOK_END){
     hook.style.opacity=1-cl((t-(HOOK_END-0.12))/0.12); hook.style.top='120px'; hook.style.transform='none';
-    for(let j=0;j<17;j++){ const w=T.words[j], p=cl((t-w.s+0.06)/0.22), el=$('hw'+j), big=el.parentNode.classList.contains('bg');
+    for(let j=0;j<16;j++){ const w=T.words[j], p=cl((t-w.s+0.06)/0.22), el=$('hw'+j), big=el.parentNode.classList.contains('bg');
       el.style.opacity=p; el.style.transform=`translateY(${(1-eo(p))*30}px) scale(${0.75+0.25*eob(p)})`+(big?' skewX(-10deg)':'');
       if(big) el.style.color=t>=T.words[7].s?'#FFD84D':'#fff'; }
   } else hook.style.opacity=0;
