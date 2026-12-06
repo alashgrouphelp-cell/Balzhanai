@@ -38,7 +38,8 @@
   /* captions */
   #cap{position:absolute;left:60px;right:60px;top:1290px;text-align:center}
   #cap.box{left:50%;right:auto;transform:translateX(-50%);padding:18px 34px 22px;border-radius:26px;background:rgba(11,31,77,.78);border:3px solid rgba(201,209,222,.9);box-shadow:0 14px 40px rgba(5,15,40,.45)}
-  #cap .bg{font-size:88px}
+  #cap .bg{font-size:66px}
+  #cap .sm{font-size:40px}
   /* CTA */
   #cta{position:absolute;left:0;right:0;top:260px;text-align:center;opacity:0}
   #ctaTop{font-weight:800;font-size:38px;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 4px 20px rgba(0,0,0,.6)}
@@ -161,7 +162,7 @@ async function render(t){
     for(const c of T.chunks){ if(T.words[c[0]].role!=='a') continue; const s0=T.words[c[0]].s, e0=T.words[c[c.length-1]].e; if(t>=s0-0.05&&t<e0+0.35) ch=c; }
     if(ch && T.words[ch[0]].s>=HOOK_END-0.1){
       let em=ch.filter(j=>KEY.test(T.words[j].w)||NUM.test(T.words[j].w)).slice(0,2); if(!em.length) em=[ch.reduce((a,b)=>T.words[b].w.length>T.words[a].w.length?b:a)];
-      cap.innerHTML=html(lines(ch,j=>em.includes(j)),'cw'); fit(cap,860);
+      cap.innerHTML=html(lines(ch,j=>em.includes(j)),'cw'); fit(cap,720);
       ch.forEach(j=>{ const w=T.words[j], on=t>=w.s-0.03, p=cl((t-w.s+0.03)/0.16), el=$('cw'+j);
         el.style.opacity=on?1:0; el.style.transform=`translateY(${(1-eo(p))*18}px) scale(${on?0.85+0.15*eob(p):.85})`+(el.parentNode.classList.contains('bg')?' skewX(-10deg)':''); });
     }
