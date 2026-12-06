@@ -21,6 +21,11 @@
         background:var(--blue);border:3px solid #fff;border-radius:8px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
   #bchip{left:100px;top:218px;font-size:40px;padding:8px 22px}
   #qchip{left:50%;top:150px;font-size:38px;padding:8px 24px}
+  #qcard{position:absolute;left:70px;right:70px;top:150px;padding:54px 44px 34px;border-radius:30px;opacity:0;
+         background:linear-gradient(180deg,#FFFFFF,#EEF2F8);border:4px solid #C9D1DE;box-shadow:0 24px 60px rgba(5,15,40,.45);transform-origin:50% 0}
+  #qlab{position:absolute;left:36px;top:-26px;font-size:32px;padding:6px 20px}
+  #qtxt{font-family:'Inter Display';font-weight:800;font-size:50px;line-height:1.16;color:#0B1F4D;text-align:left}
+  #qtxt .w{margin:0 .1em 0 0;transition:none}
   /* hook */
   #hook{position:absolute;left:0;right:0;top:930px;text-align:center}
   .ln{display:block;white-space:nowrap}
@@ -51,6 +56,7 @@
 <div id="card"><img id="b"></div>
 <div id="bchip" class="chip"></div>
 <div id="qchip" class="chip"></div>
+<div id="qcard"><div id="qlab" class="chip">СҰРАҚ</div><div id="qtxt"></div></div>
 
 <div id="hook">
 
@@ -84,6 +90,8 @@ $('hook').innerHTML='<div class="ln bg">'+HOOKW.slice(0,3).map((w,k)=>`<span cla
 // caption chunks (after hook)
 const KEY=/^(нью|pace|манхэттен|америка|мувинг|доставка|такси|интернет|файбер|студент|қымбат|қолайлы|work|study|ts|visas|виза|аэропорт|жұмыс|үй|хабарласыңыздар|жазыңыздар|тәжірибем|дайынбыз|шетелге|критерийлер|тік)/i;
 const NUM=/^5$/;
+const QS=[]; T.qblocks.forEach(b=>{ let cur=[]; b.w.forEach((j,k)=>{ cur.push(j); if(/[.?!]$/.test(T.words[j].w)||k===b.w.length-1){ QS.push({w:cur,b}); cur=[]; } }); });
+QS.forEach((q,i)=>{ q.s=T.words[q.w[0]].s; q.e=(i+1<QS.length&&QS[i+1].b===q.b)?QS[i+1].s:q.b.e+0.5; });
 function segIdx(t){let k=0;T.segs.forEach((s,i)=>{if(t>=s[3]-1e-6)k=i});return k}
 async function setSrc(img,src){ if(img.getAttribute('src')!==src){ img.setAttribute('src',src); try{await img.decode()}catch(e){} } }
 // grain
@@ -132,15 +140,24 @@ async function render(t){
       el.style.opacity=p; el.style.transform=`translateY(${(1-eo(p))*30}px) scale(${0.75+0.25*eob(p)})`+(w[1]?' skewX(-10deg)':'');
       if(k===1||k===2) el.style.color=t>=HIT?'#FFD84D':'#fff'; });
   } else hook.style.opacity=0;
-  // section question chip
-  const q=$('qchip'); let sec=null; for(const x of T.sections) if(t>=x[1]) sec=x;
-  if(sec&&sec[2]&&!br&&t<T.aEnd){ const p=cl((t-sec[1])/0.3); q.textContent=sec[2]; q.style.opacity=p;
+  // question card (interviewer) at the top, sentence by sentence; words light up as she says them
+  const qc=$('qcard'); let qs=null; for(const q of QS) if(t>=q.s-0.15&&t<q.e) qs=q;
+  if(qs&&!br&&t>=HOOK_END){
+    if(qc.dataset.k!==String(qs.s)){ qc.dataset.k=String(qs.s); $('qtxt').innerHTML=qs.w.map(j=>`<span class="w" id="qw${j}">${T.words[j].w}</span>`).join(' '); }
+    const p=cl((t-qs.s+0.15)/0.3), out=cl((t-(qs.e-0.2))/0.2);
+    const first=QS.indexOf(qs)===0||QS[QS.indexOf(qs)-1].b!==qs.b;
+    qc.style.opacity=(first?eo(p):1)*(1-out); qc.style.transform=`translateY(${first?(1-eo(p))*-40:0}px) scale(${first?0.92+0.08*eob(p):1})`;
+    qs.w.forEach(j=>{ const el=$('qw'+j); el.style.opacity=t>=T.words[j].s-0.04?1:0.28; });
+  } else { qc.style.opacity=0; }
+  // answer topic chip
+  const q=$('qchip'); let ac=null; for(const x of T.achips) if(t>=x[0]&&t<x[1]) ac=x;
+  if(ac&&!br&&!qs){ const p=cl((t-ac[0])/0.3); q.textContent=ac[2]; q.style.opacity=p;
     q.style.transform=`translateX(-50%) scale(${0.8+0.2*eob(p)})`; } else q.style.opacity=0;
   // CAPTIONS
   const cap=$('cap'); cap.innerHTML='';
   if(t>=HOOK_END-0.01 && t<T.aEnd){
     let ch=null;
-    for(const c of T.chunks){ const s0=T.words[c[0]].s, e0=T.words[c[c.length-1]].e; if(t>=s0-0.05&&t<e0+0.35) ch=c; }
+    for(const c of T.chunks){ if(T.words[c[0]].role!=='a') continue; const s0=T.words[c[0]].s, e0=T.words[c[c.length-1]].e; if(t>=s0-0.05&&t<e0+0.35) ch=c; }
     if(ch && T.words[ch[0]].s>=HOOK_END-0.1){
       let em=ch.filter(j=>KEY.test(T.words[j].w)||NUM.test(T.words[j].w)).slice(0,2); if(!em.length) em=[ch.reduce((a,b)=>T.words[b].w.length>T.words[a].w.length?b:a)];
       cap.innerHTML=html(lines(ch,j=>em.includes(j)),'cw'); fit(cap,900);
@@ -148,7 +165,7 @@ async function render(t){
         el.style.opacity=on?1:0; el.style.transform=`translateY(${(1-eo(p))*18}px) scale(${on?0.85+0.15*eob(p):.85})`+(el.parentNode.classList.contains('bg')?' skewX(-10deg)':''); });
     }
   }
-  cap.style.top=(br?1290:(sec&&sec[2]?232:200))+'px';
+  cap.style.top=(br?1290:1380)+'px';
   // CTA
   const cta=$('cta'); const cp=cl((t-T.aEnd)/0.3);
   cta.style.opacity=cp; cta.style.top=(br?1300:260)+'px'; const pulse=t>T.aEnd+0.4?1+0.035*Math.sin((t-T.aEnd-0.4)*7):1;
