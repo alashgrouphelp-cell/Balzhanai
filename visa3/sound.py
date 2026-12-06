@@ -6,6 +6,11 @@ def rd(p):
     w=wave.open(p); x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(float)/32768
     x=x.reshape(-1,w.getnchannels()).mean(1); return np.pad(x[:N],(0,max(0,N-len(x))))
 voice=rd("voice_c.wav"); mus=rd("music.wav"); sfx=np.zeros(N)
+# background: the user's New York song instead of the generated bed, matched to the same loudness
+_g=np.sqrt(np.mean(mus**2)); w0=wave.open("ny.wav"); L=w0.getnframes()/w0.getframerate()
+ny=rd("ny.wav"); f=int(1.2*SR); e=int(min(L,DUR)*SR); ny[e-f:e]*=np.linspace(1,0,f); ny[e:]=0
+fi=int(.3*SR); ny[:fi]*=np.linspace(0,1,fi)
+mus=ny/(np.sqrt(np.mean(ny[:e]**2))+1e-9)*_g
 def midi(m): return 440*2**((m-69)/12)
 def add(buf,st,sig,g=1.0):
     i=int(st*SR); j=min(N,i+len(sig))
