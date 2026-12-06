@@ -23,10 +23,10 @@ R = [
 
 BROLL_SRC = [
     ("27988", 5.22, 6.24, 2.0, "ПУТЕШЕСТВИЯ"),
-    ("26921", 6.76, 9.46, 3.0, "НОВЫЕ ВОЗМОЖНОСТИ"),
+    ("u1", 6.76, 9.46, 0.5, "НОВЫЕ ВОЗМОЖНОСТИ"),
     ("27699", 10.66, 12.58, 12.0, "ВИЗА И ДОКУМЕНТЫ"),
     ("23115", 17.90, 21.76, 6.0, "ОФОРМЛЕНИЕ ВИЗЫ"),
-    ("1818", 21.88, 23.80, 2.0, "ОСТАВЬТЕ ЗАЯВКУ"),
+    ("u2", 24.70, 26.50, 9.5, "ВАШ ПУТЬ ЗА ГРАНИЦУ"),
 ]
 
 _w = wave.open("src/a_48k.wav"); _x = np.frombuffer(_w.readframes(_w.getnframes()), np.int16).astype(float) / 32768
@@ -125,7 +125,7 @@ _seen = {}  # unique ids for repeated clips
 for k, b in enumerate(broll):
     n = _seen.get(b[0], 0); _seen[b[0]] = n + 1
     if n: broll[k] = (f"{b[0]}@{n}",) + tuple(b[1:])
-broll.append(("11864", A_END, DUR, 4.0, ""))
+broll.append(("u3", A_END, DUR, 11.0, ""))
 # answer chips: (start, end, label)
 achips = []
 for ri, (role, a, b, text, chip) in enumerate(R):

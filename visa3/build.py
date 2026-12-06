@@ -24,7 +24,7 @@ run("ffmpeg", "-loglevel", "error", "-y", "-i", "aroll.mov", "-vn", "-ac", "1", 
     "equalizer=f=3000:t=q:w=1:g=2.5", "voice_c.wav")
 run("ffmpeg", "-loglevel", "error", "-y", "-i", "aroll.mov", "-q:v", "1", "-qmin", "1", "frames/a/%05d.jpg")
 PHOTO_Y = {"hollywood": 0.6, "miami": 1.0, "la_night": 1.0, "pilot": 0.3}   # vertical crop position
-CROP_Y = {"2305": "595"}                                                    # user's own clip: keep feet + car
+CROP_Y = {"2305": "595", "u1": "(ih-oh)*0.7", "u2": "(ih-oh)*0.55", "u3": "(ih-oh)*0.6"}                                                    # user's own clip: keep feet + car
 for bid, os_, oe, ss, chip in [b for b in TL["broll"] if b[0] != "profile"]:
     d = oe - os_ + 0.2; os.makedirs(f"frames/{bid}", exist_ok=True)
     if bid.startswith("ph_"):
