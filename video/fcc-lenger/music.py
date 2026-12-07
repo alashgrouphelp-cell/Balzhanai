@@ -1,6 +1,6 @@
 # Procedural corporate beat, 120 BPM, 24 s, + SFX (whoosh/impacts) on edit accents.
 import numpy as np, wave
-SR=48000; DUR=24.0; N=int(SR*DUR); B=0.5  # beat
+SR=48000; DUR=23.0; N=int(SR*DUR); B=0.5  # beat
 rng=np.random.default_rng(7)
 mus=np.zeros(N); sfx=np.zeros(N)
 def add(buf,t,sig,g=1.0):
@@ -40,7 +40,7 @@ for bar in range(12):  # 2 s per bar
     intro = t0<3.0
     for b in range(4):
         tb=t0+b*B
-        if tb>=22.0: break
+        if tb>=21.0: break
         if not intro or b>=2: add(mus,tb,kick(),0.9)
         if b in(1,3) and not intro: add(mus,tb,clap(),0.8)
         add(mus,tb+B/2,hat(),1.0); add(mus,tb,hat(),0.5)
@@ -58,10 +58,10 @@ def whoosh(d=.45):
     t=tt(d); n=rng.standard_normal(len(t)); n=lp(n,3)-lp(n,30)
     e=np.sin(np.pi*t/d)**2; return n*e*0.5
 add(sfx,1.6,riser(1.4)); add(sfx,3.0,impact(),0.8)
-add(sfx,19.2,riser(1.3)); add(sfx,20.5,impact(),0.9)
-for t in [3.0,6.45,10.7,12.35,14.45,18.5]: add(sfx,t-.15,whoosh(),0.6)
+add(sfx,18.2,riser(1.3)); add(sfx,19.5,impact(),0.9)
+for t in [3.0,6.25,9.65,11.3,13.5,17.5]: add(sfx,t-.15,whoosh(),0.6)
 # final sting: hold pad + kick at 22
-add(mus,22.0,kick(),1.0); add(mus,22.0,pad([57,60,64,69],2.0),2.0)
+add(mus,21.0,kick(),1.0); add(mus,21.0,pad([57,60,64,69],2.0),2.0)
 fade=np.clip((DUR-np.arange(N)/SR)/1.2,0,1)
 out=(mus+sfx)*fade
 out=out/np.max(np.abs(out))*0.8

@@ -69,10 +69,9 @@ const wa=el('wa',`<div class="ic">${WA_SVG}</div><div><div class="l">WhatsApp-қ
 // Subtitles: [start,end,text] in final timeline; words timed by vowel count
 const V=/[аәеёиоөуұүыіэюяАӘЕЁИОӨУҰҮЫІЭЮЯ]/g;
 const segs=[
- [3.10,3.98,['Бүгінгі нысанымыз —']],
- [4.18,14.48,['Леңгір қаласында','бой көтеріп жатқан','үш қабатты','коммерциялық ғимарат.','Бұл нысанның құрылысына','біздің зауытта өндірілген','темірбетон жабын плиталары','сатып алынды.','Біз жеке құрылыс','нысандарымен қатар,','ауқымды коммерциялық','және тұрғын үй','жобаларымен де','жұмыс істейміз.']],
- [14.65,16.86,['Құрылыс нысаныңызға','қажетті жабын плиталарының']],
- [16.95,20.35,['өлшемдері мен бағасын','білу үшін','төмендегі номерге','ватсапқа өтіңіз']]];
+ [3.08,13.38,['Бүгінгі нысанымыз —','Леңгір қаласында','бой көтеріп жатқан','үш қабатты','коммерциялық ғимарат.','Бұл нысанның құрылысына','біздің зауытта өндірілген','темірбетон жабын плиталары','сатып алынды.','Біз жеке құрылыс','нысандарымен қатар,','ауқымды коммерциялық','және тұрғын үй','жобаларымен де','жұмыс істейміз.']],
+ [13.55,15.76,['Құрылыс нысаныңызға','қажетті жабын плиталарының']],
+ [15.85,19.25,['өлшемдері мен бағасын','білу үшін','төмендегі номерге','ватсапқа өтіңіз']]];
 const subs=[];
 for(const [a,b,chunks] of segs){
   const words=chunks.map(c=>c.split(' ').map(w=>({w,n:Math.max(1,(w.match(V)||[]).length)})));
@@ -81,7 +80,7 @@ for(const [a,b,chunks] of segs){
 }
 const subEl=el('sub','');
 
-// Outro 20.5-24
+// Outro 19.5-23
 const outro=el('outro','');
 const ologo=el('ologo','<img src="assets/fcc_logo.png">');
 const oname=el('oname','FIRST CONCRETE COMPANY');
@@ -99,8 +98,8 @@ function set(e,o,tf=''){e.style.opacity=o;e.style.transform=tf;e.style.visibilit
 
 window.render=function(t){
   // logo: visible until outro
-  const lo=io(t,0.15,20.5,.5,.3); set(logo,lo.o,`scale(${0.6+0.4*lo.p})`);
-  set(gTop,clamp(t/0.3)*clamp((20.6-t)/0.3)); set(gBot,(t>3?clamp((t-3)/0.3):0)*clamp((20.6-t)/0.3));
+  const lo=io(t,0.15,19.5,.5,.3); set(logo,lo.o,`scale(${0.6+0.4*lo.p})`);
+  set(gTop,clamp(t/0.3)*clamp((19.6-t)/0.3)); set(gBot,(t>3?clamp((t-3)/0.3):0)*clamp((19.6-t)/0.3));
   // hook
   const hq=clamp((3.0-t)/0.25);
   hookBig.forEach((b,i)=>{const p=eb((t-0.1-i*0.18)/0.45);b.style.opacity=clamp((t-0.1-i*0.18)/0.2)*hq;b.style.transform=`scale(${0.4+0.6*p})`});
@@ -108,21 +107,21 @@ window.render=function(t){
   set(hook,hq>0?1:0,`translateY(${-(1-hq)*40}px)`);
   // titles/cards
   let r;
-  build(tLenger,t,3.0,6.4,.4);
-  card(c1,t,6.5,10.7);
-  card(c2,t,10.75,14.45); card(c3,t,12.4,14.45);
-  build(tPrice,t,14.5,20.45,.3);
-  r=io(t,18.55,20.45,.45); set(wa,r.o,`scale(${0.5+0.5*r.p})`);
+  build(tLenger,t,3.0,6.2,.4);
+  card(c1,t,6.25,9.6);
+  card(c2,t,9.65,13.4); card(c3,t,11.3,13.4);
+  build(tPrice,t,13.5,19.45,.3);
+  r=io(t,17.5,19.45,.45); set(wa,r.o,`scale(${0.5+0.5*r.p})`);
   // subtitles
   const cur=subs.find(s=>t>=s.a-0.04&&t<s.b+0.12);
   if(cur){subEl.innerHTML=cur.ws.map(x=>`<span class="${t>=x.a-0.02?'k':''}">${x.w}</span>`).join(' ');
     const p=eb((t-cur.a+0.04)/0.18);set(subEl,1,`scale(${0.9+0.1*p})`)} else set(subEl,0);
   // outro
-  const oo=clamp((t-20.5)/0.35); set(outro,oo);
-  r=io(t,20.6,99,.55); set(ologo,r.o,`scale(${0.3+0.7*r.p}) rotate(${(1-r.p)*-25}deg)`);
-  r=io(t,21.0,99,.4); set(oname,r.o,`translateY(${(1-r.p)*40}px)`);
-  r=io(t,21.3,99,.45); set(oslog,r.o,`scale(${0.8+0.2*r.p})`);
-  r=io(t,22.0,99,.45); set(owa,r.o,`translateY(${(1-r.p)*80}px)`);
+  const oo=clamp((t-19.5)/0.35); set(outro,oo);
+  r=io(t,19.6,99,.55); set(ologo,r.o,`scale(${0.3+0.7*r.p}) rotate(${(1-r.p)*-25}deg)`);
+  r=io(t,20.0,99,.4); set(oname,r.o,`translateY(${(1-r.p)*40}px)`);
+  r=io(t,20.3,99,.45); set(oslog,r.o,`scale(${0.8+0.2*r.p})`);
+  r=io(t,21.0,99,.45); set(owa,r.o,`translateY(${(1-r.p)*80}px)`);
 };
 render(0);
 </script></body></html>
