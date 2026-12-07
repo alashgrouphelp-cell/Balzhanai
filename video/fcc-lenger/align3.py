@@ -80,5 +80,8 @@ for W in (W1,W4):
         ws=[x for x in W if x['c']==ci]
         subs.append(dict(a=ws[0]['a'],b=ws[-1]['e']+0.1,ws=[dict(w=x['w'],a=x['a']) for x in ws]))
 for s,n in zip(subs,subs[1:]): s['b']=min(s['b'],n['a']-0.02)
-open('build/subs.js','w').write('window.SUBS='+json.dumps(subs,ensure_ascii=False)+';window.TL='+json.dumps(TL)+';')
+# outro slogan spoken on camera (IMG_2788, in-point 0 at TL.end)
+pk5=peaks(U+'d2cef772-IMG_2788.mov'); W5=align(['FCC — берік ғимараттардың сенімді негізі!'],pk5)
+SLOG=[dict(w=x['w'],a=round(x['a']+TL['end'],3)) for x in W5]; print('slogan',SLOG)
+open('build/subs.js','w').write('window.SUBS='+json.dumps(subs,ensure_ascii=False)+';window.TL='+json.dumps(TL)+';window.SLOG='+json.dumps(SLOG,ensure_ascii=False)+';')
 for s in subs: print(f"{s['a']:.2f}-{s['b']:.2f}", ' '.join(w['w'] for w in s['ws']))
