@@ -71,7 +71,7 @@ const V=/[аәеёиоөуұүыіэюяАӘЕЁИОӨУҰҮЫІЭЮЯ]/g;
 const subs=window.SUBS;
 const subEl=el('sub','');
 
-// Outro 30.6-34.2
+// Outro 29.5-33.0
 const outro=el('outro','');
 const ologo=el('ologo','<img src="assets/fcc_logo.png">');
 const oname=el('oname','FIRST CONCRETE COMPANY');
@@ -89,8 +89,8 @@ function set(e,o,tf=''){e.style.opacity=o;e.style.transform=tf;e.style.visibilit
 
 window.render=function(t){
   // logo: visible until outro
-  const lo=io(t,0.15,30.6,.5,.3); set(logo,lo.o,`scale(${0.6+0.4*lo.p})`);
-  set(gTop,clamp(t/0.3)*clamp((30.7-t)/0.3)); set(gBot,clamp(t/0.3)*clamp((30.7-t)/0.3));
+  const lo=io(t,0.15,29.5,.5,.3); set(logo,lo.o,`scale(${0.6+0.4*lo.p})`);
+  set(gTop,clamp(t/0.3)*clamp((29.6-t)/0.3)); set(gBot,clamp(t/0.3)*clamp((29.6-t)/0.3));
   // hook
   const hq=clamp((5.15-t)/0.25);
   hookBig.forEach((b,i)=>{const p=eb((t-0.1-i*0.18)/0.45);b.style.opacity=clamp((t-0.1-i*0.18)/0.2)*hq;b.style.transform=`scale(${0.4+0.6*p})`});
@@ -99,20 +99,20 @@ window.render=function(t){
   // titles/cards
   let r;
   build(tLenger,t,8.3,14.15,.45);
-  card(c1,t,14.25,18.8);
-  card(c2,t,18.9,23.95); card(c3,t,21.05,23.95);
-  build(tPrice,t,24.05,30.5,.3);
-  r=io(t,28.5,30.5,.45); set(wa,r.o,`scale(${0.5+0.5*r.p})`);
+  card(c1,t,14.25,19.75);
+  card(c2,t,19.8,24.45); card(c3,t,21.6,24.45);
+  build(tPrice,t,24.5,29.4,.3);
+  r=io(t,27.6,29.4,.45); set(wa,r.o,`scale(${0.5+0.5*r.p})`);
   // subtitles
   const cur=subs.find(s=>t>=s.a-0.04&&t<s.b+0.12);
   if(cur){subEl.innerHTML=cur.ws.map(x=>`<span class="${t>=x.a-0.02?'k':''}">${x.w}</span>`).join(' ');
     const p=eb((t-cur.a+0.04)/0.18);set(subEl,1,`scale(${0.9+0.1*p})`)} else set(subEl,0);
   // outro
-  const oo=clamp((t-30.6)/0.35); set(outro,oo);
-  r=io(t,30.7,99,.55); set(ologo,r.o,`scale(${0.3+0.7*r.p}) rotate(${(1-r.p)*-25}deg)`);
-  r=io(t,31.1,99,.4); set(oname,r.o,`translateY(${(1-r.p)*40}px)`);
-  r=io(t,31.4,99,.45); set(oslog,r.o,`scale(${0.8+0.2*r.p})`);
-  r=io(t,32.1,99,.45); set(owa,r.o,`translateY(${(1-r.p)*80}px)`);
+  const oo=clamp((t-29.5)/0.35); set(outro,oo);
+  r=io(t,29.6,99,.55); set(ologo,r.o,`scale(${0.3+0.7*r.p}) rotate(${(1-r.p)*-25}deg)`);
+  r=io(t,30.0,99,.4); set(oname,r.o,`translateY(${(1-r.p)*40}px)`);
+  r=io(t,30.3,99,.45); set(oslog,r.o,`scale(${0.8+0.2*r.p})`);
+  r=io(t,31.0,99,.45); set(owa,r.o,`translateY(${(1-r.p)*80}px)`);
 };
 render(0);
 </script></body></html>
