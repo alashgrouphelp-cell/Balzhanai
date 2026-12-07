@@ -15,7 +15,10 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 .hook{left:60px;width:960px;top:700px;text-align:center;font-family:IDB;color:#fff;text-shadow:0 6px 28px rgba(0,0,0,.55)}
 .hook .big{font-size:150px;line-height:1;letter-spacing:-2px;color:#FFC21A}
 .hook .w{display:inline-block;margin:0 10px;font-size:68px;line-height:1.12;text-transform:uppercase}
+.chips{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+.chip{background:#FFC21A;color:#0b1c45;font-family:IXB;font-size:30px;padding:6px 16px;border-radius:8px;display:inline-block}
 .pill{display:inline-block;background:#1E5BD8;color:#fff;font-family:IXB;font-size:30px;letter-spacing:3px;padding:10px 24px;border-radius:40px}
+.c3{top:560px!important}
 .card{left:60px;top:300px;width:960px;display:flex;align-items:center;gap:26px;background:rgba(3,32,96,.9);border:2px solid rgba(255,255,255,.12);border-radius:30px;padding:30px 36px;box-sizing:border-box;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .card .num{font-family:IDB;font-size:96px;color:#FFC21A;line-height:1}
 .card .t{font-family:IDB;font-size:54px;color:#fff;line-height:1.05;text-transform:uppercase}
@@ -24,7 +27,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 .sub{left:60px;width:960px;top:1330px;text-align:center;font-family:IXB;font-size:58px;line-height:1.18;color:#fff;
   text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 22px rgba(0,0,0,.6)}
 .sub .k{color:#FFC21A}
-.wa{left:90px;top:300px;width:900px;background:#fff;border-radius:34px;padding:30px 34px;box-sizing:border-box;display:flex;align-items:center;gap:28px;box-shadow:0 16px 44px rgba(0,0,0,.35)}
+.wa{left:90px;top:640px;width:900px;background:#fff;border-radius:34px;padding:30px 34px;box-sizing:border-box;display:flex;align-items:center;gap:28px;box-shadow:0 16px 44px rgba(0,0,0,.35)}
 .wa .ic{width:110px;height:110px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;flex:none}
 .wa .l{font-family:IB;font-size:32px;color:#4a5878}
 .wa .n{font-family:IDB;font-size:66px;color:#033482;letter-spacing:-1px;line-height:1.05}
@@ -56,11 +59,11 @@ const hook=el('hook','<div class="big">FCC</div><div class="big" style="font-siz
 const hookWords=[...hook.querySelectorAll('.w')],hookBig=[...hook.querySelectorAll('.big')];
 
 // Scene titles
-const tLenger=el('title','<div class="pill">БҮГІНГІ НЫСАН</div><div style="font-size:150px;line-height:1;margin-top:18px" class="yel">ЛЕҢГІР</div><div style="font-size:50px;margin-top:12px;text-transform:uppercase">3 қабатты коммерциялық ғимарат</div>');
-const c1=el('card','<div class="num">01</div><div><div class="t">Жабын<br>плиталары</div><div class="s">FCC зауытында өндірілген</div></div>');
+const tLenger=el('title','<div class="ln pill">БҮГІНГІ НЫСАН</div><div class="ln yel" style="font-size:150px;line-height:1;margin-top:18px">ЛЕҢГІР</div><div class="ln" style="font-size:50px;margin-top:12px;text-transform:uppercase">3 қабатты <span class="yel">коммерциялық</span> ғимарат</div><div class="ln chips" style="justify-content:center"><span class="chip">бой көтеріп жатыр</span></div>');
+const c1=el('card','<div class="num">01</div><div><div class="t">Жабын<br>плиталары</div><div class="s">FCC зауытында өндірілген</div><div class="chips"><span class="ln chip">темірбетон</span><span class="ln chip">сатып алынды</span></div></div>');
 const c2=el('card','<div class="num">02</div><div><div class="t">Жеке құрылыс<br>нысандары</div><div class="s">жеке үйлер мен ғимараттар</div></div>');
-const c3=el('card','<div class="num">03</div><div><div class="t">Ауқымды<br>жобалар</div><div class="s">коммерциялық және тұрғын үй</div></div>');
-const tPrice=el('title','<div class="pill">ЖАБЫН ПЛИТАЛАРЫ</div><div style="font-size:96px;line-height:1.02;margin-top:18px">ӨЛШЕМІ<br><span class="yel">МЕН БАҒАСЫ</span></div>');
+const c3=el('card c3','<div class="num">03</div><div><div class="t">Ауқымды<br>жобалар</div><div class="s">коммерциялық және тұрғын үй</div></div>');
+const tPrice=el('title','<div class="ln pill">ЖАБЫН ПЛИТАЛАРЫ</div><div class="ln" style="font-size:96px;line-height:1.02;margin-top:18px">ӨЛШЕМІ</div><div class="ln yel" style="font-size:96px;line-height:1.02">МЕН БАҒАСЫ</div>');
 const wa=el('wa',`<div class="ic">${WA_SVG}</div><div><div class="l">WhatsApp-қа жазыңыз</div><div class="n">+7 700 408 55 55</div></div>`);
 
 // Subtitles: [start,end,text] in final timeline; words timed by vowel count
@@ -85,6 +88,13 @@ const oname=el('oname','FIRST CONCRETE COMPANY');
 const oslog=el('oslog','<span class="yel">FCC</span> — берік ғимараттардың сенімді негізі!');
 const owa=el('wa owa',`<div class="ic">${WA_SVG}</div><div><div class="l">Өлшемі мен бағасы — WhatsApp</div><div class="n">+7 700 408 55 55</div></div>`);
 
+// staggered line build-up with blur, like reference
+function build(e,t,a,b,gap=.35){const ls=[...e.querySelectorAll('.ln')];const fo=clamp((b-t)/.3);
+  ls.forEach((l,i)=>{const s=a+i*gap,p=eo((t-s)/.4);l.style.opacity=clamp((t-s)/.25)*fo;l.style.filter=`blur(${(1-p)*14+(1-fo)*14}px)`;
+    l.style.transform=`translateY(${(1-p)*30}px) scale(${0.92+0.08*p})`;l.style.display=l.classList.contains('chip')?'inline-block':(l.classList.contains('pill')?'inline-block':(l.classList.contains('chips')?'flex':'block'))});
+  e.style.visibility=(t>=a&&t<=b)?'visible':'hidden';e.style.opacity=1}
+function card(e,t,a,b){const p=eo((t-a)/.45),fo=clamp((b-t)/.3);set(e,clamp((t-a)/.2)*fo,`translateX(${(1-p)*-140}px)`);e.style.filter=`blur(${(1-p)*12+(1-fo)*12}px)`;
+  [...e.querySelectorAll('.ln')].forEach((l,i)=>{const s=a+.45+i*.3,q=eo((t-s)/.3);l.style.opacity=clamp((t-s)/.2);l.style.transform=`scale(${0.7+0.3*q})`})}
 function set(e,o,tf=''){e.style.opacity=o;e.style.transform=tf;e.style.visibility=o>0.001?'visible':'hidden'}
 
 window.render=function(t){
@@ -98,12 +108,11 @@ window.render=function(t){
   set(hook,hq>0?1:0,`translateY(${-(1-hq)*40}px)`);
   // titles/cards
   let r;
-  r=io(t,3.0,6.4); set(tLenger,r.o,`translateY(${(1-r.p)*-60}px) scale(${0.85+0.15*r.p})`);
-  r=io(t,6.5,10.7); set(c1,r.o,`translateX(${(1-r.p)*-1100}px)`);
-  r=io(t,10.75,12.6); set(c2,r.o,`translateX(${(1-r.p)*-1100}px)`);
-  r=io(t,12.65,14.45); set(c3,r.o,`translateX(${(1-r.p)*-1100}px)`);
-  r=io(t,14.5,17.7); set(tPrice,r.o,`translateY(${(1-r.p)*-60}px) scale(${0.85+0.15*r.p})`);
-  r=io(t,17.75,20.45,.45); set(wa,r.o,`scale(${0.5+0.5*r.p})`);
+  build(tLenger,t,3.0,6.4,.4);
+  card(c1,t,6.5,10.7);
+  card(c2,t,10.75,14.45); card(c3,t,12.4,14.45);
+  build(tPrice,t,14.5,20.45,.3);
+  r=io(t,18.55,20.45,.45); set(wa,r.o,`scale(${0.5+0.5*r.p})`);
   // subtitles
   const cur=subs.find(s=>t>=s.a-0.04&&t<s.b+0.12);
   if(cur){subEl.innerHTML=cur.ws.map(x=>`<span class="${t>=x.a-0.02?'k':''}">${x.w}</span>`).join(' ');
