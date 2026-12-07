@@ -105,7 +105,7 @@ window.render=function(t){
   r=io(t,TL.wa,TL.end-0.1,.45); set(wa,r.o,`scale(${0.5+0.5*r.p})`);
   // subtitles
   const cur=subs.find(s=>t>=s.a-0.04&&t<s.b+0.12);
-  if(cur){const li=cur.ws.reduce((m,x,i)=>t>=x.a-0.03?i:m,0);subEl.innerHTML=cur.ws.map((x,i)=>`<span class="${i===li?'k':''}" style="visibility:${i<=li?'visible':'hidden'}">${x.w}</span>`).join(' ');
+  if(cur){const li=cur.ws.reduce((m,x,i)=>t>=x.a-0.03?i:m,0);subEl.innerHTML=cur.ws.map((x,i)=>`<span class="${i===li?'k':''}" style="opacity:${i<=li?1:0.55}">${x.w}</span>`).join(' ');
     const p=eb((t-cur.a+0.04)/0.18);set(subEl,1,`scale(${0.9+0.1*p})`)} else set(subEl,0);
   // outro
   const oo=clamp((t-TL.end)/0.35); set(outro,oo);
