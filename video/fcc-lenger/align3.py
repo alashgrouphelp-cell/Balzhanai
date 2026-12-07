@@ -33,7 +33,7 @@ S3=['Бұл нысанның құрылысына','біздің зауытта 
 S4=['Біз жеке құрылыс','нысандарымен қатар,','ауқымды коммерциялық','және тұрғын үй','жобаларымен де','жұмыс істейміз.']
 S5=['Құрылыс нысаныңызға','қажетті жабын плиталарының','өлшемдері мен бағасын','білу үшін','төмендегі номерге','ватсапқа өтіңіз']
 NEWREC=U+'917c8992-f536c86b-3304-4ea8-a238-d3a5b6ce607c.mov'
-KEEP=[(5.55,10.10),(10.28,15.88),(16.92,18.78),(19.38,19.92),(20.18,22.50)]  # must match voice.sh
+KEEP=[(5.50,10.18),(10.25,15.98),(16.90,20.02),(20.15,22.60)]  # must match voice.sh
 def vo_map(t):
     c=0
     for i,(a,b) in enumerate(KEEP):
@@ -42,12 +42,12 @@ def vo_map(t):
     return None
 pk=peaks(U+'163cd83b-IMG_2785.mov'); W1=align(S1,pk[pk<5.4]-0.2)
 pk=peaks(U+'d2cef772-IMG_2788.mov'); W2=align(S2a,pk[pk<3.45]+8.25)
-pk=peaks(U+'2ebd9681-IMG_2789.mov'); W3=align(S2b,pk[(pk>0.25)&(pk<2.75)]-0.25+11.7)
-VOFF=14.3
+pk=peaks(U+'2ebd9681-IMG_2789.mov'); W3=align(S2b,pk[(pk>0.25)&(pk<2.95)]-0.25+11.7)
+VOFF=14.4
 pk=[vo_map(t) for t in peaks(NEWREC)]; pk=np.array([p for p in pk if p is not None])
 print('voiceover peaks used',len(pk),'script syl',sum(syl(w) for c in S3+S4+S5 for w in c.split(' ')))
 # sentence anchors = real pauses in the recording (src 11.1 = S3|S4, 15.88 = S4|S5)
-b34=vo_map(11.1); b45=vo_map(16.92)-0.06
+b34=vo_map(11.1); b45=vo_map(16.90)-0.06
 print('anchors',round(b34,2),round(b45,2),'peaks per sentence',sum(pk<b34),sum((pk>=b34)&(pk<b45)),sum(pk>=b45))
 W4=align(S3,pk[pk<b34])+[dict(x,c=x['c']+4) for x in align(S4,pk[(pk>=b34)&(pk<b45)])]+[dict(x,c=x['c']+10) for x in align(S5,pk[pk>=b45])]
 subs=[]
