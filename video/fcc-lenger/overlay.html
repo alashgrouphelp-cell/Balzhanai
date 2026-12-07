@@ -12,9 +12,9 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 .logo{width:120px;height:120px;left:480px;top:96px;border-radius:50%;box-shadow:0 6px 22px rgba(0,0,0,.35);background:#fff}
 .logo img{width:100%;height:100%;border-radius:50%}
 .yel{color:#FFC21A}
-.hook{left:60px;width:960px;top:700px;text-align:center;font-family:IDB;color:#fff;text-shadow:0 6px 28px rgba(0,0,0,.55)}
-.hook .big{font-size:150px;line-height:1;letter-spacing:-2px;color:#FFC21A}
-.hook .w{display:inline-block;margin:0 10px;font-size:68px;line-height:1.12;text-transform:uppercase}
+.hook{left:60px;width:960px;top:250px;text-align:center;font-family:IDB;color:#fff;text-shadow:0 6px 28px rgba(0,0,0,.55)}
+.hook .big{font-size:130px;line-height:1;letter-spacing:-2px;color:#FFC21A}
+.hook .w{display:none;margin:0 10px;font-size:68px;line-height:1.12;text-transform:uppercase}
 .chips{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
 .chip{background:#FFC21A;color:#0b1c45;font-family:IXB;font-size:30px;padding:6px 16px;border-radius:8px;display:inline-block}
 .pill{display:inline-block;background:#1E5BD8;color:#fff;font-family:IXB;font-size:30px;letter-spacing:3px;padding:10px 24px;border-radius:40px}
@@ -23,7 +23,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 .card .num{font-family:IDB;font-size:96px;color:#FFC21A;line-height:1}
 .card .t{font-family:IDB;font-size:54px;color:#fff;line-height:1.05;text-transform:uppercase}
 .card .s{font-family:IB;font-size:32px;color:#C9D7FF;margin-top:10px}
-.title{left:60px;width:960px;top:270px;text-align:center;font-family:IDB;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+.title{left:60px;width:960px;top:250px;text-align:center;font-family:IDB;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.5)}
 .sub{left:60px;width:960px;top:1330px;text-align:center;font-family:IXB;font-size:58px;line-height:1.18;color:#fff;
   text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 22px rgba(0,0,0,.6)}
 .sub .k{color:#FFC21A}
@@ -38,7 +38,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 .oslog{left:70px;width:940px;top:900px;text-align:center;font-family:IDB;font-size:74px;line-height:1.1;color:#fff;text-transform:uppercase}
 .owa{left:140px;top:1230px;width:800px;padding:22px 30px}
 .owa .n{font-size:58px}.owa .ic{width:92px;height:92px}
-</style></head><body><div id="st"></div>
+</style></head><body><div id="st"></div><script src="build/subs.js"></script>
 <script>
 const WA_SVG='<svg width="62" height="62" viewBox="0 0 32 32"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.2-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.8-1.9-5.9C4.9 9.8 9.9 4.9 16 4.9s11.1 4.9 11.1 10.9S22.1 26.4 16 26.4zm6.1-8.1c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.4z"/></svg>';
 const st=document.getElementById('st');
@@ -59,7 +59,7 @@ const hook=el('hook','<div class="big">FCC</div><div class="big" style="font-siz
 const hookWords=[...hook.querySelectorAll('.w')],hookBig=[...hook.querySelectorAll('.big')];
 
 // Scene titles
-const tLenger=el('title','<div class="ln pill">БҮГІНГІ НЫСАН</div><div class="ln yel" style="font-size:150px;line-height:1;margin-top:18px">ЛЕҢГІР</div><div class="ln" style="font-size:50px;margin-top:12px;text-transform:uppercase">3 қабатты <span class="yel">коммерциялық</span> ғимарат</div><div class="ln chips" style="justify-content:center"><span class="chip">бой көтеріп жатыр</span></div>');
+const tLenger=el('title','<div class="ln pill">БҮГІНГІ НЫСАН</div><div class="ln yel" style="font-size:120px;line-height:1;margin-top:14px">ЛЕҢГІР</div><div class="ln" style="font-size:44px;margin-top:12px;text-transform:uppercase">3 қабатты <span class="yel">коммерциялық</span> ғимарат</div><div class="ln chips" style="justify-content:center"><span class="chip">бой көтеріп жатыр</span></div>');
 const c1=el('card','<div class="num">01</div><div><div class="t">Жабын<br>плиталары</div><div class="s">FCC зауытында өндірілген</div><div class="chips"><span class="ln chip">темірбетон</span><span class="ln chip">сатып алынды</span></div></div>');
 const c2=el('card','<div class="num">02</div><div><div class="t">Жеке құрылыс<br>нысандары</div><div class="s">жеке үйлер мен ғимараттар</div></div>');
 const c3=el('card c3','<div class="num">03</div><div><div class="t">Ауқымды<br>жобалар</div><div class="s">коммерциялық және тұрғын үй</div></div>');
@@ -68,19 +68,10 @@ const wa=el('wa',`<div class="ic">${WA_SVG}</div><div><div class="l">WhatsApp-қ
 
 // Subtitles: [start,end,text] in final timeline; words timed by vowel count
 const V=/[аәеёиоөуұүыіэюяАӘЕЁИОӨУҰҮЫІЭЮЯ]/g;
-const segs=[
- [3.08,13.38,['Бүгінгі нысанымыз —','Леңгір қаласында','бой көтеріп жатқан','үш қабатты','коммерциялық ғимарат.','Бұл нысанның құрылысына','біздің зауытта өндірілген','темірбетон жабын плиталары','сатып алынды.','Біз жеке құрылыс','нысандарымен қатар,','ауқымды коммерциялық','және тұрғын үй','жобаларымен де','жұмыс істейміз.']],
- [13.55,15.76,['Құрылыс нысаныңызға','қажетті жабын плиталарының']],
- [15.85,19.25,['өлшемдері мен бағасын','білу үшін','төмендегі номерге','ватсапқа өтіңіз']]];
-const subs=[];
-for(const [a,b,chunks] of segs){
-  const words=chunks.map(c=>c.split(' ').map(w=>({w,n:Math.max(1,(w.match(V)||[]).length)})));
-  const tot=words.flat().reduce((s,x)=>s+x.n,0);let t=a;const k=(b-a)/tot;
-  for(const ws of words){const s0=t;for(const x of ws){x.a=t;t+=x.n*k;x.b=t}subs.push({a:s0,b:t,ws})}
-}
+const subs=window.SUBS;
 const subEl=el('sub','');
 
-// Outro 19.5-23
+// Outro 30.6-34.2
 const outro=el('outro','');
 const ologo=el('ologo','<img src="assets/fcc_logo.png">');
 const oname=el('oname','FIRST CONCRETE COMPANY');
@@ -98,30 +89,30 @@ function set(e,o,tf=''){e.style.opacity=o;e.style.transform=tf;e.style.visibilit
 
 window.render=function(t){
   // logo: visible until outro
-  const lo=io(t,0.15,19.5,.5,.3); set(logo,lo.o,`scale(${0.6+0.4*lo.p})`);
-  set(gTop,clamp(t/0.3)*clamp((19.6-t)/0.3)); set(gBot,(t>3?clamp((t-3)/0.3):0)*clamp((19.6-t)/0.3));
+  const lo=io(t,0.15,30.6,.5,.3); set(logo,lo.o,`scale(${0.6+0.4*lo.p})`);
+  set(gTop,clamp(t/0.3)*clamp((30.7-t)/0.3)); set(gBot,clamp(t/0.3)*clamp((30.7-t)/0.3));
   // hook
-  const hq=clamp((3.0-t)/0.25);
+  const hq=clamp((5.15-t)/0.25);
   hookBig.forEach((b,i)=>{const p=eb((t-0.1-i*0.18)/0.45);b.style.opacity=clamp((t-0.1-i*0.18)/0.2)*hq;b.style.transform=`scale(${0.4+0.6*p})`});
   hookWords.forEach((w,i)=>{const s=0.75+i*0.16,p=eo((t-s)/0.35);w.style.opacity=clamp((t-s)/0.2)*hq;w.style.transform=`translateY(${(1-p)*60}px)`});
   set(hook,hq>0?1:0,`translateY(${-(1-hq)*40}px)`);
   // titles/cards
   let r;
-  build(tLenger,t,3.0,6.2,.4);
-  card(c1,t,6.25,9.6);
-  card(c2,t,9.65,13.4); card(c3,t,11.3,13.4);
-  build(tPrice,t,13.5,19.45,.3);
-  r=io(t,17.5,19.45,.45); set(wa,r.o,`scale(${0.5+0.5*r.p})`);
+  build(tLenger,t,8.3,14.15,.45);
+  card(c1,t,14.25,18.8);
+  card(c2,t,18.9,23.95); card(c3,t,21.05,23.95);
+  build(tPrice,t,24.05,30.5,.3);
+  r=io(t,28.5,30.5,.45); set(wa,r.o,`scale(${0.5+0.5*r.p})`);
   // subtitles
   const cur=subs.find(s=>t>=s.a-0.04&&t<s.b+0.12);
   if(cur){subEl.innerHTML=cur.ws.map(x=>`<span class="${t>=x.a-0.02?'k':''}">${x.w}</span>`).join(' ');
     const p=eb((t-cur.a+0.04)/0.18);set(subEl,1,`scale(${0.9+0.1*p})`)} else set(subEl,0);
   // outro
-  const oo=clamp((t-19.5)/0.35); set(outro,oo);
-  r=io(t,19.6,99,.55); set(ologo,r.o,`scale(${0.3+0.7*r.p}) rotate(${(1-r.p)*-25}deg)`);
-  r=io(t,20.0,99,.4); set(oname,r.o,`translateY(${(1-r.p)*40}px)`);
-  r=io(t,20.3,99,.45); set(oslog,r.o,`scale(${0.8+0.2*r.p})`);
-  r=io(t,21.0,99,.45); set(owa,r.o,`translateY(${(1-r.p)*80}px)`);
+  const oo=clamp((t-30.6)/0.35); set(outro,oo);
+  r=io(t,30.7,99,.55); set(ologo,r.o,`scale(${0.3+0.7*r.p}) rotate(${(1-r.p)*-25}deg)`);
+  r=io(t,31.1,99,.4); set(oname,r.o,`translateY(${(1-r.p)*40}px)`);
+  r=io(t,31.4,99,.45); set(oslog,r.o,`scale(${0.8+0.2*r.p})`);
+  r=io(t,32.1,99,.45); set(owa,r.o,`translateY(${(1-r.p)*80}px)`);
 };
 render(0);
 </script></body></html>

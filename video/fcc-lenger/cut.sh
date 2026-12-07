@@ -3,7 +3,7 @@
 set -e
 SRC=/tmp/claude-0/s/883168474685/all
 U=/root/.claude/uploads/a3ce244f-5cbf-5b08-a1a4-9f040ba02dd0
-ln -sf $U/d2cef772-IMG_2788.mov $SRC/IMG_2788.mov; ln -sf $U/2ebd9681-IMG_2789.mov $SRC/IMG_2789.mov
+ln -sf $U/d2cef772-IMG_2788.mov $SRC/IMG_2788.mov; ln -sf $U/2ebd9681-IMG_2789.mov $SRC/IMG_2789.mov; ln -sf $U/163cd83b-IMG_2785.mov $SRC/IMG_2785.mov
 cd "$(dirname "$0")/build"; rm -f list.txt; i=0
 while read s e f off; do
   d=$(python3 -c "print(round($e-$s,3))"); n=$(printf "s%02d.mp4" $i)
