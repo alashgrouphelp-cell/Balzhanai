@@ -21,8 +21,12 @@ def spread(chunks,lo,hi,base):
     return out
 vend=vo_map(22.59)
 W=spread(S1,0.25,5.45,0)
-for k,(S,lo,hi) in enumerate([(S2a+S2b,TL['s2']-0.05,TL['s3']),(S3,TL['s3'],TL['s4']),(S4,TL['s4'],TL['s5']),(S5,TL['s5'],vend+0.1)]):
-    W+=spread(S,lo,hi,[10,15,19,25][k])
+# voiceover S2 as actually spoken (user: "Бүгін біз Леңгір қаласындамыз"); 10 + 19 syllables = the 29 peaks, break at the dip src 2.45 s
+S2a=['Бүгін біз','Леңгір қаласындамыз.']; S2b=['Бүгінгі нысанымыз —','үш қабатты','коммерциялық ғимарат.']
+b2=vo_map(2.45)
+W+=spread(S2a,TL['s2']-0.05,b2,10)+spread(S2b,b2,TL['s3'],12)
+for k,(S,lo,hi) in enumerate([(S3,TL['s3'],TL['s4']),(S4,TL['s4'],TL['s5']),(S5,TL['s5'],vend+0.1)]):
+    W+=spread(S,lo,hi,[15,19,25][k])
 SL=spread(['FCC — берік ғимараттардың сенімді негізі!'],TL['end'],33.3,50)
 subs=[]
 for ci in sorted(set(x['c'] for x in W)):
