@@ -1,8 +1,12 @@
 # Subtitles from the Whisper transcript (build/asr.json, large-v3, ru) of what is actually said.
 import json
 A=json.load(open('build/asr.json'))
-KEEP=[(2.38,9.45),(9.98,14.35),(14.65,18.25),(18.50,19.45),(19.98,28.35)]  # must match audio.sh
-VOFF=8.6; END=33.1
+# Whisper merged the false start into the retake: re-transcribed src 19.9-23.3 gives the retake's timings
+V=A['9e0382e2-a267efed-3804-4a27-aadc-52ce030f4f01.mov']
+i=[k for k,w in enumerate(V) if w['w']=='Для' and w['a']>18][0]
+for k,(a,e) in enumerate([(19.9,20.18),(20.18,20.4),(20.4,20.7),(20.7,21.36)]): V[i+k]['a'],V[i+k]['e']=a,e
+KEEP=[(2.38,9.45),(9.98,14.35),(14.65,18.25),(19.98,28.35)]  # must match audio.sh
+VOFF=8.6; END=32.15
 def vmap(t):
     c=0
     for a,b in KEEP:

@@ -4,7 +4,7 @@
 const {chromium}=require('playwright');
 const {spawn,execFileSync}=require('child_process');
 const path=require('path');
-const DIR=__dirname, FPS=30, DUR=37.1;
+const DIR=__dirname, FPS=30, DUR=36.15;
 (async()=>{
   const [,,mode,arg]=process.argv;
   const b=await chromium.launch();
