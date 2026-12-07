@@ -32,8 +32,8 @@ S2b=['жатқан үш қабатты','коммерциялық ғимарат
 S3=['Бұл нысанның құрылысына','біздің зауытта өндірілген','темірбетон жабын плиталары','сатып алынды.']
 S4=['Біз жеке құрылыс','нысандарымен қатар,','ауқымды коммерциялық','және тұрғын үй','жобаларымен де','жұмыс істейміз.']
 S5=['Құрылыс нысаныңызға','қажетті жабын плиталарының','өлшемдері мен бағасын','білу үшін','төмендегі номерге','ватсапқа өтіңіз']
-NEWREC=U+'917c8992-f536c86b-3304-4ea8-a238-d3a5b6ce607c.mov'
-KEEP=[(5.50,10.18),(10.25,15.98),(16.90,20.02),(20.15,22.60)]  # must match voice.sh
+NEWREC=U+'72454a46-f536c86b-3304-4ea8-a238-d3a5b6ce607c.mov'
+KEEP=[(0.78,10.18),(10.25,15.98),(16.90,20.02),(20.15,22.60)]  # must match voice.sh
 def vo_map(t):
     c=0
     for i,(a,b) in enumerate(KEEP):
@@ -41,20 +41,25 @@ def vo_map(t):
         c+=b-a+(0.12 if i==1 else 0)
     return None
 pk=peaks(U+'163cd83b-IMG_2785.mov'); W1=align(S1,pk[pk<5.4]-0.2)
-pk=peaks(U+'d2cef772-IMG_2788.mov'); W2=align(S2a,pk[pk<3.45]+8.25)
-pk=peaks(U+'2ebd9681-IMG_2789.mov'); W3=align(S2b,pk[(pk>0.25)&(pk<2.95)]-0.25+11.7)
-VOFF=14.4
+VOFF=8.25
 pk=[vo_map(t) for t in peaks(NEWREC)]; pk=np.array([p for p in pk if p is not None])
 print('voiceover peaks used',len(pk),'script syl',sum(syl(w) for c in S3+S4+S5 for w in c.split(' ')))
-# sentence anchors = real pauses in the recording (src 11.1 = S3|S4, 15.88 = S4|S5)
-b34=vo_map(11.1); b45=vo_map(16.90)-0.06
-print('anchors',round(b34,2),round(b45,2),'peaks per sentence',sum(pk<b34),sum((pk>=b34)&(pk<b45)),sum(pk>=b45))
-W4=align(S3,pk[pk<b34])+[dict(x,c=x['c']+4) for x in align(S4,pk[(pk>=b34)&(pk<b45)])]+[dict(x,c=x['c']+10) for x in align(S5,pk[pk>=b45])]
+# sentence anchors = real pauses in the recording: src 5.5 = S2|S3, 11.1 = S3|S4, 16.90 = S4|S5
+b23=vo_map(5.5); b34=vo_map(11.1); b45=vo_map(16.90)-0.06
+sel=lambda lo,hi: pk[(pk>=lo)&(pk<hi)]
+print('anchors',round(b23,2),round(b34,2),round(b45,2))
+W4=[]
+for k,(S,lo,hi) in enumerate([(S2a+S2b,0,b23),(S3,b23,b34),(S4,b34,b45),(S5,b45,99)]):
+    base=[0,5,9,15][k]; W4+=[dict(x,c=x['c']+base) for x in align(S,sel(lo,hi))]
+vend=vo_map(22.59)
+TL=dict(s2=VOFF,s3=round(b23,2),s4=round(b34,2),s5=round(b45,2),wa=round([x for x in W4 if x['w']=='төмендегі'][0]['a'],2),end=round(vend+0.15,2))
+json.dump(TL,open('build/tl.json','w'))
+print('TL',TL)
 subs=[]
-for W in (W1,W2,W3,W4):
+for W in (W1,W4):
     for ci in sorted(set(x['c'] for x in W)):
         ws=[x for x in W if x['c']==ci]
         subs.append(dict(a=ws[0]['a'],b=ws[-1]['e']+0.1,ws=[dict(w=x['w'],a=x['a']) for x in ws]))
 for s,n in zip(subs,subs[1:]): s['b']=min(s['b'],n['a']-0.02)
-open('build/subs.js','w').write('window.SUBS='+json.dumps(subs,ensure_ascii=False)+';')
+open('build/subs.js','w').write('window.SUBS='+json.dumps(subs,ensure_ascii=False)+';window.TL='+json.dumps(TL)+';')
 for s in subs: print(f"{s['a']:.2f}-{s['b']:.2f}", ' '.join(w['w'] for w in s['ws']))
