@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Inter Display','Inter',sans-serif;color:#fff}
+.abs{position:absolute}
+#hook{left:0;right:0;top:770px;text-align:center}
+#hook .k{font-weight:800;font-size:64px;letter-spacing:4px;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+#hook .big{font-weight:900;font-size:230px;line-height:1;color:#fff;margin-top:6px}
+#hook .big span{display:inline-block;background:#d7192a;padding:0 40px 18px;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#hook .s{font-weight:900;font-size:80px;letter-spacing:2px;margin-top:8px;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+#badge{left:64px;top:220px;display:flex;align-items:center;gap:20px}
+.logo{width:150px;height:96px;border-radius:50%;background:#fff;border:6px solid #111;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:56px;color:#111;letter-spacing:-1px}
+#badge .t{font-weight:800;font-size:40px;line-height:1.1;text-shadow:0 3px 16px rgba(0,0,0,.6)}
+#chip{left:64px;top:360px;background:#d7192a;border-radius:24px;padding:16px 30px;font-weight:900;font-size:50px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+#list{left:64px;top:230px}
+.it{display:flex;align-items:center;gap:22px;background:rgba(15,15,15,.82);border-left:10px solid #d7192a;border-radius:20px;padding:20px 32px 20px 24px;margin-bottom:22px;font-weight:800;font-size:52px;width:max-content}
+.it i{font-style:normal;width:56px;height:56px;border-radius:50%;background:#d7192a;display:flex;align-items:center;justify-content:center;font-size:36px}
+#all{left:0;right:0;top:880px;text-align:center}
+#all span{display:inline-block;background:#fff;color:#111;font-weight:900;font-size:84px;padding:18px 44px;border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#exp{left:64px;top:240px}
+#exp .n{font-weight:900;font-size:260px;line-height:.9;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+#exp .n b{color:#ff2a3d}
+#exp .l{font-weight:800;font-size:58px;background:#d7192a;display:inline-block;padding:10px 26px;border-radius:18px;margin-top:10px}
+.wa{display:inline-flex;align-items:center;gap:22px;background:#25d366;color:#fff;font-weight:900;font-size:56px;padding:22px 42px;border-radius:999px;box-shadow:0 16px 50px rgba(0,0,0,.45)}
+.wa svg{width:64px;height:64px}
+#wa1{left:0;right:0;top:300px;text-align:center}
+#sub{left:70px;right:150px;top:1330px;text-align:center}
+#sub .ln{display:inline;font-weight:900;font-size:62px;line-height:1.28;padding:6px 16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:rgba(0,0,0,.55);border-radius:14px}
+#sub .w{opacity:.45}#sub .w.on{opacity:1}#sub .w.cur{color:#ffd54a}
+#end{inset:0;background:radial-gradient(120% 80% at 50% 35%,#2a0a0e 0%,#0d0d0d 70%);display:flex;flex-direction:column;align-items:center}
+#end .logo{width:420px;height:270px;border-width:16px;font-size:160px;margin-top:300px;letter-spacing:-4px}
+#end .co{font-weight:800;font-size:54px;margin-top:40px;letter-spacing:1px}
+#end .off{margin-top:60px;background:#d7192a;font-weight:900;font-size:76px;padding:18px 44px;border-radius:28px;text-align:center;line-height:1.1}
+#end .off small{display:block;font-size:44px;font-weight:700;opacity:.95}
+#end .wa{margin-top:70px}
+#end .web{margin-top:56px;font-weight:800;font-size:50px}
+#end .adr{margin-top:18px;font-weight:600;font-size:38px;opacity:.75;text-align:center}
+.snow{border-radius:50%;background:#fff}
+</style></head><body>
+<div id="snow"></div>
+<div id="hook" class="abs"><div class="k">ЖАҢА ЖЫЛҒА ОРАЙ</div><div class="big"><span>−20%</span></div><div class="s">ЖЕҢІЛДІК!</div></div>
+<div id="badge" class="abs"><div class="logo">UAC</div><div class="t">Бухгалтерлік<br>компания</div></div>
+<div id="chip" class="abs">Алғашқы айға −20%</div>
+<div id="list" class="abs">
+ <div class="it" id="i1"><i>✓</i>Бухгалтерлік есеп</div>
+ <div class="it" id="i2"><i>✓</i>Салықтық кеңес</div>
+ <div class="it" id="i3"><i>✓</i>Есепті тапсыру</div>
+ <div class="it" id="i4"><i>✓</i>1С бағдарламасы</div>
+</div>
+<div id="all" class="abs"><span>Барлығы бір жерде!</span></div>
+<div id="exp" class="abs"><div class="n"><span id="num">0</span><b>+</b></div><div class="l">жыл тәжірибе</div></div>
+<div id="wa1" class="abs"><span class="wa"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>WhatsApp-қа жазыңыз</span></div>
+<div id="sub" class="abs"></div>
+<div id="end" class="abs">
+ <div class="logo">UAC</div>
+ <div class="co">Бухгалтерлік компания</div>
+ <div class="off">−20% жеңілдік<small>алғашқы айдағы қызметке</small></div>
+ <div class="wa" id="wa2"></div>
+ <div class="web">www.bukh-uac.kz</div>
+ <div class="adr">«Парасат» бизнес-орталығы, 102-кабинет<br>Шымкент</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$('wa2').innerHTML=$('wa1').querySelector('.wa').innerHTML;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const win=(t,a,b,fi=.25,fo=.25)=>cl(Math.min((t-a)/fi,(b-t)/fo));
+// subtitles: [phrase start, phrase end, [[word,t],...]]
+const W=(s,e,ws)=>({s,e,ws});
+const SUB=[
+ W(0.05,1.70,[['Жаңа',0.07],['жылға',0.46],['орай',0.78]]),
+ W(1.70,3.33,[['бухгалтерлік',1.02],['қызметке',1.74],['20%',2.18],['жеңілдік!',2.90]]),
+ W(3.33,5.25,[['UAC',3.40],['бухгалтерлік',3.90],['компаниясы',4.60]]),
+ W(5.25,7.10,[['алғашқы',5.30],['айдағы',5.76],['қызмет',6.26],['көрсетуге',6.48]]),
+ W(7.10,8.60,[['20%',7.16],['жеңілдік',7.76],['ұсынады!',8.22]]),
+ W(8.60,9.95,[['Бухгалтерлік',8.75],['есеп,',9.52]]),
+ W(9.95,11.20,[['салықтық',10.00],['кеңес',10.52],['беру,',10.90]]),
+ W(11.20,12.40,[['есепті',11.28],['тапсыру',11.72],['және',12.14]]),
+ W(12.40,14.30,[['1С',12.48],['бағдарламасын',12.98],['жүргізу,',13.70]]),
+ W(14.30,15.50,[['барлығы',14.40],['бір',14.86],['жерде!',15.08]]),
+ W(15.50,17.30,[['15',15.58],['жылдан',15.90],['астам',16.26],['тәжірибесі',16.56],['бар',17.20]]),
+ W(17.30,18.80,[['мамандарға',17.36],['бизнесіңіздің',18.02]]),
+ W(18.80,20.35,[['есебін',18.82],['сеніп',19.32],['тапсырыңыз!',19.64]]),
+ W(20.35,22.65,[['Жаңа',20.43],['жылды',20.86],['тиімді',21.20],['ұсыныспен',21.68],['бастаңыз!',22.16]]),
+ W(22.65,24.56,[['Толық',22.72],['ақпарат',23.22],['алу',23.55],['үшін',23.70],['WhatsApp-қа',23.88],['жазыңыз!',24.18]]),
+];
+// snow
+const SN=[];for(let i=0;i<46;i++){const d=document.createElement('div');d.className='snow abs';const r=3+((i*37)%9);d.style.width=d.style.height=r+'px';$('snow').appendChild(d);SN.push({d,x:(i*233)%1080,sp:60+((i*53)%90),ph:i*1.7,r})}
+let lastSub=-1;
+function render(t){
+ // snow only in hook + end
+ const so=Math.max(win(t,0,3.4,.2,.4),win(t,24.5,27.2,.3,.1));
+ SN.forEach(s=>{const y=((s.ph*120+t*s.sp)%2000)-40;s.d.style.transform=`translate(${s.x+Math.sin(t*1.3+s.ph)*24}px,${y}px)`;s.d.style.opacity=so*(.35+s.r/20)});
+ // hook
+ const h=$('hook');const ho=win(t,0.05,3.25,.2,.25);h.style.opacity=ho;
+ h.querySelector('.k').style.transform=`translateY(${(1-eo((t-.05)/.35))*-60}px)`;
+ h.querySelector('.big span').style.transform=`scale(${.2+.8*back((t-.2)/.45)}) rotate(${(1-eo((t-.2)/.5))*-8}deg)`;
+ h.querySelector('.s').style.transform=`translateY(${(1-eo((t-.55)/.35))*60}px)`;h.querySelector('.s').style.opacity=cl((t-.55)/.25);
+ // badge / chip
+ const bo=win(t,3.40,8.55,.3,.25);$('badge').style.opacity=bo;$('badge').style.transform=`translateX(${(1-eo((t-3.4)/.45))*-120}px)`;
+ const co=win(t,7.16,8.55,.25,.25);$('chip').style.opacity=co;$('chip').style.transform=`scale(${.5+.5*back((t-7.16)/.4)})`;
+ // list
+ [[ 'i1',8.75],['i2',10.0],['i3',11.28],['i4',12.48]].forEach(([id,a])=>{const e=$(id);e.style.opacity=win(t,a,14.30,.25,.3);e.style.transform=`translateX(${(1-eo((t-a)/.4))*-140}px)`});
+ const ao=win(t,14.35,15.45,.2,.2);$('all').style.opacity=ao;$('all').querySelector('span').style.transform=`scale(${.4+.6*back((t-14.35)/.4)})`;
+ // experience
+ const xo=win(t,15.55,18.75,.25,.3);$('exp').style.opacity=xo;$('num').textContent=Math.round(15*eo((t-15.55)/.9));
+ $('exp').style.transform=`translateY(${(1-eo((t-15.55)/.4))*80}px)`;
+ // whatsapp pill
+ const wo=win(t,23.8,24.6,.25,.15);$('wa1').style.opacity=wo;$('wa1').style.transform=`scale(${.4+.6*back((t-23.8)/.4)})`;
+ // subtitles
+ const si=SUB.findIndex(p=>t>=p.s&&t<p.e);const sb=$('sub');
+ if(si!==lastSub){lastSub=si;sb.innerHTML=si<0?'':'<div class="ln">'+SUB[si].ws.map(w=>`<span class="w">${w[0]}</span>`).join(' ')+'</div>'}
+ if(si>=0){const p=SUB[si];const sp=sb.querySelectorAll('.w');let cur=-1;p.ws.forEach((w,k)=>{if(t>=w[1]-0.03)cur=k});sp.forEach((e,k)=>{e.classList.toggle('on',k<=cur);e.classList.toggle('cur',k===cur)});
+  sb.style.opacity=win(t,p.s,p.e,.08,.06);}
+ // end card
+ const eo2=cl((t-24.45)/.3);const E=$('end');E.style.opacity=eo2;
+ const kids=E.children;for(let k=0;k<kids.length;k++){const a=24.55+k*0.12;kids[k].style.opacity=cl((t-a)/.3);kids[k].style.transform=`translateY(${(1-eo((t-a)/.45))*50}px)`}
+}
+render(0);
+</script></body></html>
