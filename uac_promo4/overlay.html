@@ -2,93 +2,118 @@
 <html lang="kk"><head><meta charset="utf-8">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{--y:#ffe45c;--p:#ff9cbc;--m:#a6f0cf;--ink:#1b1b1b;--red:#ff3b30}
-html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Montserrat',sans-serif;color:var(--ink)}
+/* v4: serious corporate — graphite, white, one crimson accent, mask reveals, no stickers */
+:root{--acc:#d4203f;--ink:#0f1115}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Montserrat',sans-serif;color:#fff}
 .abs{position:absolute}
-.row{position:absolute;left:0;right:0;text-align:center}
-.note{position:relative;display:inline-block;padding:20px 38px 26px;font-family:'Caveat';font-weight:700;line-height:.98;white-space:nowrap;
- box-shadow:0 22px 34px rgba(0,0,0,.32),inset 0 -14px 22px rgba(0,0,0,.05);border-radius:3px 3px 18px 3px}
-.note::before{content:'';position:absolute;top:-20px;left:50%;width:150px;height:42px;margin-left:-75px;background:rgba(255,255,255,.62);transform:rotate(-4deg);box-shadow:0 2px 5px rgba(0,0,0,.12)}
-.ny{background:var(--y)}.np{background:var(--p)}.nm{background:var(--m)}.nw{background:#fffdf5}
-.mo{font-family:'Montserrat';font-weight:800;letter-spacing:-2px}
-.st{font-family:'Noto Color Emoji';line-height:1;filter:drop-shadow(0 14px 18px rgba(0,0,0,.3))}
-svg.draw{position:absolute;overflow:visible;pointer-events:none}
-svg.draw path{fill:none;stroke:var(--red);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
-.lined{background:#fffdf5 repeating-linear-gradient(transparent 0 62px,#a9c8ec 62px 65px);background-position:0 30px}
-.wa{display:inline-flex;align-items:center;gap:20px;background:#25d366;color:#fff;font-weight:800;font-size:48px;padding:20px 40px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.35);white-space:nowrap}
-.wa svg{width:58px;height:58px}
-#sub{left:90px;right:200px;bottom:400px;text-align:center;font-weight:800;font-size:46px;line-height:1.45;color:#fff}
-#sub .w{display:inline-block;margin:0 .12em;-webkit-text-stroke:9px #111;paint-order:stroke fill;opacity:.45}
+.ln{display:block;overflow:hidden;white-space:nowrap;padding-bottom:.06em}
+.ln>span{display:inline-block}
+.t3{font-weight:300}.t5{font-weight:500}.t7{font-weight:700}.t8{font-weight:800;letter-spacing:-1px}
+.lab{font-weight:500;letter-spacing:.22em;text-transform:uppercase}
+.rule{height:5px;background:var(--acc);transform-origin:left}
+.sh{text-shadow:0 4px 24px rgba(0,0,0,.55)}
+.card{background:rgba(15,17,21,.80);border-left:8px solid var(--acc);padding:34px 46px 38px}
+.wa{display:inline-flex;align-items:center;gap:18px;background:#1fae55;color:#fff;font-weight:700;font-size:40px;padding:18px 36px;border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.4);white-space:nowrap;text-shadow:none}
+.wa svg{width:50px;height:50px}
+#scrim{inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 44%,rgba(0,0,0,.5) 66%,rgba(0,0,0,.62) 100%)}
+#sub{left:90px;right:200px;bottom:400px;text-align:center;font-weight:700;font-size:44px;line-height:1.4}
+#sub .w{display:inline-block;margin:0 .12em;opacity:.5;text-shadow:0 3px 14px rgba(0,0,0,.8)}
 #sub .w.on{opacity:1}
-#sub .w.cur{background:var(--y);color:var(--ink);-webkit-text-stroke:0;padding:0 12px;border-radius:8px;transform:rotate(-2deg);box-shadow:0 6px 14px rgba(0,0,0,.3)}
-#page{inset:-40px;background:#fffdf5 repeating-linear-gradient(transparent 0 62px,#a9c8ec 62px 65px);box-shadow:-30px 0 60px rgba(0,0,0,.35)}
-#page::after{content:'';position:absolute;top:0;bottom:0;left:170px;width:4px;background:#ff8a8a}
-#end{inset:0;background:#fffdf5 repeating-linear-gradient(transparent 0 62px,#a9c8ec 62px 65px)}
-#end::after{content:'';position:absolute;top:0;bottom:0;left:60px;width:4px;background:#ff8a8a}
+#sub .w.cur{box-shadow:inset 0 -6px 0 var(--acc)}
+#dip{inset:0;background:#000}
+#end{inset:0;background:radial-gradient(90% 60% at 50% 35%,#20242c,#0b0c0f 75%)}
 </style></head><body>
+<div id="scrim" class="abs"></div>
 
-<!-- HOOK: three sticky notes under the face -->
-<div id="hk1" class="abs" style="left:120px;top:975px"><span class="note ny" style="font-size:96px">Жаңа жыл —</span></div>
-<div id="hk2" class="abs" style="left:215px;top:1105px"><span class="note nm" style="font-size:80px">жаңа мүмкіндіктер,</span></div>
-<div id="hk3" class="abs" style="left:110px;top:1230px"><span class="note np" style="font-size:84px">жаңа <span id="hk3w" style="position:relative">жеңілдіктер!<svg class="draw" id="u1" viewBox="0 0 400 30" style="left:-6px;right:-6px;bottom:-16px;width:105%;height:30px" preserveAspectRatio="none"><path pathLength="1" d="M5 18 C 90 6, 200 26, 395 10"/></svg></span></span></div>
-<div id="hks" class="abs st" style="left:790px;top:960px;font-size:110px">🎄</div>
+<!-- HOOK -->
+<div id="hk" class="abs sh" style="left:90px;top:985px">
+ <div id="hk0" class="ln lab" style="font-size:30px;opacity:.85"><span>UAC · Жаңа жыл</span></div>
+ <div id="hkr" class="rule" style="width:120px;margin:16px 0 18px"></div>
+ <div id="hk1" class="ln t3" style="font-size:96px;line-height:1.05"><span>Жаңа жыл —</span></div>
+ <div id="hk2" class="ln t8" style="font-size:66px;line-height:1.15"><span>жаңа мүмкіндіктер,</span></div>
+ <div id="hk3" class="ln t8" style="font-size:66px;line-height:1.15"><span>жаңа <span style="box-shadow:inset 0 -14px 0 var(--acc)">жеңілдіктер</span></span></div>
+</div>
 
-<!-- UAC taped label (top, above head) -->
-<div id="uac" class="abs" style="left:90px;top:244px;transform-origin:0 0"><span class="note nw" style="padding:12px 28px 14px;font-size:44px;transform:rotate(-2deg)"><span class="mo" style="font-size:54px;letter-spacing:-1px">UAC</span>&nbsp; бухгалтерлік компания</span></div>
+<!-- brand (top, above head) -->
+<div id="br" class="abs sh" style="left:90px;top:250px;display:flex;align-items:center;gap:22px">
+ <span id="br1" class="t8" style="font-size:44px;border:3px solid #fff;padding:4px 16px;letter-spacing:1px">UAC</span>
+ <span id="br2" class="lab" style="font-size:24px">Бухгалтерлік компания</span>
+</div>
 
-<div id="m1" class="row" style="top:1040px"><span class="note nm" style="font-size:80px">Жаңа жылға орай 🎁</span></div>
-<div id="m2" class="row" style="top:1028px"><span class="note np" style="font-size:66px;text-align:left">алғашқы айдағы<br>бухгалтерлік қызметке</span></div>
-<div id="m3" class="row" style="top:968px"><span class="note ny" style="padding:16px 60px 22px"><span class="mo" id="pct" style="position:relative;display:inline-block;font-size:190px;line-height:1">−20%<svg class="draw" id="c1" viewBox="0 0 500 260" style="left:-50px;top:-26px;width:calc(100% + 100px);height:calc(100% + 52px)" preserveAspectRatio="none"><path pathLength="1" d="M300 20 C 120 4, 18 60, 22 132 C 26 214, 170 250, 290 240 C 420 230, 492 178, 480 112 C 468 46, 360 14, 230 24"/></svg></span><br><span id="m3b" style="font-size:84px">жеңілдік!</span></span></div>
-<div id="m3s" class="abs st" style="left:110px;top:1000px;font-size:100px">📢</div>
+<div id="m1" class="abs sh" style="left:90px;top:1060px">
+ <div class="ln lab" style="font-size:42px"><span>Жаңа жылға орай</span></div>
+ <div class="rule" id="m1r" style="width:160px;margin-top:18px"></div>
+</div>
+<div id="m2" class="abs sh" style="left:90px;top:1010px">
+ <div class="ln t3" style="font-size:74px;line-height:1.1"><span>Алғашқы айдағы</span></div>
+ <div class="ln t8" style="font-size:62px;line-height:1.15"><span>бухгалтерлік қызметке</span></div>
+</div>
+<div id="m3" class="abs sh" style="left:90px;top:960px">
+ <div class="ln t8" style="font-size:210px;line-height:1;letter-spacing:-6px"><span>−20%</span></div>
+ <div class="rule" id="m3r" style="width:300px;margin:14px 0 18px"></div>
+ <div class="ln lab" style="font-size:42px"><span>жеңілдік</span></div>
+</div>
 
-<!-- B-ROLL notes -->
-<div id="b1" class="abs" style="left:90px;top:300px"><span class="note ny" style="font-size:94px;transform:rotate(-3deg)">Бухгалтер<br>іздеп жүрсеңіз…</span></div>
-<div id="b1s" class="abs st" style="right:110px;top:300px;font-size:130px">🔍</div>
-<div id="b2a" class="abs" style="left:150px;top:690px"><span class="mo" style="display:inline-block;background:var(--ink);color:#fff;font-size:44px;letter-spacing:0;padding:10px 28px;border-radius:999px">немесе</span></div>
-<div id="b2" class="abs" style="right:90px;top:790px"><span class="note np" style="font-size:78px;transform:rotate(2deg)">қазіргі бухгалтеріңізді<br>ауыстырғыңыз келсе?</span></div>
-<div id="b2s" class="abs st" style="left:140px;top:1010px;font-size:120px">🔄</div>
-
-<div id="b3" class="row" style="top:640px"><div class="lined" style="display:inline-block;position:relative;padding:40px 60px 50px;box-shadow:0 24px 50px rgba(0,0,0,.35);transform:rotate(-1.5deg)">
- <div class="mo" style="font-size:76px;text-align:left">Дәл қазір —</div>
- <div style="font-family:'Caveat';font-weight:700;font-size:112px;line-height:1.05;text-align:left;white-space:nowrap"><span style="position:relative">тиімді<svg class="draw" id="u2" viewBox="0 0 300 30" style="left:-4px;bottom:-10px;width:105%;height:30px" preserveAspectRatio="none"><path pathLength="1" d="M4 20 C 80 8, 180 24, 296 8"/></svg></span> мүмкіндік!</div>
- <svg class="draw" id="ck" viewBox="0 0 120 100" style="right:-40px;top:-50px;width:130px;height:110px"><path pathLength="1" d="M10 55 L 45 88 L 112 10"/></svg>
-</div></div>
-
-<div id="b4" class="abs" style="left:90px;top:300px"><span class="note nm" style="padding:20px 50px 30px;transform:rotate(-4deg)"><span class="mo" style="font-size:230px;line-height:1"><span id="num">0</span>+</span><br><span style="font-size:84px">жыл тәжірибе</span></span></div>
-<div id="b5" class="abs" style="right:90px;top:860px"><span class="note ny" style="font-size:84px;transform:rotate(3deg)">тәжірибелі<br>мамандар 👩‍💼</span></div>
-
-<div id="b6s" class="row st" style="top:330px;font-size:170px">🤝</div>
-<div id="b6" class="row" style="top:600px"><span class="note np" style="font-size:92px;text-align:left">Бизнесіңіздің есебін<br><span style="position:relative">сеніп тапсырыңыз!<svg class="draw" id="u3" viewBox="0 0 400 30" style="left:-4px;bottom:-14px;width:104%;height:30px" preserveAspectRatio="none"><path pathLength="1" d="M4 16 C 120 28, 260 4, 396 14"/></svg></span></span></div>
+<!-- B-ROLL info cards -->
+<div id="b1" class="abs card" style="left:90px;top:300px">
+ <div class="ln t3" style="font-size:80px;line-height:1.08"><span>Бухгалтер</span></div>
+ <div class="ln t8" style="font-size:76px;line-height:1.1"><span>іздеп жүрсеңіз</span></div>
+</div>
+<div id="b2" class="abs card" style="left:90px;top:640px">
+ <div class="ln lab" style="font-size:30px;color:#ff8a9c;margin-bottom:14px"><span>немесе</span></div>
+ <div class="ln t3" style="font-size:54px;line-height:1.12"><span>қазіргі бухгалтеріңізді</span></div>
+ <div class="ln t8" style="font-size:64px;line-height:1.12"><span>ауыстырғыңыз келсе</span></div>
+</div>
+<div id="b3" class="abs card" style="left:90px;top:760px">
+ <div class="ln lab" style="font-size:36px;margin-bottom:10px"><span>Дәл қазір</span></div>
+ <div class="ln t8" style="font-size:106px;line-height:1.05"><span>тиімді</span></div>
+ <div class="ln t3" style="font-size:106px;line-height:1.05"><span>мүмкіндік</span></div>
+</div>
+<div id="b4" class="abs card" style="left:90px;top:300px">
+ <div class="ln t8" style="font-size:250px;line-height:.95;letter-spacing:-8px"><span><span id="num">0</span>+</span></div>
+ <div class="ln lab" style="font-size:40px;margin-top:10px"><span>жыл тәжірибе</span></div>
+ <div class="rule" id="b4r" style="width:200px;margin:24px 0 22px"></div>
+ <div class="ln t3" style="font-size:56px" id="b4c"><span>тәжірибелі мамандар</span></div>
+</div>
+<div id="b6" class="abs card" style="left:90px;top:760px">
+ <div class="ln t3" style="font-size:66px;line-height:1.12"><span>Бизнесіңіздің есебін</span></div>
+ <div class="ln t8" style="font-size:72px;line-height:1.12"><span>сеніп тапсырыңыз</span></div>
+</div>
 
 <!-- CTA -->
-<div id="k1" class="abs" style="left:110px;top:960px"><span class="note nm" style="font-size:88px;transform:rotate(-4deg)">Тегін кеңес 🎁</span></div>
-<svg class="draw" id="arr" viewBox="0 0 200 160" style="left:640px;top:930px;width:200px;height:160px"><path pathLength="1" d="M20 20 C 120 10, 180 60, 120 140 M 96 112 L 120 142 L 150 120"/></svg>
-<div id="k2" class="row" style="top:1112px"><span class="wa" id="wa1" style="font-size:38px;padding:16px 30px"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.900 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.900-1.8-2.200-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.400c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.200 1.100-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>WhatsApp-қа жазыңыз</span></div>
+<div id="k1" class="abs sh" style="left:90px;top:950px">
+ <div class="ln lab" style="font-size:44px"><span>Тегін кеңес</span></div>
+ <div class="rule" id="k1r" style="width:160px;margin:16px 0 26px"></div>
+ <div id="k2"><span class="wa" id="wa1"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>WhatsApp-қа жазыңыз</span></div>
+</div>
 
 <div id="sub" class="abs"></div>
 
-<!-- END card: notebook page with sticky notes -->
+<!-- END card -->
 <div id="end" class="abs">
- <div id="e0" class="row" style="top:270px"><span class="note ny" style="font-size:56px;transform:rotate(-3deg);padding:22px 50px 28px"><span class="mo" style="font-size:150px;line-height:1">UAC</span><br>бухгалтерлік компания</span></div>
- <div id="e1" class="row" style="top:690px"><span class="note np" style="font-size:66px;transform:rotate(3deg);padding:18px 50px 26px"><span class="mo" style="font-size:140px;line-height:1">−20%</span><br>алғашқы айға</span></div>
- <div id="e2" class="row" style="top:1060px"></div>
- <div id="e3" class="row mo" style="top:1210px;font-size:44px;letter-spacing:0">www.bukh-uac.kz</div>
- <div id="e4" class="row" style="top:1285px;font-family:'Caveat';font-weight:700;font-size:56px;line-height:1.05">БЦ «Парасат», 102-кабинет,<br>Шымкент</div>
+ <div id="e0" class="abs" style="left:0;right:0;top:300px;text-align:center"><span class="t8" style="display:inline-block;font-size:140px;border:7px solid #fff;padding:6px 44px 10px;letter-spacing:2px">UAC</span></div>
+ <div id="e1" class="abs lab" style="left:0;right:0;top:560px;text-align:center;font-size:34px">Бухгалтерлік компания</div>
+ <div id="e2" class="abs" style="left:480px;width:120px;top:640px"><div class="rule"></div></div>
+ <div id="e3" class="abs t8" style="left:0;right:0;top:690px;text-align:center;font-size:190px;letter-spacing:-6px;line-height:1">−20%</div>
+ <div id="e4" class="abs t3" style="left:0;right:0;top:900px;text-align:center;font-size:48px">алғашқы айдағы қызметке</div>
+ <div id="e5" class="abs" style="left:0;right:0;top:1010px;text-align:center"></div>
+ <div id="e6" class="abs t5" style="left:0;right:0;top:1150px;text-align:center;font-size:40px;letter-spacing:1px">www.bukh-uac.kz</div>
+ <div id="e7" class="abs t3" style="left:0;right:0;top:1220px;text-align:center;font-size:34px;line-height:1.35;opacity:.75">БЦ «Парасат», 102-кабинет<br>Шымкент</div>
 </div>
 
-<div id="page" class="abs"></div>
+<div id="dip" class="abs"></div>
 <script>
 const $=id=>document.getElementById(id);
-$('e2').innerHTML='<span class="wa">'+$('wa1').innerHTML+'</span>';
+$('e5').innerHTML='<span class="wa">'+$('wa1').innerHTML+'</span>';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const eo=x=>1-Math.pow(1-cl(x),3);
-const back=x=>{x=cl(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-const win=(t,a,b,fi=.1,fo=.12)=>cl(Math.min((t-a)/fi,(b-t)/fo));
-// v4 motion: sticky note "slap" — drops from bigger + twisted, lands with overshoot
-function slap(el,t,a,b,rot=0){const k=(t-a)/.32;el.style.opacity=win(t,a,b);
- el.style.transform=`rotate(${rot+(1-back(k))*8}deg) scale(${1+(1-back(k))*.22})`;}
-function pop(el,t,a,b){el.style.opacity=win(t,a,b);el.style.transform=`scale(${back((t-a)/.3)}) rotate(${(1-eo((t-a)/.4))*-25}deg)`;}
-function draw(id,t,a,d=.35){const p=$(id).querySelector('path');p.style.strokeDasharray='1 1';p.style.strokeDashoffset=1-eo((t-a)/d);}
+const eo5=x=>1-Math.pow(1-cl(x),5);
+const win=(t,a,b,fi=.2,fo=.18)=>cl(Math.min((t-a)/fi,(b-t)/fo));
+// v4 motion: masked line reveals (text rises out of its own line), rules draw left→right, calm fades
+const rise=(l,t,a)=>{l.firstElementChild.style.transform=`translateY(${(1-eo5((t-a)/.55))*110}%)`};
+function lines(el,t,a,st=.09){el.querySelectorAll('.ln').forEach((l,i)=>rise(l,t,a+i*st))}
+function rule(el,t,a){el.style.transform=`scaleX(${eo5((t-a)/.6)})`}
+function blk(id,t,a,b,st){const e=$(id);e.style.opacity=cl((b-t)/.2)*(t>=a?1:0);lines(e,t,a,st)}
 const W=(s,e,ws)=>({s,e,ws});
 const SUB=[
  W(0.04,1.95,[['Жаңа',0.07],['жыл —',0.63],['жаңа',0.91],['мүмкіндіктер,',1.29]]),
@@ -110,35 +135,34 @@ const SUB=[
 const CUTS=[9.86,20.21];
 let lastSub=-1;
 function render(t){
- // hook
- slap($('hk1'),t,0.07,3.20,-5);slap($('hk2'),t,0.91,3.20,3);slap($('hk3'),t,1.99,3.20,-2);draw('u1',t,2.55);
- pop($('hks'),t,0.40,3.20);
- slap($('uac'),t,3.28,9.80,0);
- slap($('m1'),t,4.92,5.86,-3);
- slap($('m2'),t,5.90,7.96,2);
- slap($('m3'),t,8.00,9.80,-2);draw('c1',t,8.25,.5);$('m3b').style.opacity=cl((t-8.74)/.12);
- pop($('m3s'),t,9.26,9.80);
- // b-roll
- slap($('b1'),t,9.92,13.74,0);pop($('b1s'),t,10.33,13.74);
- pop($('b2a'),t,11.32,13.74);slap($('b2'),t,11.64,13.74,0);pop($('b2s'),t,13.02,13.74);
- slap($('b3'),t,14.30,15.62,0);draw('u2',t,14.88);draw('ck',t,15.26,.3);
- slap($('b4'),t,15.69,18.10,0);$('num').textContent=Math.round(15*eo((t-15.72)/.7));
- slap($('b5'),t,17.45,18.10,0);
- pop($('b6s'),t,18.15,20.18);slap($('b6'),t,18.40,20.18,-2);draw('u3',t,19.73);
+ // hook: label + rule, then each line rises on its spoken word
+ $('hk').style.opacity=cl((3.20-t)/.2);
+ [['hk0',0.0],['hk1',0.07],['hk2',0.91],['hk3',1.99]].forEach(([id,a])=>rise($(id),t,a));rule($('hkr'),t,0.15);
+ // brand
+ $('br').style.opacity=win(t,3.28,9.80,.3,.2);$('br').style.transform=`translateX(${(1-eo5((t-3.28)/.6))*-40}px)`;
+ blk('m1',t,4.92,5.86);rule($('m1r'),t,5.05);
+ blk('m2',t,5.90,7.96,.25);
+ blk('m3',t,8.00,9.80);rule($('m3r'),t,8.30);rise($('m3').querySelectorAll('.ln')[1],t,8.74);
+ // b-roll cards: card slides in from the left, lines rise inside
+ const card=(id,a,b,st)=>{const e=$(id);e.style.opacity=win(t,a,b,.18,.2);e.style.transform=`translateX(${(1-eo5((t-a)/.6))*-60}px)`;lines(e,t,a+.05,st)};
+ card('b1',9.92,13.74,.35);
+ card('b2',11.32,13.74,.3);
+ card('b3',14.30,15.62,.3);
+ card('b4',15.69,18.10,.15);$('num').textContent=Math.round(15*eo((t-15.75)/.8));rule($('b4r'),t,16.2);rise($('b4c'),t,17.40);
+ card('b6',18.15,20.18,.6);
  // cta
- slap($('k1'),t,20.29,22.36,0);draw('arr',t,21.20,.35);$('arr').style.opacity=win(t,21.2,22.36);
- pop($('k2'),t,21.56,22.36);
+ const k=$('k1');k.style.opacity=cl((22.34-t)/.12)*(t>=20.29?1:0);lines(k,t,20.29);rule($('k1r'),t,20.45);
+ const kk=eo5((t-21.56)/.5);$('k2').style.opacity=cl((t-21.56)/.15);$('k2').style.transform=`translateX(${(1-kk)*-50}px)`;
  // subtitles
  const si=SUB.findIndex(p=>t>=p.s&&t<p.e);const sb=$('sub');
  if(si!==lastSub){lastSub=si;sb.innerHTML=si<0?'':SUB[si].ws.map(w=>`<span class="w">${w[0]}</span>`).join(' ')}
  if(si>=0){const p=SUB[si];const sp=sb.querySelectorAll('.w');let cur=-1;p.ws.forEach((w,k)=>{if(t>=w[1]-0.03)cur=k});
-  sp.forEach((e,k)=>{e.classList.toggle('on',k<=cur);e.classList.toggle('cur',k===cur)});sb.style.opacity=win(t,p.s,p.e,.05,.05);}
- // end card slides in like a notebook page, then notes slap on
- const E=$('end');const ek=eo((t-22.10)/.28);E.style.opacity=t>=22.10?1:0;E.style.transform=`translateX(${(1-ek)*1100}px) rotate(${(1-ek)*4}deg)`;
- ['e0','e1','e2','e3','e4'].forEach((id,i)=>slap($(id),t,22.45+i*0.14,99,0));
- // page-turn transition: lined sheet sweeps across each cut
- let x=null;CUTS.forEach(c=>{const d=(t-(c-0.26))/0.52;if(d>=0&&d<=1)x=d<.5?(1-eo(d*2))*1150:-eo((d-.5)*2)*1150});
- const P=$('page');if(x===null)P.style.opacity=0;else{P.style.opacity=1;P.style.transform=`translateX(${x}px) rotate(${x/1150*5}deg)`}
+  sp.forEach((e,k)=>{e.classList.toggle('on',k<=cur);e.classList.toggle('cur',k===cur)});sb.style.opacity=win(t,p.s,p.e,.06,.05);}
+ // scrim + end card
+ const ek=cl((t-22.24)/.3);$('end').style.opacity=ek;$('scrim').style.opacity=1-ek;
+ ['e0','e1','e2','e3','e4','e5','e6','e7'].forEach((id,i)=>{const a=22.45+i*0.1,q=eo5((t-a)/.6);const e=$(id);e.style.opacity=cl((t-a)/.25)*(id==='e7'?.75:1);e.style.transform=id==='e2'?`scaleX(${q})`:`translateY(${(1-q)*36}px)`});
+ // dip to black over each cut
+ let d=0;CUTS.forEach(c=>{const x=Math.abs(t-c);if(x<.2)d=Math.max(d,1-x/.2)});$('dip').style.opacity=d*.92;
 }
 render(0);
 </script></body></html>
