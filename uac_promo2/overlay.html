@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Osw;font-weight:700;src:url(fonts/oswald-cyrillic-ext-700-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Osw;font-weight:700;src:url(fonts/oswald-cyrillic-700-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Osw;font-weight:700;src:url(fonts/oswald-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Inter Display','Inter',sans-serif;color:#fff}
+.abs{position:absolute}
+.cap{font-family:Osw,'Inter Display';font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:.5px;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.cap em{font-style:normal;color:#ffd338}
+.dark{color:#1d1b19;text-shadow:none}
+.st{font-family:'Noto Color Emoji';line-height:1;filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.paper{inset:0;background-color:#f2efe9;background-image:linear-gradient(#e2ddd3 2px,transparent 2px),linear-gradient(90deg,#e2ddd3 2px,transparent 2px);background-size:60px 60px}
+.paper.hole{background:none}
+.win{position:absolute;border-radius:44px;box-shadow:0 0 0 3000px #f2efe9}
+.price{display:inline-block;background:#2f7bff;color:#fff;font-family:'Inter Display';font-weight:900;border-radius:999px;padding:14px 40px}
+.red{background:#e5262f;box-shadow:0 14px 34px rgba(229,38,47,.35)}
+.wa{display:inline-flex;align-items:center;gap:22px;background:#25d366;color:#fff;font-weight:900;font-size:54px;padding:22px 42px;border-radius:999px;box-shadow:0 16px 50px rgba(0,0,0,.35)}
+.wa svg{width:62px;height:62px}
+.logo{border-radius:50%;background:#fff;border:solid #111;display:flex;align-items:center;justify-content:center;font-weight:900;color:#111}
+#sub{left:80px;right:160px;top:1400px;text-align:center}
+#sub span.w{display:inline-block;margin:0 .13em;font-weight:600;font-size:50px;line-height:1.3;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9);opacity:.55}
+#sub span.on{opacity:1}#sub span.cur{color:#ffd338}
+#flash{inset:0;background:radial-gradient(90% 60% at 30% 40%,rgba(255,170,60,.95),rgba(255,90,20,.6) 45%,rgba(255,60,0,0) 80%)}
+</style></head><body>
+<div id="snow"></div>
+<!-- hook 0-2.80 -->
+<div id="hook" class="abs" style="left:0;right:0;top:960px;text-align:center">
+ <div class="cap" id="hk1" style="font-size:96px">кәсіпкерлер,</div>
+ <div class="cap" id="hk2" style="font-size:64px;margin-top:14px">сіздерге жаңа жылдық</div>
+ <div id="hk3" style="margin-top:20px"><span class="price red" style="font-family:Osw;text-transform:uppercase;font-size:96px;white-space:nowrap;padding:4px 40px 14px;border-radius:32px">сыйлығымыз бар!</span></div>
+ <div class="st abs" id="hk4" style="font-size:150px;right:50px;top:-170px">🎁</div>
+</div>
+<div id="t2" class="abs cap" style="left:70px;top:980px;font-size:100px">жаңа жыл<br><em>мерекесіне</em><br>орай</div>
+<div id="t2s" class="abs st" style="font-size:150px;right:80px;top:1010px">🎄</div>
+<div id="badge" class="abs" style="left:64px;top:230px;display:flex;align-items:center;gap:22px">
+ <div class="logo" style="width:150px;height:96px;border-width:6px;font-size:56px">UAC</div>
+ <div class="cap" style="font-size:58px">бухгалтерлік<br>компания</div></div>
+<div id="t3" class="abs cap" style="left:70px;top:1000px;font-size:100px">алғашқы<br><em>айдағы</em><br>қызметке</div>
+<div id="card2" class="abs paper hole">
+ <div class="win" style="left:60px;top:150px;width:960px;height:880px"></div>
+ <div class="abs" style="left:0;right:0;top:1080px;text-align:center">
+  <div class="cap dark" style="font-size:80px">бухгалтерлік қызметке</div>
+  <div id="c2p" style="margin-top:20px"><span class="price red" style="font-size:170px;padding:0 50px 10px;border-radius:40px">−20%</span></div>
+ </div>
+ <div class="st abs" id="c2s" style="font-size:170px;right:70px;top:930px">💸</div>
+</div>
+<div id="s1" class="abs" style="left:70px;top:260px"><div class="st" style="font-size:140px">🧾</div><div class="cap" style="font-size:110px;margin-top:20px">бухгалтерлік<br><em>есеп</em></div></div>
+<div id="s2" class="abs" style="left:70px;top:260px"><div class="st" style="font-size:140px">📊</div><div class="cap" style="font-size:104px;margin-top:20px">салықтық<br><em>мәселелер</em><br>— бізге</div></div>
+<div id="card3" class="abs paper hole">
+ <div class="win" style="left:60px;top:150px;width:960px;height:800px"></div>
+ <div class="abs" style="left:80px;top:1000px">
+  <div class="cap dark" style="font-size:92px">бизнесіңіздің<br><span style="color:#e5262f">дамуына</span><br>көңіл бөліңіз</div>
+ </div>
+ <div class="st abs" id="c3s" style="font-size:170px;right:70px;top:860px">📈</div>
+</div>
+<div id="list" class="abs" style="left:64px;top:240px"></div>
+<div id="t5" class="abs cap" style="left:70px;top:990px;font-size:104px">акцияны<br>пайдаланып<br><em>үлгеріңіз!</em></div>
+<div id="t5s" class="abs st" style="font-size:140px;right:80px;top:1010px">⏳</div>
+<div id="wa1" class="abs" style="left:0;right:0;top:1010px;text-align:center"><span class="wa"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>WhatsApp-қа жазыңыз</span></div>
+<div id="sub" class="abs"></div>
+<div id="end" class="abs paper" style="display:flex;flex-direction:column;align-items:center">
+ <div class="logo" style="width:400px;height:258px;border-width:16px;font-size:150px;letter-spacing:-4px;margin-top:260px">UAC</div>
+ <div class="cap dark" style="font-size:66px;margin-top:40px">бухгалтерлік компания</div>
+ <div class="cap dark" style="font-size:54px;margin-top:50px">жаңа жылдық сыйлық</div>
+ <div style="margin-top:20px;text-align:center"><span class="price red" style="font-size:96px;padding:6px 46px 12px">−20%</span><div class="cap dark" style="font-size:48px;margin-top:18px">алғашқы айдағы қызметке</div></div>
+ <div id="wa2" style="margin-top:56px"></div>
+ <div class="dark" style="margin-top:46px;font-weight:800;font-size:50px">www.bukh-uac.kz</div>
+ <div class="dark" style="margin-top:14px;font-weight:600;font-size:38px;opacity:.7;text-align:center">«Парасат» бизнес-орталығы, 102-кабинет<br>Шымкент</div>
+ <div class="st abs" style="font-size:140px;right:90px;top:170px">🎁</div>
+ <div class="st abs" style="font-size:120px;left:70px;top:1290px">🎄</div>
+</div>
+<div id="flash" class="abs"></div>
+<script>
+const $=id=>document.getElementById(id);
+$('wa2').innerHTML=$('wa1').innerHTML;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const win=(t,a,b,fi=.2,fo=.15)=>cl(Math.min((t-a)/fi,(b-t)/fo));
+function pop(el,t,a,b,dx=0,dy=60,rot=0){el.style.opacity=win(t,a,b);const k=eo((t-a)/.4);el.style.transform=`translate(${(1-k)*dx}px,${(1-k)*dy}px) scale(${.6+.4*back((t-a)/.45)}) rotate(${(1-k)*rot}deg)`;}
+function sticker(el,t,a,b,base=0){el.style.opacity=win(t,a,b,.12,.12);el.style.transform=`scale(${back((t-a)/.4)}) rotate(${base+Math.sin(t*2.2)*5}deg)`;}
+const W=(s,e,ws)=>({s,e,ws});
+const SUB=[
+ W(0.02,1.40,[['Кәсіпкерлер,',0.05],['сіздерге',0.98]]),
+ W(1.40,2.80,[['жаңа',1.44],['жылдық',1.84],['сыйлығымыз',2.14],['бар!',2.66]]),
+ W(2.80,4.30,[['Жаңа',2.90],['жыл',3.20],['мерекесіне',3.36],['орай',3.98]]),
+ W(4.30,5.95,[['UAC',4.36],['компаниясында',4.72],['алғашқы',5.56]]),
+ W(5.95,7.45,[['айдағы',6.00],['бухгалтерлік',6.42],['қызметке',7.00]]),
+ W(7.45,8.63,[['20%',7.52],['жеңілдік!',8.20]]),
+ W(8.63,10.12,[['Бухгалтерлік',8.71],['есеп',9.61],['пен',9.95]]),
+ W(10.12,11.75,[['салықтық',10.17],['мәселелерді',10.77],['бізге',11.45]]),
+ W(11.75,13.05,[['тапсырып,',11.77],['бизнесіңіздің',12.31]]),
+ W(13.05,14.50,[['дамуына',13.07],['көңіл',13.47],['бөліңіз.',13.89]]),
+ W(14.50,15.60,[['Тәжірибелі',14.53],['мамандар,',15.21]]),
+ W(15.60,17.55,[['кәсіби',15.61],['қызмет',16.07],['және',16.43],['жеке',16.73],['тәсіл!',17.17]]),
+ W(17.55,19.22,[['Акцияны',17.60],['пайдаланып',18.26],['үлгеріңіз!',18.74]]),
+ W(19.22,21.05,[['Толық',19.34],['ақпарат',19.72],['алу',19.97],['үшін',20.10],['WhatsApp-қа',20.40],['жазыңыз!',20.60]]),
+];
+const SN=[];for(let i=0;i<40;i++){const d=document.createElement('div');d.className='abs';const r=3+((i*37)%9);Object.assign(d.style,{width:r+'px',height:r+'px',borderRadius:'50%',background:'#fff'});$('snow').appendChild(d);SN.push({d,x:(i*233)%1080,sp:60+((i*53)%90),ph:i*1.7,r})}
+const LI=[['Тәжірибелі мамандар',14.53],['Кәсіби қызмет',15.61],['Жеке тәсіл',16.73]];
+$('list').innerHTML=LI.map((c,k)=>`<div id="li${k}" style="display:flex;align-items:center;gap:22px;background:rgba(15,15,15,.82);border-left:10px solid #e5262f;border-radius:20px;padding:20px 34px 20px 24px;margin-bottom:22px;font-weight:800;font-size:56px;width:max-content"><span style="width:58px;height:58px;border-radius:50%;background:#e5262f;display:flex;align-items:center;justify-content:center;font-size:38px">✓</span>${c[0]}</div>`).join('');
+const FL=[2.80,8.63,17.55,21.05];
+let lastSub=-1;
+function render(t){
+ const so=Math.max(win(t,0,2.8,.2,.3),win(t,2.8,4.3,.2,.3));
+ SN.forEach(s=>{const y=((s.ph*120+t*s.sp)%2000)-40;s.d.style.transform=`translate(${s.x+Math.sin(t*1.3+s.ph)*24}px,${y}px)`;s.d.style.opacity=so*(.35+s.r/20)});
+ $('hook').style.opacity=win(t,0.02,2.78,.12,.15);
+ pop($('hk1'),t,0.05,9,0,-50);pop($('hk2'),t,1.0,9,0,40);pop($('hk3'),t,1.44,9,0,0,-6);sticker($('hk4'),t,2.14,2.78,10);
+ pop($('t2'),t,2.90,4.30,-120,0);sticker($('t2s'),t,3.36,4.30,-6);
+ pop($('badge'),t,4.36,7.40,-120,0);
+ pop($('t3'),t,5.56,7.40,-120,0);
+ $('card2').style.opacity=win(t,7.42,8.61,.12,.1);pop($('c2p'),t,7.50,8.61,0,40,-6);sticker($('c2s'),t,7.8,8.61,10);
+ pop($('s1'),t,8.70,10.10,-100,0);pop($('s2'),t,10.17,11.74,-100,0);
+ $('card3').style.opacity=win(t,11.77,13.87,.12,.1);sticker($('c3s'),t,12.31,13.87,-6);
+ LI.forEach((c,k)=>{const e=$('li'+k);const a=c[1];e.style.opacity=win(t,a,17.53,.2,.15);e.style.transform=`translateX(${(1-eo((t-a)/.4))*-140}px)`});
+ pop($('t5'),t,17.60,19.20,-110,0);sticker($('t5s'),t,18.26,19.20,0);
+ pop($('wa1'),t,19.34,21.05,0,0);
+ const si=SUB.findIndex(p=>t>=p.s&&t<p.e);const sb=$('sub');
+ if(si!==lastSub){lastSub=si;sb.innerHTML=si<0?'':SUB[si].ws.map(w=>`<span class="w">${w[0]}</span>`).join(' ')}
+ if(si>=0){const p=SUB[si];const sp=sb.querySelectorAll('.w');let cur=-1;p.ws.forEach((w,k)=>{if(t>=w[1]-0.03)cur=k});
+  const onPaper=(t>=7.42&&t<8.63)||(t>=11.77&&t<13.89);
+  sp.forEach((e,k)=>{e.classList.toggle('on',k<=cur);e.classList.toggle('cur',k===cur);e.style.color=onPaper?(k===cur?'#e5262f':'#1d1b19'):'';e.style.textShadow=onPaper?'none':''});
+  sb.style.opacity=win(t,p.s,p.e,.06,.05);}
+ const E=$('end');E.style.opacity=cl((t-21.0)/.2);
+ [...E.children].forEach((k,i)=>{const a=21.1+i*0.1;k.style.opacity=cl((t-a)/.25);k.style.translate=`0 ${(1-eo((t-a)/.4))*50}px`});
+ let f=0;FL.forEach(a=>{const d=t-a+0.08;if(d>0&&d<.32)f=Math.max(f,Math.sin(d/.32*Math.PI))});$('flash').style.opacity=f*.8;
+}
+render(0);
+</script></body></html>
