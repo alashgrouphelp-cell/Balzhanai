@@ -1,85 +1,84 @@
 <!DOCTYPE html>
 <html lang="kk"><head><meta charset="utf-8">
 <style>
-@font-face{font-family:Osw;font-weight:700;src:url(fonts/oswald-cyrillic-ext-700-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
-@font-face{font-family:Osw;font-weight:700;src:url(fonts/oswald-cyrillic-700-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:Osw;font-weight:700;src:url(fonts/oswald-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Srf;font-weight:800;src:url(fonts/noto-serif-display-cyrillic-ext-800-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:Srf;font-weight:800;src:url(fonts/noto-serif-display-cyrillic-800-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Srf;font-weight:800;src:url(fonts/noto-serif-display-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Srf;font-weight:700;font-style:italic;src:url(fonts/noto-serif-display-cyrillic-ext-700-italic.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:Srf;font-weight:700;font-style:italic;src:url(fonts/noto-serif-display-cyrillic-700-italic.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Srf;font-weight:700;font-style:italic;src:url(fonts/noto-serif-display-latin-700-italic.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+:root{--em:#0e3b2c;--em2:#145a41;--gold:#e3bb6b;--cream:#fbf5e6}
 html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Inter Display','Inter',sans-serif;color:#fff}
 .abs{position:absolute}
-.cap{font-family:Osw,'Inter Display';font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:.5px;text-shadow:0 6px 30px rgba(0,0,0,.55)}
-.cap em{font-style:normal;color:#ffd338}
-.dark{color:#1d1b19;text-shadow:none}
-.st{font-family:'Noto Color Emoji';line-height:1;filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 18px 24px rgba(0,0,0,.35))}
-.paper{inset:0;background-color:#f2efe9;background-image:linear-gradient(#e2ddd3 2px,transparent 2px),linear-gradient(90deg,#e2ddd3 2px,transparent 2px);background-size:60px 60px}
-.paper.hole{background:none}
-.win{position:absolute;border-radius:44px;box-shadow:0 0 0 3000px #f2efe9}
-.price{display:inline-block;background:#2f7bff;color:#fff;font-family:'Inter Display';font-weight:900;border-radius:999px;padding:14px 40px}
-.red{background:#e5262f;box-shadow:0 14px 34px rgba(229,38,47,.35)}
-.wa{display:inline-flex;align-items:center;gap:22px;background:#25d366;color:#fff;font-weight:900;font-size:54px;padding:22px 42px;border-radius:999px;box-shadow:0 16px 50px rgba(0,0,0,.35)}
+.srf{font-family:Srf;font-weight:800;line-height:1.05}
+.it{font-family:Srf;font-style:italic;font-weight:700;color:var(--gold)}
+.lab{font-weight:700;letter-spacing:8px;text-transform:uppercase;color:var(--gold)}
+.glass{background:rgba(10,44,33,.78);border:3px solid var(--gold);border-radius:28px;padding:30px 40px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.st{font-family:'Noto Color Emoji';line-height:1;filter:drop-shadow(0 14px 20px rgba(0,0,0,.35))}
+.wa{display:inline-flex;align-items:center;gap:22px;background:#25d366;color:#fff;font-weight:900;font-size:54px;padding:22px 44px;border-radius:999px;border:4px solid var(--gold);box-shadow:0 16px 50px rgba(0,0,0,.35)}
 .wa svg{width:62px;height:62px}
-.logo{border-radius:50%;background:#fff;border:solid #111;display:flex;align-items:center;justify-content:center;font-weight:900;color:#111}
-#sub{left:80px;right:160px;top:1400px;text-align:center}
-#sub span.w{display:inline-block;margin:0 .13em;font-weight:600;font-size:50px;line-height:1.3;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9);opacity:.55}
-#sub span.on{opacity:1}#sub span.cur{color:#ffd338}
-#flash{inset:0;background:radial-gradient(90% 60% at 30% 40%,rgba(255,170,60,.95),rgba(255,90,20,.6) 45%,rgba(255,60,0,0) 80%)}
+#sub{left:90px;right:170px;top:1560px;text-align:center}
+#sub span.w{display:inline-block;margin:0 .14em;font-weight:800;font-size:48px;line-height:1.35;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.9),0 0 2px #000;opacity:0;border-bottom:5px solid transparent}
+#sub span.on{opacity:1}#sub span.cur{border-bottom-color:var(--gold)}
+#rib{left:-900px;top:-400px;width:900px;height:2800px;background:var(--em);border-left:22px solid var(--gold);border-right:22px solid var(--gold);transform-origin:center;box-shadow:0 0 80px rgba(0,0,0,.4)}
+.gem{position:absolute}
 </style></head><body>
-<div id="snow"></div>
-<!-- hook 0-2.80 -->
-<div id="hook" class="abs" style="left:0;right:0;top:960px;text-align:center">
- <div class="cap" id="hk1" style="font-size:96px">кәсіпкерлер,</div>
- <div class="cap" id="hk2" style="font-size:64px;margin-top:14px">сіздерге жаңа жылдық</div>
- <div id="hk3" style="margin-top:20px"><span class="price red" style="font-family:Osw;text-transform:uppercase;font-size:96px;white-space:nowrap;padding:4px 40px 14px;border-radius:32px">сыйлығымыз бар!</span></div>
- <div class="st abs" id="hk4" style="font-size:150px;right:50px;top:-170px">🎁</div>
+<div id="conf"></div>
+
+<!-- hook -->
+<div id="hook" class="abs" style="left:0;right:0;top:970px;text-align:center">
+ <div class="lab" id="hk1" style="font-size:44px">кәсіпкерлер,</div>
+ <div class="it" id="hk2" style="font-size:76px;white-space:nowrap;margin-top:6px;text-shadow:0 6px 26px rgba(0,0,0,.5)">сіздерге жаңа жылдық</div>
+ <div class="srf" id="hk3" style="font-size:96px;white-space:nowrap;margin-top:4px;text-shadow:0 8px 30px rgba(0,0,0,.55)">сыйлығымыз бар!</div>
+ <div id="hk4" style="margin:22px auto 0;height:5px;width:0;background:var(--gold);border-radius:3px"></div>
 </div>
-<div id="t2" class="abs cap" style="left:70px;top:980px;font-size:100px">жаңа жыл<br><em>мерекесіне</em><br>орай</div>
-<div id="t2s" class="abs st" style="font-size:150px;right:80px;top:1010px">🎄</div>
-<div id="badge" class="abs" style="left:64px;top:230px;display:flex;align-items:center;gap:22px">
- <div class="logo" style="width:150px;height:96px;border-width:6px;font-size:56px">UAC</div>
- <div class="cap" style="font-size:58px">бухгалтерлік<br>компания</div></div>
-<div id="t3" class="abs cap" style="left:70px;top:1000px;font-size:100px">алғашқы<br><em>айдағы</em><br>қызметке</div>
-<div id="card2" class="abs paper hole">
- <div class="win" style="left:60px;top:150px;width:960px;height:880px"></div>
- <div class="abs" style="left:0;right:0;top:1080px;text-align:center">
-  <div class="cap dark" style="font-size:80px">бухгалтерлік қызметке</div>
-  <div id="c2p" style="margin-top:20px"><span class="price red" style="font-size:170px;padding:0 50px 10px;border-radius:40px">−20%</span></div>
- </div>
- <div class="st abs" id="c2s" style="font-size:170px;right:70px;top:930px">💸</div>
+
+<div id="l1" class="abs glass" style="left:70px;top:1040px"><div class="lab" style="font-size:34px">мерекелік ұсыныс</div><div class="srf" style="font-size:80px;margin-top:10px">Жаңа жыл <span class="it">мерекесіне</span> орай</div></div>
+
+<div id="pill" class="abs" style="left:0;right:0;top:200px;text-align:center"><span style="display:inline-flex;align-items:center;gap:18px;background:var(--cream);color:var(--em);border:3px solid var(--gold);border-radius:999px;padding:12px 34px 12px 14px;font-weight:800;font-size:40px;box-shadow:0 12px 30px rgba(0,0,0,.3)"><span style="background:#111;color:#fff;border-radius:999px;padding:6px 20px;font-weight:900">UAC</span>бухгалтерлік компания</span></div>
+<div id="l2" class="abs glass" style="left:70px;top:1040px"><div class="lab" style="font-size:34px">алғашқы айдағы</div><div class="srf" style="font-size:80px;margin-top:10px">бухгалтерлік <span class="it">қызметке</span></div></div>
+
+<div id="panel" class="abs" style="left:0;right:0;top:1060px;height:900px;background:linear-gradient(180deg,var(--em2),var(--em));border-top:8px solid var(--gold);border-radius:60px 60px 0 0;text-align:center">
+ <div class="lab" style="font-size:40px;margin-top:56px">жаңа жылдық жеңілдік</div>
+ <div class="srf" id="pn" style="font-size:300px;line-height:1;color:var(--gold);margin-top:6px">−20%</div>
 </div>
-<div id="s1" class="abs" style="left:70px;top:260px"><div class="st" style="font-size:140px">🧾</div><div class="cap" style="font-size:110px;margin-top:20px">бухгалтерлік<br><em>есеп</em></div></div>
-<div id="s2" class="abs" style="left:70px;top:260px"><div class="st" style="font-size:140px">📊</div><div class="cap" style="font-size:104px;margin-top:20px">салықтық<br><em>мәселелер</em><br>— бізге</div></div>
-<div id="card3" class="abs paper hole">
- <div class="win" style="left:60px;top:150px;width:960px;height:800px"></div>
- <div class="abs" style="left:80px;top:1000px">
-  <div class="cap dark" style="font-size:92px">бизнесіңіздің<br><span style="color:#e5262f">дамуына</span><br>көңіл бөліңіз</div>
- </div>
- <div class="st abs" id="c3s" style="font-size:170px;right:70px;top:860px">📈</div>
+
+<div id="n1" class="abs" style="left:70px;bottom:520px;display:flex;align-items:flex-end;gap:26px"><div class="srf" style="font-size:190px;color:var(--gold);line-height:.8;text-shadow:0 8px 30px rgba(0,0,0,.5)">01</div><div class="glass" style="padding:20px 32px"><div class="srf" style="font-size:72px">Бухгалтерлік <span class="it">есеп</span></div></div></div>
+<div id="n2" class="abs" style="left:70px;bottom:520px;display:flex;align-items:flex-end;gap:26px"><div class="srf" style="font-size:190px;color:var(--gold);line-height:.8;text-shadow:0 8px 30px rgba(0,0,0,.5)">02</div><div class="glass" style="padding:20px 32px"><div class="srf" style="font-size:72px">Салықтық <span class="it">мәселелер</span></div></div></div>
+
+<div id="pol" class="abs" style="inset:0">
+ <div id="polwin" class="abs" style="left:160px;top:150px;width:760px;height:820px;border:22px solid var(--cream);border-bottom-width:90px;border-radius:10px;box-shadow:0 0 0 3000px var(--em),0 30px 70px rgba(0,0,0,.5)"></div>
+ <div class="abs" style="left:0;right:0;top:1130px;text-align:center"><div class="srf" style="font-size:80px">Бизнесіңіздің</div><div class="it" style="font-size:104px">дамуына</div><div class="srf" style="font-size:80px">көңіл бөліңіз</div></div>
 </div>
-<div id="list" class="abs" style="left:64px;top:240px"></div>
-<div id="t5" class="abs cap" style="left:70px;top:990px;font-size:104px">акцияны<br>пайдаланып<br><em>үлгеріңіз!</em></div>
-<div id="t5s" class="abs st" style="font-size:140px;right:80px;top:1010px">⏳</div>
-<div id="wa1" class="abs" style="left:0;right:0;top:1010px;text-align:center"><span class="wa"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>WhatsApp-қа жазыңыз</span></div>
+
+<div id="tri" class="abs" style="left:0;right:0;top:860px;text-align:center"></div>
+
+<div id="l5" class="abs glass" style="left:70px;right:70px;top:1030px;text-align:center"><div class="srf" style="font-size:70px">Акцияны пайдаланып<br><span class="it" style="font-size:84px">үлгеріңіз!</span></div><div style="margin:22px auto 0;height:14px;border-radius:7px;background:rgba(255,255,255,.15);overflow:hidden;width:80%"><div id="bar" style="height:100%;width:100%;background:var(--gold)"></div></div></div>
+<div id="wa1" class="abs" style="left:0;right:0;top:1060px;text-align:center"><span class="wa"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>WhatsApp-қа жазыңыз</span></div>
+
 <div id="sub" class="abs"></div>
-<div id="end" class="abs paper" style="display:flex;flex-direction:column;align-items:center">
- <div class="logo" style="width:400px;height:258px;border-width:16px;font-size:150px;letter-spacing:-4px;margin-top:260px">UAC</div>
- <div class="cap dark" style="font-size:66px;margin-top:40px">бухгалтерлік компания</div>
- <div class="cap dark" style="font-size:54px;margin-top:50px">жаңа жылдық сыйлық</div>
- <div style="margin-top:20px;text-align:center"><span class="price red" style="font-size:96px;padding:6px 46px 12px">−20%</span><div class="cap dark" style="font-size:48px;margin-top:18px">алғашқы айдағы қызметке</div></div>
+
+<div id="end" class="abs" style="inset:0;background:radial-gradient(110% 70% at 50% 30%,var(--em2),var(--em) 70%);display:flex;flex-direction:column;align-items:center">
+ <div class="lab" style="font-size:40px;margin-top:250px">жаңа жылдық сыйлық</div>
+ <div style="margin-top:40px;width:380px;height:240px;border-radius:50%;background:var(--cream);border:14px solid #111;outline:6px solid var(--gold);outline-offset:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:140px;color:#111;letter-spacing:-4px">UAC</div>
+ <div class="srf" style="font-size:62px;margin-top:56px">бухгалтерлік компания</div>
+ <div class="srf" style="font-size:170px;color:var(--gold);margin-top:30px;line-height:1">−20%</div>
+ <div class="it" style="font-size:58px;margin-top:6px">алғашқы айдағы қызметке</div>
  <div id="wa2" style="margin-top:56px"></div>
- <div class="dark" style="margin-top:46px;font-weight:800;font-size:50px">www.bukh-uac.kz</div>
- <div class="dark" style="margin-top:14px;font-weight:600;font-size:38px;opacity:.7;text-align:center">«Парасат» бизнес-орталығы, 102-кабинет<br>Шымкент</div>
- <div class="st abs" style="font-size:140px;right:90px;top:170px">🎁</div>
- <div class="st abs" style="font-size:120px;left:70px;top:1290px">🎄</div>
+ <div style="margin-top:44px;font-weight:800;font-size:48px">www.bukh-uac.kz</div>
+ <div style="margin-top:12px;font-weight:600;font-size:36px;opacity:.75;text-align:center">«Парасат» бизнес-орталығы, 102-кабинет · Шымкент</div>
 </div>
-<div id="flash" class="abs"></div>
+<div id="rib" class="abs"></div>
+
 <script>
 const $=id=>document.getElementById(id);
 $('wa2').innerHTML=$('wa1').innerHTML;
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const eo=x=>1-Math.pow(1-cl(x),3);
-const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-const win=(t,a,b,fi=.2,fo=.15)=>cl(Math.min((t-a)/fi,(b-t)/fo));
-function pop(el,t,a,b,dx=0,dy=60,rot=0){el.style.opacity=win(t,a,b);const k=eo((t-a)/.4);el.style.transform=`translate(${(1-k)*dx}px,${(1-k)*dy}px) scale(${.6+.4*back((t-a)/.45)}) rotate(${(1-k)*rot}deg)`;}
-function sticker(el,t,a,b,base=0){el.style.opacity=win(t,a,b,.12,.12);el.style.transform=`scale(${back((t-a)/.4)}) rotate(${base+Math.sin(t*2.2)*5}deg)`;}
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const win=(t,a,b,fi=.25,fo=.18)=>cl(Math.min((t-a)/fi,(b-t)/fo));
+// soft rise + unblur (different feel from v1 pops)
+function rise(el,t,a,b,dy=50){const o=win(t,a,b);el.style.opacity=o;const k=eo((t-a)/.55);el.style.transform=`translateY(${(1-k)*dy}px)`;el.style.filter=`blur(${(1-k)*10}px)`;}
 const W=(s,e,ws)=>({s,e,ws});
 const SUB=[
  W(0.02,1.40,[['Кәсіпкерлер,',0.05],['сіздерге',0.98]]),
@@ -97,34 +96,42 @@ const SUB=[
  W(17.55,19.22,[['Акцияны',17.60],['пайдаланып',18.26],['үлгеріңіз!',18.74]]),
  W(19.22,21.05,[['Толық',19.34],['ақпарат',19.72],['алу',19.97],['үшін',20.10],['WhatsApp-қа',20.40],['жазыңыз!',20.60]]),
 ];
-const SN=[];for(let i=0;i<40;i++){const d=document.createElement('div');d.className='abs';const r=3+((i*37)%9);Object.assign(d.style,{width:r+'px',height:r+'px',borderRadius:'50%',background:'#fff'});$('snow').appendChild(d);SN.push({d,x:(i*233)%1080,sp:60+((i*53)%90),ph:i*1.7,r})}
-const LI=[['Тәжірибелі мамандар',14.53],['Кәсіби қызмет',15.61],['Жеке тәсіл',16.73]];
-$('list').innerHTML=LI.map((c,k)=>`<div id="li${k}" style="display:flex;align-items:center;gap:22px;background:rgba(15,15,15,.82);border-left:10px solid #e5262f;border-radius:20px;padding:20px 34px 20px 24px;margin-bottom:22px;font-weight:800;font-size:56px;width:max-content"><span style="width:58px;height:58px;border-radius:50%;background:#e5262f;display:flex;align-items:center;justify-content:center;font-size:38px">✓</span>${c[0]}</div>`).join('');
-const FL=[2.80,8.63,17.55,21.05];
+// gold confetti
+const CF=[];const cols=['#e3bb6b','#f3d99b','#c9963f','#ffffff'];
+for(let i=0;i<46;i++){const d=document.createElement('div');d.className='gem';const w=8+(i*7)%12,h=w*(1.6+(i%3)*.4);Object.assign(d.style,{width:w+'px',height:h+'px',background:cols[i%4],borderRadius:'2px'});$('conf').appendChild(d);CF.push({d,x:(i*197)%1080,sp:110+((i*61)%120),ph:i*1.37,rs:90+(i*37)%200})}
+const TRI=[['Тәжірибелі','мамандар',14.53],['Кәсіби','қызмет',15.61],['Жеке','тәсіл',16.73]];
+$('tri').innerHTML=TRI.map((c,k)=>`<div id="tr${k}" style="margin-bottom:26px"><span class="glass" style="display:inline-block;padding:16px 36px;white-space:nowrap"><span style="color:var(--gold);font-size:52px;margin-right:18px">✦</span><span class="srf" style="font-size:64px">${c[0]} </span><span class="it" style="font-size:68px">${c[1]}</span></span></div>`).join('');
+const CUTS=[2.80,8.63,17.55,21.05];
 let lastSub=-1;
 function render(t){
- const so=Math.max(win(t,0,2.8,.2,.3),win(t,2.8,4.3,.2,.3));
- SN.forEach(s=>{const y=((s.ph*120+t*s.sp)%2000)-40;s.d.style.transform=`translate(${s.x+Math.sin(t*1.3+s.ph)*24}px,${y}px)`;s.d.style.opacity=so*(.35+s.r/20)});
- $('hook').style.opacity=win(t,0.02,2.78,.12,.15);
- pop($('hk1'),t,0.05,9,0,-50);pop($('hk2'),t,1.0,9,0,40);pop($('hk3'),t,1.44,9,0,0,-6);sticker($('hk4'),t,2.14,2.78,10);
- pop($('t2'),t,2.90,4.30,-120,0);sticker($('t2s'),t,3.36,4.30,-6);
- pop($('badge'),t,4.36,7.40,-120,0);
- pop($('t3'),t,5.56,7.40,-120,0);
- $('card2').style.opacity=win(t,7.42,8.61,.12,.1);pop($('c2p'),t,7.50,8.61,0,40,-6);sticker($('c2s'),t,7.8,8.61,10);
- pop($('s1'),t,8.70,10.10,-100,0);pop($('s2'),t,10.17,11.74,-100,0);
- $('card3').style.opacity=win(t,11.77,13.87,.12,.1);sticker($('c3s'),t,12.31,13.87,-6);
- LI.forEach((c,k)=>{const e=$('li'+k);const a=c[1];e.style.opacity=win(t,a,17.53,.2,.15);e.style.transform=`translateX(${(1-eo((t-a)/.4))*-140}px)`});
- pop($('t5'),t,17.60,19.20,-110,0);sticker($('t5s'),t,18.26,19.20,0);
- pop($('wa1'),t,19.34,21.05,0,0);
+ const co=Math.max(win(t,0,2.8,.2,.3),cl((t-21.1)/.3));
+ CF.forEach(c=>{const y=((c.ph*170+t*c.sp)%2050)-60;c.d.style.transform=`translate(${c.x+Math.sin(t*1.6+c.ph)*30}px,${y}px) rotate(${t*c.rs+c.ph*50}deg) scaleX(${Math.cos(t*4+c.ph)})`;c.d.style.opacity=co*.9});
+ $('hook').style.opacity=win(t,0.02,2.70,.15,.12);
+ rise($('hk1'),t,0.05,9);rise($('hk2'),t,0.95,9);rise($('hk3'),t,1.85,9,70);$('hk4').style.width=(560*eo((t-2.1)/.5))+'px';
+ rise($('l1'),t,2.95,4.30);
+ rise($('pill'),t,4.36,7.40,-40);
+ rise($('l2'),t,5.56,7.40);
+ const pk=eo((t-7.42)/.45);$('panel').style.opacity=win(t,7.42,8.62,.05,.1);$('panel').style.transform=`translateY(${(1-pk)*900}px)`;
+ const pn=$('pn');const pnk=eo((t-7.6)/.5);pn.style.opacity=cl((t-7.6)/.25);pn.style.transform=`scale(${.7+.3*pnk})`;pn.style.letterSpacing=((1-pnk)*30)+'px';
+ rise($('n1'),t,8.72,10.12,0);$('n1').style.transform+=` translateX(${(1-eo((t-8.72)/.5))*-80}px)`;
+ rise($('n2'),t,10.17,11.74,0);$('n2').style.transform+=` translateX(${(1-eo((t-10.17)/.5))*-80}px)`;
+ $('pol').style.opacity=win(t,11.77,13.88,.06,.12);$('polwin').style.transform=`rotate(${-4+ (1-eo((t-11.77)/.6))*-8}deg) scale(${.92+.08*eo((t-11.77)/.6)})`;
+ [...$('pol').children[1].children].forEach((e,i)=>rise(e,t,12.0+i*.35,13.88));
+ TRI.forEach((c,k)=>rise($('tr'+k),t,c[2],17.53));
+ rise($('l5'),t,17.62,19.20);$('bar').style.width=(100*(1-cl((t-17.9)/1.3)))+'%';
+ rise($('wa1'),t,19.34,21.03);
+ // subtitles: words appear as spoken
  const si=SUB.findIndex(p=>t>=p.s&&t<p.e);const sb=$('sub');
  if(si!==lastSub){lastSub=si;sb.innerHTML=si<0?'':SUB[si].ws.map(w=>`<span class="w">${w[0]}</span>`).join(' ')}
  if(si>=0){const p=SUB[si];const sp=sb.querySelectorAll('.w');let cur=-1;p.ws.forEach((w,k)=>{if(t>=w[1]-0.03)cur=k});
-  const onPaper=(t>=7.42&&t<8.63)||(t>=11.77&&t<13.89);
-  sp.forEach((e,k)=>{e.classList.toggle('on',k<=cur);e.classList.toggle('cur',k===cur);e.style.color=onPaper?(k===cur?'#e5262f':'#1d1b19'):'';e.style.textShadow=onPaper?'none':''});
-  sb.style.opacity=win(t,p.s,p.e,.06,.05);}
- const E=$('end');E.style.opacity=cl((t-21.0)/.2);
- [...E.children].forEach((k,i)=>{const a=21.1+i*0.1;k.style.opacity=cl((t-a)/.25);k.style.translate=`0 ${(1-eo((t-a)/.4))*50}px`});
- let f=0;FL.forEach(a=>{const d=t-a+0.08;if(d>0&&d<.32)f=Math.max(f,Math.sin(d/.32*Math.PI))});$('flash').style.opacity=f*.8;
+  sp.forEach((e,k)=>{e.classList.toggle('on',k<=cur);e.classList.toggle('cur',k===cur);const a=p.ws[k][1];e.style.transform=`translateY(${(1-eo((t-a)/.18))*14}px)`});
+  sb.style.opacity=cl((p.e-t)/.05);}
+ // end
+ const E=$('end');E.style.opacity=t>=21.05?1:0;
+ [...E.children].forEach((k,i)=>{const a=21.25+i*0.09;k.style.opacity=cl((t-a)/.3);k.style.transform=`translateY(${(1-eo((t-a)/.5))*40}px)`;k.style.filter=`blur(${(1-eo((t-a)/.5))*8}px)`});
+ // ribbon wipe at cuts: sweeps left->right, centred on the cut
+ let rx=null;CUTS.forEach(a=>{const d=(t-(a-0.22))/0.44;if(d>=0&&d<=1)rx=d});
+ const R=$('rib');if(rx===null){R.style.opacity=0}else{R.style.opacity=1;R.style.transform=`translateX(${-200+eio(rx)*2400}px) rotate(18deg)`}
 }
 render(0);
 </script></body></html>
