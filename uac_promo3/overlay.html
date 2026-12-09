@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+:root{--blue:#2457ff;--ink:#0d0f14;--light:#eef2ff}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Inter Display','Inter',sans-serif;color:#fff}
+.abs{position:absolute}
+.big{font-weight:900;letter-spacing:-2px;line-height:.95;text-transform:uppercase;text-shadow:0 8px 34px rgba(0,0,0,.45)}
+.mk{position:relative;display:inline-block;z-index:0}
+.mk::before{content:'';position:absolute;left:-10px;right:-10px;top:18%;bottom:6%;background:var(--blue);border-radius:10px;z-index:-1;transform-origin:left;transform:scaleX(var(--k,1))}
+.card{background:#fff;color:var(--ink);border-radius:36px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.chip{display:inline-block;background:var(--blue);color:#fff;font-weight:900;border-radius:999px}
+.tile{position:absolute;width:430px;height:250px;background:#fff;color:var(--ink);border-radius:32px;box-shadow:0 20px 50px rgba(0,0,0,.3);display:flex;flex-direction:column;justify-content:center;padding:0 30px;box-sizing:border-box}
+.tile .ic{width:84px;height:84px;border-radius:24px;background:var(--light);display:flex;align-items:center;justify-content:center;font-family:'Noto Color Emoji';font-size:50px;margin-bottom:16px}
+.tile .tx{font-weight:850;font-size:38px;line-height:1.08}
+.st{font-family:'Noto Color Emoji';line-height:1;filter:drop-shadow(0 14px 20px rgba(0,0,0,.3))}
+.wa{display:inline-flex;align-items:center;gap:22px;background:#25d366;color:#fff;font-weight:900;font-size:52px;padding:22px 42px;border-radius:999px;box-shadow:0 16px 50px rgba(0,0,0,.35)}
+.wa svg{width:60px;height:60px}
+#sub{left:90px;right:200px;bottom:400px;text-align:center}
+#sub .box{display:inline;background:#fff;color:var(--ink);font-weight:800;font-size:44px;line-height:1.5;padding:8px 18px;border-radius:14px;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#sub .w{opacity:.3}#sub .w.on{opacity:1}#sub .w.cur{color:var(--blue)}
+#iris{inset:0;background:var(--blue)}
+</style></head><body>
+<div id="blue" class="abs" style="inset:0;background:radial-gradient(120% 80% at 50% 30%,#3a6bff,#1640d6 70%)"></div>
+
+<div id="hook" class="abs" style="left:0;right:0;top:880px;text-align:center">
+ <div id="h1"><span class="chip" style="font-size:44px;padding:10px 30px">🎄 В честь Нового года</span></div>
+ <div id="h2" style="margin-top:22px"><span class="card" style="display:inline-block;font-weight:900;font-size:190px;letter-spacing:-6px;line-height:1;padding:10px 46px 22px;color:var(--blue)">−20%</span></div>
+ <div id="h3" class="big" style="font-size:58px;margin-top:22px">на бухгалтерию</div>
+</div>
+<div id="badge" class="abs" style="left:90px;top:250px"><span style="display:inline-flex;align-items:center;gap:16px;background:#fff;color:var(--ink);border-radius:999px;padding:10px 30px 10px 10px;font-weight:800;font-size:38px;box-shadow:0 12px 30px rgba(0,0,0,.25)"><span style="background:var(--ink);color:#fff;border-radius:999px;padding:6px 22px;font-weight:900">UAC</span>бухгалтерская компания</span></div>
+<div id="t1" class="abs big" style="left:90px;top:930px;font-size:104px">дарит<br><span class="mk" id="mk1">новым</span><br>клиентам</div>
+<div id="c1" class="abs" style="left:0;right:0;top:900px;text-align:center"><div class="card" style="display:inline-block;padding:26px 56px 34px"><div style="font-weight:900;font-size:180px;letter-spacing:-6px;line-height:1;color:var(--blue)">−20%</div><div style="font-weight:800;font-size:50px;margin-top:6px">на первый месяц</div></div></div>
+
+<div id="grid" class="abs" style="inset:0">
+ <div class="tile" id="g0" style="left:90px;top:270px"><div class="ic">🧾</div><div class="tx">Бухгалтерский учёт</div></div>
+ <div class="tile" id="g1" style="left:560px;top:270px"><div class="ic">💬</div><div class="tx">Налоговое консульти&shy;рование</div></div>
+ <div class="tile" id="g2" style="left:90px;top:550px"><div class="ic">📤</div><div class="tx">Сдача отчётности</div></div>
+ <div class="tile" id="g3" style="left:560px;top:550px"><div class="ic">💻</div><div class="tx">Ведение 1С</div></div>
+ <div id="gt" class="abs big" style="left:90px;right:90px;top:900px;text-align:center;font-size:92px">всё в одной<br><span class="mk" id="mk2">компании</span></div>
+</div>
+
+<div id="exp" class="abs card" style="left:90px;top:280px;padding:24px 44px 34px"><div style="font-weight:900;font-size:220px;letter-spacing:-8px;line-height:1;color:var(--blue)"><span id="num">0</span>+</div><div style="font-weight:800;font-size:60px">лет опыта</div></div>
+<div id="who" class="abs" style="left:90px;top:300px"><div class="big" style="font-size:64px">работаем с</div><div style="margin-top:24px;display:flex;gap:20px"><span class="chip" id="p0" style="font-size:100px;padding:10px 44px 18px">ИП</span><span class="chip" id="p1" style="font-size:100px;padding:10px 44px 18px">ТОО</span><span class="chip" id="p2" style="font-size:100px;padding:10px 44px 18px">АО</span></div></div>
+
+<div id="t5" class="abs big" style="left:90px;top:920px;font-size:100px">начните год<br>с <span class="mk" id="mk3">выгодой</span></div>
+<div id="t5s" class="abs st" style="font-size:130px;right:110px;top:930px">📈</div>
+<div id="wa1" class="abs" style="left:0;right:0;top:945px;text-align:center"><span class="wa"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>Напишите в WhatsApp</span><div id="free" style="margin-top:22px"><span class="card" style="display:inline-block;font-weight:800;font-size:44px;padding:14px 32px">🎁 бесплатная консультация</span></div></div>
+
+<div id="sub" class="abs"></div>
+
+<div id="end" class="abs" style="inset:0;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center">
+ <div style="margin-top:270px;width:330px;height:210px;border-radius:50%;background:#fff;border:14px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:122px;letter-spacing:-4px">UAC</div>
+ <div style="margin-top:30px;font-weight:800;font-size:50px">бухгалтерская компания</div>
+ <div style="margin-top:34px"><span class="chip" style="font-size:120px;letter-spacing:-4px;padding:4px 44px 14px">−20%</span></div>
+ <div style="margin-top:14px;font-weight:700;font-size:44px">на первый месяц обслуживания</div>
+ <div style="margin-top:22px;font-weight:800;font-size:40px;color:var(--blue)">ИП · ТОО · АО</div>
+ <div id="wa2" style="margin-top:34px"></div>
+ <div style="margin-top:30px;font-weight:800;font-size:44px">www.bukh-uac.kz</div>
+ <div style="margin-top:8px;font-weight:600;font-size:34px;opacity:.6;text-align:center">БЦ «Парасат», кабинет 102,<br>Шымкент</div>
+</div>
+<div id="iris" class="abs"></div>
+<script>
+const $=id=>document.getElementById(id);
+$('wa2').innerHTML='<span class="wa" style="font-size:46px;padding:18px 36px">'+$('wa1').querySelector('.wa').innerHTML+'</span>';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eo5=x=>1-Math.pow(1-cl(x),5);
+const back=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const win=(t,a,b,fi=.15,fo=.12)=>cl(Math.min((t-a)/fi,(b-t)/fo));
+// v3 motion: fast slide-up with a mask feel (snappy, no blur, no rotation)
+function slide(el,t,a,b,dy=70){el.style.opacity=win(t,a,b);el.style.transform=`translateY(${(1-eo5((t-a)/.35))*dy}px)`;}
+function zoom(el,t,a,b){el.style.opacity=win(t,a,b);el.style.transform=`scale(${.5+.5*back((t-a)/.4)})`;}
+function marker(el,t,a){el.style.setProperty('--k',eo((t-a)/.35))}
+const W=(s,e,ws)=>({s,e,ws});
+const SUB=[
+ W(0.02,1.40,[['В',0.04],['честь',0.42],['нового',0.72],['года',1.16]]),
+ W(1.40,3.10,[['бухгалтерская',1.46],['компания',2.18],['UAC',2.66]]),
+ W(3.10,4.40,[['дарит',3.14],['новым',3.62],['клиентам',3.96]]),
+ W(4.40,5.95,[['скидку',4.44],['20%',4.92]]),
+ W(5.95,7.65,[['на',6.00],['первый',6.28],['месяц',6.58],['обслуживания.',7.00]]),
+ W(7.65,9.10,[['Бухгалтерский',7.71],['учёт,',8.43]]),
+ W(9.10,10.66,[['налоговое',9.15],['консультирование,',9.63]]),
+ W(10.66,12.40,[['сдача',10.71],['отчётности',11.07],['и',11.67],['ведение',11.87]]),
+ W(12.40,14.18,[['1С —',12.43],['всё',12.98],['в',13.16],['одной',13.38],['компании.',13.62]]),
+ W(14.18,16.15,[['Более',14.28],['15',14.64],['лет',15.16],['опыта.',15.50]]),
+ W(16.15,18.48,[['Работаем',16.20],['с',16.80],['ИП,',16.96],['ТОО',17.50],['и',17.84],['АО.',18.10]]),
+ W(18.48,21.33,[['Начните',18.53],['Новый',19.11],['год',19.49],['с',19.63],['выгодой',19.81],['для',20.27],['своего',20.51],['бизнеса!',20.85]]),
+ W(21.33,22.62,[['Напишите',21.37],['нам',21.91],['в',22.05],['WhatsApp',22.09],['и',22.39]]),
+ W(22.62,24.45,[['получите',22.67],['бесплатную',23.19],['консультацию!',23.85]]),
+];
+const CUTS=[7.65,18.48,24.50];
+let lastSub=-1;
+function render(t){
+ $('hook').style.opacity=win(t,0.04,2.62,.1,.12);
+ zoom($('h1'),t,0.04,9);zoom($('h2'),t,0.42,9);slide($('h3'),t,1.16,9);
+ slide($('badge'),t,2.66,7.60,-40);
+ slide($('t1'),t,3.14,4.88);marker($('mk1'),t,3.62);
+ zoom($('c1'),t,4.92,7.60);
+ // services grid accumulates over b-roll, then blue backdrop + title
+ [7.71,9.15,10.71,11.87].forEach((a,k)=>{const e=$('g'+k);e.style.opacity=win(t,a,14.16,.12,.12);e.style.transform=`translateY(${(1-eo5((t-a)/.35))*60}px) scale(${.85+.15*eo((t-a)/.35)})`});
+ $('blue').style.opacity=win(t,12.95,14.16,.18,.1);
+ slide($('gt'),t,13.00,14.16);marker($('mk2'),t,13.6);
+ slide($('exp'),t,14.28,16.12);$('num').textContent=Math.round(15*eo((t-14.4)/.9));
+ slide($('who'),t,16.20,18.45);[16.96,17.50,18.10].forEach((a,k)=>zoom($('p'+k),t,a,18.45));
+ slide($('t5'),t,18.53,21.30);marker($('mk3'),t,19.81);
+ $('t5s').style.opacity=win(t,20.27,21.30);$('t5s').style.transform=`translateY(${(1-eo((t-20.27)/.5))*60}px) scale(${back((t-20.27)/.4)})`;
+ zoom($('wa1'),t,22.09,24.45);slide($('free'),t,23.19,24.45,40);
+ // subtitles
+ const si=SUB.findIndex(p=>t>=p.s&&t<p.e);const sb=$('sub');
+ if(si!==lastSub){lastSub=si;sb.innerHTML=si<0?'':'<span class="box">'+SUB[si].ws.map(w=>`<span class="w">${w[0]}</span>`).join(' ')+'</span>'}
+ if(si>=0){const p=SUB[si];const sp=sb.querySelectorAll('.w');let cur=-1;p.ws.forEach((w,k)=>{if(t>=w[1]-0.03)cur=k});
+  sp.forEach((e,k)=>{e.classList.toggle('on',k<=cur);e.classList.toggle('cur',k===cur)});sb.style.opacity=win(t,p.s,p.e,.06,.05);}
+ // end
+ const E=$('end');E.style.opacity=t>=24.5?1:0;
+ [...E.children].forEach((k,i)=>{const a=24.62+i*0.08;k.style.opacity=cl((t-a)/.2);k.style.transform=`translateY(${(1-eo5((t-a)/.4))*60}px)`});
+ // iris transition (blue circle closes over the cut, opens after)
+ let r=-1;CUTS.forEach(a=>{const d=(t-(a-0.24))/0.48;if(d>=0&&d<=1)r=Math.sin(Math.PI*d)});
+ const I=$('iris');if(r<0){I.style.opacity=0}else{I.style.opacity=1;I.style.clipPath=`circle(${r*1150}px at 50% 50%)`}
+}
+render(0);
+</script></body></html>
