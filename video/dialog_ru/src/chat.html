@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset=utf-8><style>
+@font-face{font-family:RC;font-style:italic;font-weight:700;src:url(../fonts/rc/package/files/roboto-condensed-cyrillic-700-italic.woff);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:RC;font-style:italic;font-weight:700;src:url(../fonts/rc/package/files/roboto-condensed-cyrillic-ext-700-italic.woff);unicode-range:U+0460-052F}
+@font-face{font-family:RC;font-style:italic;font-weight:700;src:url(../fonts/rc/package/files/roboto-condensed-latin-700-italic.woff);unicode-range:U+0000-00FF,U+2000-206F}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.m{position:absolute;font:italic 700 62px/1.06 RC;color:#fff;letter-spacing:-.005em;opacity:0;
+ text-shadow:0 0 4px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.85),0 0 26px rgba(0,0,0,.6),0 3px 6px rgba(0,0,0,.9)}
+.m svg{width:54px;height:54px;vertical-align:-7px;margin-right:4px;filter:drop-shadow(0 0 6px rgba(0,0,0,.8))}
+.L{left:80px;text-align:left;transform-origin:0 50%}.R{right:81px;text-align:right;transform-origin:100% 50%}
+</style></head><body><img id=bg>
+<div id=m1 class="m L" style="top:222px"></div>
+<div id=m2 class="m R" style="top:362px"></div>
+<div id=m3 class="m L" style="top:448px"></div>
+<script>
+const $=id=>document.getElementById(id);
+const IC='<svg viewBox="0 0 40 40"><circle cx="20" cy="13" r="8.5" fill="#8EA3BF"/><path d="M4 38c0-9 7-15 16-15s16 6 16 15z" fill="#6F86A6"/></svg>:';
+$('m1').innerHTML=IC+'Здравствуйте!<br>Вы сегодня работаете?';
+$('m2').innerHTML=IC+'Нет, сегодня у нас выходной.';
+$('m3').innerHTML=IC+'Хотела купить у вас всё<br>необходимое для нового дома.<br>За наличку.';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const MS=[['m1',0.55],['m2',1.95],['m3',3.05]], END=5.43;
+async function frame(t){
+  const f=Math.round(t*30); const src='chatframes/'+String(Math.min(f,411)+1).padStart(4,'0')+'.png'; const bg=$('bg');
+  if(!bg.src.endsWith(src)){bg.src=src; await bg.decode();}
+  for(const [id,s] of MS){const e=$(id), lt=t-s; const out=t>=END;
+    if(lt<0||out){e.style.opacity=0;continue}
+    const p=back(lt/0.32); e.style.opacity=cl(lt/0.12); e.style.transform=`scale(${0.6+0.4*p}) translateY(${(1-cl(lt/0.25))*20}px)`; e.style.filter=`blur(${(1-cl(lt/0.18))*6}px)`;}
+}
+frame(0);
+</script></body></html>
