@@ -13,6 +13,24 @@ for p,q in zip(W,W[1:]):
     s,e=p['e']+0.12,q['a']-0.08
     if q['a']-p['e']>0.35 and e-s>0.15: keep.append((a,s)); a=e
 keep.append((a,END_SRC))
+# acoustic fillers (fillers.py): sustained "ыыы/ааа/ммм"; skip the two that sit inside the name and "FCC"
+F=[(x,y) for x,y in json.load(open('build/fillers.json')) if not (4.8<x<5.4 or 17.0<x<17.8)]
+def subtract(keep,cuts):
+    out=[]
+    for a,b in keep:
+        segs=[(a,b)]
+        for x,y in cuts:
+            x,y=x+0.1,y-0.06
+            if y-x<0.15: continue
+            nxt=[]
+            for p,q in segs:
+                if y<=p or x>=q: nxt.append((p,q)); continue
+                if x-p>0.05: nxt.append((p,x))
+                if q-y>0.05: nxt.append((y,q))
+            segs=nxt
+        out+=segs
+    return out
+keep=subtract(keep,F)
 def fmap(t):
     c=0
     for s,e in keep:
@@ -67,6 +85,12 @@ for kind,s,e,txt in L:
 for x,y in zip(subs,subs[1:]): x['b']=min(x['b'],y['a']-0.02) if y['a']-x['b']<0.4 else x['b']
 for x,y in zip(qs,qs[1:]): x['b']=min(x['b'],y['a']-0.05)
 TL=dict(name_a=fmap(3.8),name_b=fmap(13.28),end=round(DUR_CUT,2),dur=DUR)
-json.dump(dict(keep=keep,dur=DUR,dur_cut=DUR_CUT),open('build/cuts.json','w'))
+BR=[(50.34,54.88,'0d6c3d38-IMG_2367.mov',2.0),   # covers the host reading from paper
+(31.0,34.5,'edd30af3-IMG_7017.mov',0.5),(41.6,44.6,'167cff02-IMG_7020.mov',0.3),
+(60.0,61.6,'540331e7-IMG_7015.mov',0.0),(73.0,76.0,'377e1857-IMG_7007.mov',0.0),
+(89.0,92.6,'ee3f302b-IMG_7016.mov',0.2),(93.4,95.3,'580b56ec-IMG_7021.mov',0.5),(96.6,99.8,'b436ee99-IMG_7022.mov',0.0),
+(102.4,105.6,'baa4cfc8-IMG_7026.mov',0.0),(110.2,113.2,'1cc14f0c-IMG_7025.mov',0.0),(113.4,115.0,'b18d8a79-IMG_7033.mov',0.0)]
+broll=[dict(a=round(fmap(a),3),b=round(fmap(b),3),f=f,o=o) for a,b,f,o in BR]
+json.dump(dict(keep=keep,dur=DUR,dur_cut=DUR_CUT,broll=broll),open('build/cuts.json','w'))
 open('build/subs.js','w').write('window.SUBS='+json.dumps(subs,ensure_ascii=False)+';window.QS='+json.dumps(qs,ensure_ascii=False)+';window.TL='+json.dumps(TL)+';')
 print(len(keep),'segments, cut dur',round(DUR_CUT,2),'total',DUR); print(TL)
