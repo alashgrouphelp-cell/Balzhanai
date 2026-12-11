@@ -86,9 +86,8 @@ for kind,s,e,txt in L:
         subs.append(dict(a=o[0]['a'],b=round(TT[k]-0.07 if k<len(ws) else fe+0.15,3),ws=o))
 for x,y in zip(subs,subs[1:]): x['b']=min(x['b'],y['a']-0.02)
 for x,y in zip(qs,qs[1:]): x['b']=min(x['b'],y['a']-0.05)
-# b-roll: host holds a paper in the intro -> production shots over it; topic cutaways in the answers
-BR=[(0.0,2.6,'0d6c3d38-IMG_2367.mov',1.0),(2.6,5.0,'edd30af3-IMG_7017.mov',0.5),(5.0,7.4,'ee3f302b-IMG_7016.mov',0.2),(7.4,9.7,'1cc14f0c-IMG_7025.mov',0.0),
-(40.2,43.2,'167cff02-IMG_7020.mov',0.3),(47.0,50.2,'b436ee99-IMG_7022.mov',0.0),(51.4,54.0,'580b56ec-IMG_7021.mov',0.5),
+# b-roll: topic cutaways in the answers (the host is shown on camera in the intro)
+BR=[(40.2,43.2,'167cff02-IMG_7020.mov',0.3),(47.0,50.2,'b436ee99-IMG_7022.mov',0.0),(51.4,54.0,'580b56ec-IMG_7021.mov',0.5),
 (63.0,66.5,'b18d8a79-IMG_7033.mov',0.0),(76.5,79.7,'377e1857-IMG_7007.mov',0.0),(90.0,93.5,'baa4cfc8-IMG_7026.mov',0.0),(94.5,97.0,'540331e7-IMG_7015.mov',0.0)]
 broll=[dict(a=round(fmap(a),3),b=round(fmap(b),3),f=f,o=o) for a,b,f,o in BR]
 TL=dict(name_a=fmap(10.86),name_b=fmap(16.1),end=round(DUR_CUT,2),dur=DUR)
