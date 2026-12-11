@@ -46,7 +46,7 @@ L=[('q',0.0,3.58,'Аға, есіміңіз кім? FCC компаниясынд�
 ('q',13.7,15.92,'Плиталарыңыздың өлшемдері қандай?'),
 ('a',16.4,26.58,'Біздің FCC зауытында ең қысқасы 1,80-нен бастап 7,60-қа дейін, ортасындағы барлық өлшемдегі плиталар бар.'),
 ('q',26.62,29.44,'Қандай бетон маркасын қолданасыздар?'),
-('a',29.44,37.08,'Біз жабын плиталарға 250 маркадан бастап 450 маркаға дейін бетон қолданамыз.'),
+('a',29.44,37.08,'Біз жабын плиталарға 250 маркадан бастап 450 маркаға дейін бетон маркасын қолданамыз.'),
 ('a',37.52,46.72,'Бетон маркасы плитаның ұзындығына қарай 250, 300, 350, 400 марка болып бөлінеді.'),
 ('a',47.1,50.04,'Сол маркадағы бетондарды плитаның ұзындығына қарай қолданамыз.'),
 ('q',50.42,54.76,'Плиталардың арматурасы қалай жасалады, беріктігі неге байланысты?'),
@@ -64,12 +64,43 @@ L=[('q',0.0,3.58,'Аға, есіміңіз кім? FCC компаниясынд�
 ('a',108.04,116.2,'Сегіз сағаттан кейін ертесіне шығып, кесіліп, плитаның дайын өнімін шығарып, склад ішінде қалауын бастаймыз.')]
 VOW='аәеёиоөуұүыіэюяАӘЕЁИОӨУҰҮЫІЭЮЯ'
 def wt(w): return max(1,sum(c in VOW for c in w)+sum(c.isdigit() for c in w))
+# word timings: Whisper on the cut speech (build/words_out*.json), aligned to the corrected words
+import difflib,re
+P=[w for w in json.load(open('build/words_out.json')) if not (21.0<w['a']<25.4 or 27.3<w['a']<46.7)]
+g=json.load(open('build/words_out_gaps.json'))
+P+=[w for w in g[0] if w['a']>=21.5]+[w for w in g[4] if w['a']<33.5]+g[2]+[w for w in g[3] if w['a']>=39.4]
+P=sorted(P,key=lambda w:w['a'])
+norm=lambda w:re.sub(r'[^0-9a-zа-яёәғқңөұүһі]','',w.lower())
+def sim(a,b):
+    a,b=norm(a),norm(b)
+    return difflib.SequenceMatcher(None,a,b).ratio() if a and b else 0
+def align_times(words,fs,fe):
+    cand=[w for w in P if fs-0.5<=w['a']<=fe+0.3]
+    n,m=len(words),len(cand); D=np.full((n+1,m+1),-1e9); D[0,:]=0; D[:,0]=np.arange(n+1)*-0.3; B={}
+    D[0,:]=np.arange(m+1)*-0.05
+    for i in range(1,n+1):
+        for j in range(1,m+1):
+            opts=[(D[i-1,j-1]+sim(words[i-1],cand[j-1]['w'])-0.35,(i-1,j-1,1)),(D[i-1,j]-0.3,(i-1,j,0)),(D[i,j-1]-0.05,(i,j-1,0))]
+            D[i,j],B[i,j]=max(opts,key=lambda o:o[0])
+    i,j=n,int(np.argmax(D[n]));T=[None]*n
+    while i>0 and j>0:
+        pi,pj,mt=B[i,j]
+        if mt: T[i-1]=cand[j-1]['a']
+        i,j=pi,pj
+    # fill gaps by interpolation (syllable weighted)
+    known=[(k,t) for k,t in enumerate(T) if t is not None]
+    if not known: return [fs+(fe-fs)*k/n for k in range(n)]
+    anchors=[(-1,fs)]+known+[(n,fe)]
+    for (k0,t0),(k1,t1) in zip(anchors,anchors[1:]):
+        for k in range(k0+1,k1): T[k]=t0+(t1-t0)*(k-k0)/(k1-k0)
+    for k in range(1,n): T[k]=max(T[k],T[k-1]+0.08)
+    return T
 subs=[];qs=[]
 for kind,s,e,txt in L:
-    ws=txt.split(' ');fs,fe=fmap(s),fmap(e)
+    ws=txt.split(' ');fs,fe=fmap(s),fmap(e); TT=align_times(ws,fs,fe)
     if kind=='q':
         tot=sum(wt(w) for w in ws);acc=0;out=[]
-        for w in ws: out.append(dict(w=w,a=round(fs+(fe-fs)*acc/tot-0.05,3)));acc+=wt(w)
+        for k,w in enumerate(ws): out.append(dict(w=w,a=round(TT[k]-0.05,3)))
         qs.append(dict(a=fs-0.1,b=fe+0.6,ws=out)); continue
     # answers: chunks of ~3 words / <=26 chars
     ch=[];cur=[]
@@ -77,11 +108,12 @@ for kind,s,e,txt in L:
         if cur and (len(' '.join(cur+[w]))>24 or len(cur)>=3): ch.append(cur);cur=[]
         cur.append(w)
     ch.append(cur)
-    tot=sum(wt(w) for w in ws);acc=0
-    for c in ch:
+    k=0
+    for ci,c in enumerate(ch):
         o=[]
-        for w in c: o.append(dict(w=w,a=round(fs+(fe-fs)*acc/tot-0.05,3)));acc+=wt(w)
-        subs.append(dict(a=o[0]['a'],b=round(fs+(fe-fs)*acc/tot+0.1,3),ws=o))
+        for w in c: o.append(dict(w=w,a=round(TT[k]-0.05,3)));k+=1
+        nb=TT[k]-0.07 if k<len(ws) else fe+0.15
+        subs.append(dict(a=o[0]['a'],b=round(nb,3),ws=o))
 for x,y in zip(subs,subs[1:]): x['b']=min(x['b'],y['a']-0.02) if y['a']-x['b']<0.4 else x['b']
 for x,y in zip(qs,qs[1:]): x['b']=min(x['b'],y['a']-0.05)
 TL=dict(name_a=fmap(3.8),name_b=fmap(13.28),end=round(DUR_CUT,2),dur=DUR)
