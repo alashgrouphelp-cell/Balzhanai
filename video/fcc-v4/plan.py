@@ -2,6 +2,11 @@
 # subtitles as spoken (light spelling fixes), word times from Whisper (aligned), questions on top, answers bottom.
 import json,numpy as np,difflib,re
 W=json.load(open('build/words.json'))
+# words Whisper dropped in the long pass (re-transcribed separately): the end of question 2
+W+=[dict(w='құрылыс',a=20.18,e=20.64),dict(w='компаниялары',a=20.64,e=21.22),dict(w='ма?',a=21.22,e=21.38)]
+for w in W:
+    if w['w']=='Біздің' and 21.0<w['a']<21.5: w['a']=21.45
+W=sorted(W,key=lambda w:w['a'])
 END_SRC=W[-1]['e']+0.35
 keep=[];a=0.0
 for p,q in zip(W,W[1:]):
