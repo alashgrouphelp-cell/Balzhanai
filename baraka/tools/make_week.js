@@ -45,8 +45,8 @@ const doc = new Document({
       ...rows.map((r, i) => new TableRow({ cantSplit: true, children: [cell(r[0], W[0], { bold: true, shade: i % 2 ? LIGHT : undefined }), cell(r[1], W[1], { shade: i % 2 ? LIGHT : undefined })] })),
     ] }),
     new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: 'Референстер' })] }),
-    link('https://www.instagram.com/reel/DfmdLRQMLof/', 1),
-    link('https://www.instagram.com/reel/DVyLS5ziKTt/', 2),
+    link('https://www.instagram.com/reel/DfmdLRQMLof/?avpt=MWlyaHB0bmVuYXZ3eg==', 1),
+    link('https://www.instagram.com/reel/DVyLS5ziKTt/?hvrq=aWRjeXQzMWUydWk5', 2),
   ] }],
 });
 Packer.toBuffer(doc).then(b => { fs.writeFileSync(process.argv[2], b); console.log('ok'); });
