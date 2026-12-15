@@ -1,0 +1,66 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: N,Onest Medium,38,&H00FFFFFF,&H00FFFFFF,&H78000000,&H90000000,0,0,0,0,100,100,0,0,1,0,1.8,5,20,20,0,1
+Style: B,Onest ExtraBold,54,&H00FFFFFF,&H00FFFFFF,&H78000000,&H90000000,0,0,0,0,100,100,0,0,1,0,2.4,5,20,20,0,1
+Style: H,Onest ExtraBold,46,&H00FFFFFF,&H00FFFFFF,&H00894329,&H00000000,0,0,0,0,100,100,0,0,3,9,0,5,20,20,0,1
+Style: C,Onest ExtraBold,50,&H00894329,&H00894329,&H00E6EDF2,&H00000000,0,0,0,0,100,100,0,0,3,9,0,5,20,20,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.77,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}Мұндай санитарлық тазалықты
+Dialogue: 0,0:00:01.77,0:00:04.17,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}талап ететін қай зауытқа
+Dialogue: 1,0:00:03.17,0:00:04.17,B,,0,0,0,,{\pos(360,850)\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}КЕЛДІК ДЕСЕҢІЗДЕР?
+Dialogue: 0,0:00:04.17,0:00:06.99,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}Снектер мен құрттарды
+Dialogue: 1,0:00:05.75,0:00:06.99,B,,0,0,0,,{\pos(360,850)\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}ТАБИҒИ ӨНДІРЕТІН
+Dialogue: 0,0:00:06.99,0:00:09.01,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}снектер мен құрттардың ордасы болған
+Dialogue: 0,0:00:09.01,0:00:12.37,C,,0,0,0,,{\pos(360,792)\frz1.5\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}BARAKA №1
+Dialogue: 1,0:00:10.91,0:00:12.37,N,,0,0,0,,{\pos(360,848)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}зауытына келдік
+Dialogue: 0,0:00:12.37,0:00:13.93,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}Шымкенттен бастау алған,
+Dialogue: 0,0:00:13.93,0:00:15.83,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}бүгінде халықаралық
+Dialogue: 1,0:00:15.01,0:00:15.83,B,,0,0,0,,{\pos(360,850)\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}НАРЫҚҚА ШЫҚҚАН
+Dialogue: 0,0:00:15.83,0:00:18.47,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}отандық өндіріс
+Dialogue: 1,0:00:16.79,0:00:18.47,H,,0,0,0,,{\pos(360,854)\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}2015 ЖЫЛДАН БЕРІ
+Dialogue: 0,0:00:18.47,0:00:19.55,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}жұмыс жасап келеді
+Dialogue: 0,0:00:19.55,0:00:21.43,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}Бүгінде зауытта
+Dialogue: 1,0:00:20.63,0:00:21.43,C,,0,0,0,,{\pos(360,854)\frz1.5\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}100-ДЕН АСТАМ
+Dialogue: 0,0:00:21.43,0:00:22.65,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}өнім түрі өндіріледі
+Dialogue: 0,0:00:22.65,0:00:24.71,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}олардың қатарында
+Dialogue: 1,0:00:23.57,0:00:24.71,B,,0,0,0,,{\pos(360,850)\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}ҚҰРТ, ШЕМІШКЕ
+Dialogue: 0,0:00:24.71,0:00:26.37,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}сухарик және попкорн бар
+Dialogue: 0,0:00:26.37,0:00:27.99,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}Шикізатты қабылдаудан бастап,
+Dialogue: 0,0:00:27.99,0:00:29.49,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}дайын өнімді қаптауға дейін
+Dialogue: 0,0:00:29.49,0:00:31.55,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}барлық процесс
+Dialogue: 1,0:00:30.27,0:00:31.55,H,,0,0,0,,{\pos(360,854)\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}ӨЗ ӨНДІРІСІМІЗДЕ
+Dialogue: 0,0:00:31.55,0:00:32.53,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}жүзеге асырылады
+Dialogue: 0,0:00:32.53,0:00:35.29,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}Қазіргі таңда
+Dialogue: 1,0:00:33.63,0:00:35.29,B,,0,0,0,,{\pos(360,850)\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}BARAKA №1 ӨНІМДЕРІ
+Dialogue: 0,0:00:35.29,0:00:37.41,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}Қазақстан бойынша
+Dialogue: 1,0:00:36.11,0:00:37.41,C,,0,0,0,,{\pos(360,854)\frz1.5\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}20 МЫҢНАН АСТАМ
+Dialogue: 0,0:00:37.41,0:00:38.89,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}сауда нүктелерінде сатылып,
+Dialogue: 0,0:00:38.89,0:00:42.13,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}Литва, Латвия, Өзбекстан
+Dialogue: 1,0:00:40.39,0:00:42.13,N,,0,0,0,,{\pos(360,842)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}және Ауғанстан елдеріне
+Dialogue: 0,0:00:42.13,0:00:42.95,H,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}ЭКСПОРТТАЛАДЫ
+Dialogue: 0,0:00:42.95,0:00:45.25,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}Бүгінде өндірісімізді
+Dialogue: 1,0:00:44.09,0:00:45.25,N,,0,0,0,,{\pos(360,842)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}кеңейту мақсатында
+Dialogue: 0,0:00:45.25,0:00:48.35,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}4,12 гектар аумақта
+Dialogue: 1,0:00:47.19,0:00:48.35,H,,0,0,0,,{\pos(360,854)\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}ЖАҢА ЗАУЫТ КЕШЕНІ
+Dialogue: 0,0:00:48.35,0:00:49.19,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}салынып жатыр
+Dialogue: 0,0:00:49.19,0:00:52.69,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}Көріп тұрған бұл зауыт
+Dialogue: 1,0:00:51.17,0:00:52.69,C,,0,0,0,,{\pos(360,854)\frz1.5\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}3 МЫҢ ШАРШЫ МЕТРДІ
+Dialogue: 0,0:00:52.69,0:00:53.25,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}құрайды
+Dialogue: 0,0:00:53.25,0:00:55.09,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}Компаниямыз
+Dialogue: 1,0:00:54.21,0:00:55.09,H,,0,0,0,,{\pos(360,854)\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}«АЛТЫН САПА»
+Dialogue: 0,0:00:55.09,0:00:55.91,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}байқауында
+Dialogue: 0,0:00:55.91,0:00:58.39,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}«Қазақстанда жасалған»
+Dialogue: 1,0:00:57.37,0:00:58.39,N,,0,0,0,,{\pos(360,842)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}номинациясының
+Dialogue: 0,0:00:58.39,0:00:59.75,C,,0,0,0,,{\pos(360,792)\frz1.5\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}ЖЕҢІМПАЗЫ АТАНДЫ
+Dialogue: 0,0:00:59.75,0:01:01.29,H,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}BARAKA №1
+Dialogue: 0,0:01:01.29,0:01:05.17,N,,0,0,0,,{\pos(360,792)\fad(0,90)\alpha&HFF&\blur7\t(0,260,\alpha&H00&\blur0)}табиғи өндіріс, отандық бренд,
+Dialogue: 1,0:01:03.17,0:01:05.17,B,,0,0,0,,{\pos(360,850)\fad(0,90)\alpha&HFF&\blur6\fscx86\fscy86\t(0,160,\alpha&H00&\blur0\fscx103\fscy103)\t(160,260,\fscx100\fscy100)}ЖОҒАРЫ САПА

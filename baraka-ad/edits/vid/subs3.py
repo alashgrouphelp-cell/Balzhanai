@@ -1,0 +1,89 @@
+# Captions matching the reference: Gilroy-like font (Onest), whole-line blur/fade in, max 2 lines, emphasis words; sfx
+import numpy as np, wave
+B=[
+ [(0.00,"Мұндай санитарлық тазалықты","N")],
+ [(1.80,"талап ететін қай зауытқа","N"),(3.20,"КЕЛДІК ДЕСЕҢІЗДЕР?","B")],
+ [(4.20,"Снектер мен құрттарды","N"),(5.78,"ТАБИҒИ ӨНДІРЕТІН","B")],
+ [(7.02,"снектер мен құрттардың ордасы болған","N")],
+ [(9.04,"BARAKA №1","C"),(10.94,"зауытына келдік","N")],
+ [(12.40,"Шымкенттен бастау алған,","N")],
+ [(13.96,"бүгінде халықаралық","N"),(15.04,"НАРЫҚҚА ШЫҚҚАН","B")],
+ [(15.86,"отандық өндіріс","N"),(16.82,"2015 ЖЫЛДАН БЕРІ","H")],
+ [(18.50,"жұмыс жасап келеді","N")],
+ [(19.58,"Бүгінде зауытта","N"),(20.66,"100-ДЕН АСТАМ","C")],
+ [(21.46,"өнім түрі өндіріледі","N")],
+ [(22.68,"олардың қатарында","N"),(23.60,"ҚҰРТ, ШЕМІШКЕ","B")],
+ [(24.74,"сухарик және попкорн бар","N")],
+ [(26.40,"Шикізатты қабылдаудан бастап,","N")],
+ [(28.02,"дайын өнімді қаптауға дейін","N")],
+ [(29.52,"барлық процесс","N"),(30.30,"ӨЗ ӨНДІРІСІМІЗДЕ","H")],
+ [(31.58,"жүзеге асырылады","N")],
+ [(32.56,"Қазіргі таңда","N"),(33.66,"BARAKA №1 ӨНІМДЕРІ","B")],
+ [(35.32,"Қазақстан бойынша","N"),(36.14,"20 МЫҢНАН АСТАМ","C")],
+ [(37.44,"сауда нүктелерінде сатылып,","N")],
+ [(38.92,"Литва, Латвия, Өзбекстан","N"),(40.42,"және Ауғанстан елдеріне","N")],
+ [(42.16,"ЭКСПОРТТАЛАДЫ","H")],
+ [(42.98,"Бүгінде өндірісімізді","N"),(44.12,"кеңейту мақсатында","N")],
+ [(45.28,"4,12 гектар аумақта","N"),(47.22,"ЖАҢА ЗАУЫТ КЕШЕНІ","H")],
+ [(48.38,"салынып жатыр","N")],
+ [(49.22,"Көріп тұрған бұл зауыт","N"),(51.20,"3 МЫҢ ШАРШЫ МЕТРДІ","C")],
+ [(52.72,"құрайды","N")],
+ [(53.28,"Компаниямыз","N"),(54.24,"«АЛТЫН САПА»","H")],
+ [(55.12,"байқауында","N")],
+ [(55.94,"«Қазақстанда жасалған»","N"),(57.40,"номинациясының","N")],
+ [(58.42,"ЖЕҢІМПАЗЫ АТАНДЫ","C")],
+ [(59.78,"BARAKA №1","H")],
+ [(61.32,"табиғи өндіріс, отандық бренд,","N"),(63.20,"ЖОҒАРЫ САПА","B")],
+]
+ENDS=[b[0][0] for b in B[1:]]+[65.2]
+Y1=792
+def ts(t): t=max(0,t); return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
+hdr="""[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: N,Onest Medium,38,&H00FFFFFF,&H00FFFFFF,&H78000000,&H90000000,0,0,0,0,100,100,0,0,1,0,1.8,5,20,20,0,1
+Style: B,Onest ExtraBold,54,&H00FFFFFF,&H00FFFFFF,&H78000000,&H90000000,0,0,0,0,100,100,0,0,1,0,2.4,5,20,20,0,1
+Style: H,Onest ExtraBold,46,&H00FFFFFF,&H00FFFFFF,&H00894329,&H00000000,0,0,0,0,100,100,0,0,3,9,0,5,20,20,0,1
+Style: C,Onest ExtraBold,50,&H00894329,&H00894329,&H00E6EDF2,&H00000000,0,0,0,0,100,100,0,0,3,9,0,5,20,20,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+ev=[]; sfx=[]
+for bi,blk in enumerate(B):
+    bend=ENDS[bi]-0.03
+    for li,(t0,txt,st) in enumerate(blk):
+        if li==0: y=Y1
+        else:
+            prev=blk[0][2]
+            y=Y1+(50 if prev=="N" else 56)+(8 if st!="N" else 0)+(4 if st in "HC" else 0)
+        if st=="N":
+            tag=f"\\pos(360,{y})\\fad(0,90)\\alpha&HFF&\\blur7\\t(0,260,\\alpha&H00&\\blur0)"
+            sfx.append((t0,"soft"))
+        else:
+            rot="\\frz1.5" if st=="C" else ""
+            tag=(f"\\pos(360,{y}){rot}\\fad(0,90)\\alpha&HFF&\\blur6\\fscx86\\fscy86"
+                 f"\\t(0,160,\\alpha&H00&\\blur0\\fscx103\\fscy103)\\t(160,260,\\fscx100\\fscy100)")
+            sfx.append((t0,"pop"))
+        ev.append(f"Dialogue: {li},{ts(t0-0.03)},{ts(bend)},{st},,0,0,0,,{{{tag}}}{txt}")
+open('subs3.ass','w').write(hdr+"\n".join(ev)+"\n")
+SR=48000; D=69.43; N=int(SR*D); out=np.zeros(N); rng=np.random.default_rng(7)
+def env(n,a,r): t=np.arange(n)/SR; return np.minimum(1,t/a)*np.exp(-t/r)
+def soft():
+    n=int(.18*SR); x=np.convolve(rng.standard_normal(n),np.ones(40)/40,'same'); tt=np.linspace(0,1,n)
+    return x*np.sin(np.pi*tt)**3*0.9
+def pop():
+    n=int(.15*SR); t=np.arange(n)/SR; f=1100-700*t/t[-1]
+    return np.sin(2*np.pi*np.cumsum(f)/SR)*env(n,.001,.03)*.55
+G={"soft":soft,"pop":pop}
+for t,k in sfx:
+    s=G[k](); i=int(max(0,t-(0.05 if k=="soft" else 0))*SR); out[i:i+len(s)]+=s[:max(0,N-i)]
+out=out/max(1,np.abs(out).max()/0.9)
+with wave.open('sfx3.wav','wb') as w: w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((out*32767).astype('<i2').tobytes())
+print(len(ev))
