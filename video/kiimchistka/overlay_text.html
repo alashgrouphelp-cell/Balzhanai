@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf);font-weight:700}
+@font-face{font-family:I;src:url(/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf);font-weight:800}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:I}
+#wrap{position:absolute;left:0;right:0;top:1060px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.el{opacity:0;will-change:transform}
+#pill{background:#fff;color:#1f86f0;font-weight:800;font-size:46px;padding:12px 30px 14px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.25);letter-spacing:-.5px}
+.t{color:#fff;font-weight:800;text-shadow:0 2px 3px rgba(0,0,0,.55),0 0 22px rgba(0,0,0,.45);letter-spacing:-.5px}
+#h{font-size:52px;line-height:1.22;margin-top:26px;max-width:960px}
+#list{margin-top:34px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.c{font-size:52px;display:flex;align-items:center;gap:16px}
+.ck{width:54px;height:54px;border-radius:10px;background:#38c24a;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+</style></head><body><div id="scrim" style="position:absolute;left:0;right:0;top:960px;height:760px;opacity:0;background:radial-gradient(ellipse 75% 50% at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.3) 55%,rgba(0,0,0,0) 100%)"></div><div id="wrap">
+<div id="pill" class="el">Киіміңізге жаңа өмір сыйлаңыз!</div>
+<div id="h" class="el t">KIIMCHISTKA — Шымкенттегі кәсіби<br>химиялық тазалау қызметі!</div>
+<div id="list">
+<div class="el t c" id="c1"><span class="ck"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Сапалы тазалау</div>
+<div class="el t c" id="c2"><span class="ck"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Киімге ұқыпты күтім</div>
+<div class="el t c" id="c3"><span class="ck"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Таза әрі балғын нәтиже</div>
+</div></div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.6;x-=1;return 1+(c+1)*x*x*x+c*x*x};
+const END=19.1;
+const sch=[['pill',0.4,'pop'],['h',0.85,'up'],['c1',1.9,'left'],['c2',2.3,'left'],['c3',2.7,'left']];
+function render(t){
+  const out=1-eo(cl((t-(END-0.45))/0.45));
+  for(const [id,s,k] of sch){
+    const e=document.getElementById(id), p=cl((t-s)/0.5);
+    let tr='';
+    if(k==='pop') tr=`scale(${0.6+0.4*back(p)})`;
+    if(k==='up') tr=`translateY(${(1-eo(p))*40}px)`;
+    if(k==='left') tr=`translateX(${(1-eo(p))*-60}px) scale(${0.9+0.1*back(p)})`;
+    e.style.opacity=cl(p*2.2)*out; e.style.transform=tr;
+  }
+  document.getElementById('scrim').style.opacity=eo(cl((t-0.2)/0.7))*out;
+  // pill subtle pulse every 4s
+  const pl=document.getElementById('pill'); const ph=((t-2)%4+4)%4;
+  if(t>2&&ph<0.5) pl.style.transform=`scale(${1+0.04*Math.sin(ph/0.5*Math.PI)})`;
+}
+render(0);
+</script></body></html>
