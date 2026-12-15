@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf);font-weight:800}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:I}
+#scrim{position:absolute;left:0;right:0;top:1060px;height:720px;opacity:0;background:radial-gradient(ellipse 75% 50% at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.3) 55%,rgba(0,0,0,0) 100%)}
+#wrap{position:absolute;left:0;right:0;top:1180px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.el{opacity:0}
+.pill{font-weight:800;font-size:40px;padding:12px 30px 14px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);letter-spacing:-.5px;white-space:nowrap}
+#p1{background:#fff;color:#1f86f0}
+#p2{background:linear-gradient(180deg,#4ea6f6,#2f8ff0);color:#fff;margin-top:30px;font-size:46px}
+.em{font-family:"Noto Color Emoji";font-size:44px;margin-right:12px;vertical-align:3px}
+#h{color:#fff;font-weight:800;font-size:42px;line-height:1.28;margin-top:24px;white-space:nowrap;letter-spacing:-.5px;text-shadow:0 2px 3px rgba(0,0,0,.55),0 0 22px rgba(0,0,0,.45)}
+</style></head><body><div id="scrim"></div><div id="wrap">
+<div id="p1" class="el pill">Сүйікті киіміңізді жаңартатын уақыт келді!</div>
+<div id="h" class="el">Пальто, күртеше және басқа да киімдеріңізді<br>кәсіби тазалауға сеніп тапсырыңыз.</div>
+<div id="p2" class="el pill"><span class="em">💧</span>Әр киімге жеке күтім!</div>
+</div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.6;x-=1;return 1+(c+1)*x*x*x+c*x*x};
+const sch=[['p1',0.4,'pop'],['h',0.9,'up'],['p2',1.8,'pop']];
+function render(t){
+  document.getElementById('scrim').style.opacity=eo(cl((t-0.2)/0.7));
+  for(const [id,s,k] of sch){const e=document.getElementById(id),p=cl((t-s)/0.5);
+    e.style.opacity=cl(p*2.2);
+    e.style.transform=k==='pop'?`scale(${0.6+0.4*back(p)})`:`translateY(${(1-eo(p))*40}px)`;}
+  const ph=((t-3)%4+4)%4, p2=document.getElementById('p2');
+  if(t>3&&ph<0.5) p2.style.transform=`scale(${1+0.05*Math.sin(ph/0.5*Math.PI)})`;
+}
+render(0);
+</script></body></html>
