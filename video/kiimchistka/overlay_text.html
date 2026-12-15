@@ -21,7 +21,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 <script>
 const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3);
 const back=x=>{const c=1.6;x-=1;return 1+(c+1)*x*x*x+c*x*x};
-const END=19.1;
+const END=11.9;
 const sch=[['pill',0.4,'pop'],['h',0.85,'up'],['c1',1.9,'left'],['c2',2.3,'left'],['c3',2.7,'left']];
 function render(t){
   const out=1-eo(cl((t-(END-0.45))/0.45));
