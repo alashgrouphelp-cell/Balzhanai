@@ -4,19 +4,19 @@
 html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:I}
 #wrap{position:absolute;left:0;right:0;top:1130px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .el{opacity:0;will-change:transform}
-#pill{background:#fff;color:#1f86f0;font-weight:800;font-size:50px;padding:12px 32px 14px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.25);letter-spacing:-.5px}
+#pill{background:linear-gradient(180deg,#6cb8f7,#4b9ff0);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.18);font-weight:800;font-size:50px;padding:12px 32px 14px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.25);letter-spacing:-.5px}
 .t{color:#fff;font-weight:800;text-shadow:0 2px 3px rgba(0,0,0,.55),0 0 22px rgba(0,0,0,.45);letter-spacing:-.5px}
 #h{font-size:52px;line-height:1.25;margin-top:26px;white-space:nowrap}
 #list{margin-top:44px;display:flex;flex-direction:column;gap:14px;align-items:center}
 .c{font-size:56px;display:flex;align-items:center;gap:16px}
-.ck{font-family:"Noto Color Emoji";font-size:50px;text-shadow:none}
+.ck{width:52px;height:52px;border-radius:12px;background:linear-gradient(180deg,#6cb8f7,#4b9ff0);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 </style></head><body><div id="scrim" style="position:absolute;left:0;right:0;top:1040px;height:780px;opacity:0;background:radial-gradient(ellipse 75% 50% at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.3) 55%,rgba(0,0,0,0) 100%)"></div><div id="wrap">
 <div id="pill" class="el">Киіміңізге жаңа өмір сыйлаңыз!</div>
 <div id="h" class="el t">KIIMCHISTKA — Шымкенттегі кәсіби<br>химиялық тазалау қызметі!</div>
 <div id="list">
-<div class="el t c" id="c1"><span class="ck">✅</span>Сапалы тазалау</div>
-<div class="el t c" id="c2"><span class="ck">✅</span>Киімге ұқыпты күтім</div>
-<div class="el t c" id="c3"><span class="ck">✅</span>Таза әрі балғын нәтиже</div>
+<div class="el t c" id="c1"><span class="ck"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Сапалы тазалау</div>
+<div class="el t c" id="c2"><span class="ck"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Киімге ұқыпты күтім</div>
+<div class="el t c" id="c3"><span class="ck"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Таза әрі балғын нәтиже</div>
 </div></div>
 <script>
 const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3);
