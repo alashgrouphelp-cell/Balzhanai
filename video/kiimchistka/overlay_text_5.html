@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf);font-weight:800}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:I}
+#logo{position:absolute;left:50%;top:250px;width:480px;margin-left:-240px;opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,.9)) drop-shadow(0 0 22px rgba(255,255,255,.6))}
+#scrim{position:absolute;left:0;right:0;top:1120px;height:640px;opacity:0;background:radial-gradient(ellipse 75% 50% at 50% 50%,rgba(0,0,0,.45),rgba(0,0,0,.2) 55%,rgba(0,0,0,0) 100%)}
+#wrap{position:absolute;left:0;right:0;top:1250px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.el{opacity:0}
+.pill{font-weight:800;font-size:44px;padding:12px 28px 14px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);letter-spacing:-.5px;white-space:nowrap}
+.w{background:#fff;color:#1f86f0;font-size:38px}
+.b{background:linear-gradient(180deg,#4ea6f6,#2f8ff0);color:#fff}
+.em{font-family:"Noto Color Emoji";font-size:40px;vertical-align:3px}
+</style></head><body><img id="logo" src="logo.png"><div id="scrim"></div><div id="wrap">
+<div id="p1" class="el pill w">Киіміңізді тазалауды кейінге қалдырмаңыз! <span class="em">💙</span></div>
+<div id="p2" class="el pill b"><span class="em">📍</span> Шымкент, Шаяхметов көшесі, 3/2</div>
+<div id="p3" class="el pill b"><span class="em">📲</span> +7 702 000 50 00</div>
+</div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.6;x-=1;return 1+(c+1)*x*x*x+c*x*x};
+function render(t){
+  const l=cl((t-0.1)/0.6); const L=document.getElementById('logo');
+  L.style.opacity=eo(l); L.style.transform=`translateY(${(1-eo(l))*-40}px)`;
+  document.getElementById('scrim').style.opacity=eo(cl((t-0.3)/0.7));
+  [['p1',0.5],['p2',1.0],['p3',1.4]].forEach(([id,s])=>{const e=document.getElementById(id),p=cl((t-s)/0.5);
+    e.style.opacity=cl(p*2.2); e.style.transform=`scale(${0.6+0.4*back(p)})`;});
+  const ph=((t-3)%4+4)%4, p3=document.getElementById('p3');
+  if(t>3&&ph<0.5) p3.style.transform=`scale(${1+0.05*Math.sin(ph/0.5*Math.PI)})`;
+}
+render(0);
+</script></body></html>
