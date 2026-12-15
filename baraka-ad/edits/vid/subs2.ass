@@ -1,0 +1,67 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: N,Montserrat SemiBold,36,&H00FFFFFF,&H00FFFFFF,&H5A000000,&H8C000000,0,0,0,0,100,100,0,0,1,1.4,2.6,5,20,20,0,1
+Style: B,Montserrat ExtraBold,48,&H00FFFFFF,&H00FFFFFF,&H5A000000,&H8C000000,0,0,0,0,100,100,0.5,0,1,1.6,3,5,20,20,0,1
+Style: H,Montserrat ExtraBold,44,&H00FFFFFF,&H00FFFFFF,&H00894329,&H00000000,0,0,0,0,100,100,0.5,0,3,10,0,5,20,20,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.17,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}Мұндай {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}санитарлық {\alpha&HFF&\blur8\t(520,690,\alpha&H00&\blur0)}тазалықты
+Dialogue: 0,0:00:01.78,0:00:04.17,N,,0,0,0,,{\pos(360,835)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}талап {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}ететін {\alpha&HFF&\blur8\t(520,690,\alpha&H00&\blur0)}қай {\alpha&HFF&\blur8\t(780,950,\alpha&H00&\blur0)}зауытқа
+Dialogue: 0,0:00:03.18,0:00:04.17,B,,0,0,0,,{\pos(360,891)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}КЕЛДІК ДЕСЕҢІЗДЕР?
+Dialogue: 0,0:00:04.18,0:00:06.99,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}Снектер {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}мен {\alpha&HFF&\blur8\t(520,690,\alpha&H00&\blur0)}құрттарды
+Dialogue: 0,0:00:05.76,0:00:06.99,B,,0,0,0,,{\pos(360,841)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}ТАБИҒИ ӨНДІРЕТІН,
+Dialogue: 0,0:00:07.00,0:00:09.01,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}снектер {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}мен {\alpha&HFF&\blur8\t(520,690,\alpha&H00&\blur0)}құрттардың
+Dialogue: 0,0:00:08.24,0:00:09.01,N,,0,0,0,,{\pos(360,835)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}ордасы {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}болған
+Dialogue: 0,0:00:09.02,0:00:12.37,H,,0,0,0,,{\pos(360,795)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}BARAKA №1
+Dialogue: 0,0:00:10.92,0:00:12.37,N,,0,0,0,,{\pos(360,861)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}зауытына {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}келдік
+Dialogue: 0,0:00:12.38,0:00:15.83,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}Шымкенттен {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}бастау {\alpha&HFF&\blur8\t(520,690,\alpha&H00&\blur0)}алған,
+Dialogue: 0,0:00:13.94,0:00:15.83,N,,0,0,0,,{\pos(360,835)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}бүгінде {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}халықаралық
+Dialogue: 0,0:00:15.02,0:00:15.83,B,,0,0,0,,{\pos(360,891)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}НАРЫҚҚА ШЫҚҚАН
+Dialogue: 0,0:00:15.84,0:00:19.55,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}отандық {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}өндіріс
+Dialogue: 0,0:00:16.80,0:00:19.55,H,,0,0,0,,{\pos(360,845)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}2015 ЖЫЛДАН БЕРІ
+Dialogue: 0,0:00:18.48,0:00:19.55,N,,0,0,0,,{\pos(360,911)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}жұмыс {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}жасап {\alpha&HFF&\blur8\t(520,690,\alpha&H00&\blur0)}келеді
+Dialogue: 0,0:00:19.56,0:00:22.65,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}Бүгінде {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}зауытта
+Dialogue: 0,0:00:20.64,0:00:22.65,H,,0,0,0,,{\pos(360,845)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}100-ДЕН АСТАМ
+Dialogue: 0,0:00:21.44,0:00:22.65,N,,0,0,0,,{\pos(360,911)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}өнім {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}түрі {\alpha&HFF&\blur8\t(520,690,\alpha&H00&\blur0)}өндіріледі,
+Dialogue: 0,0:00:22.66,0:00:26.37,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}олардың {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}қатарында
+Dialogue: 0,0:00:23.58,0:00:26.37,B,,0,0,0,,{\pos(360,841)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}ҚҰРТ, ШЕМІШКЕ,
+Dialogue: 0,0:00:24.72,0:00:26.37,N,,0,0,0,,{\pos(360,903)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}сухарик {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}және {\alpha&HFF&\blur8\t(520,690,\alpha&H00&\blur0)}попкорн {\alpha&HFF&\blur8\t(780,950,\alpha&H00&\blur0)}бар
+Dialogue: 0,0:00:26.38,0:00:29.49,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}Шикізатты {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}қабылдаудан {\alpha&HFF&\blur8\t(520,690,\alpha&H00&\blur0)}бастап,
+Dialogue: 0,0:00:28.00,0:00:29.49,N,,0,0,0,,{\pos(360,835)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}дайын {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}өнімді {\alpha&HFF&\blur8\t(520,690,\alpha&H00&\blur0)}қаптауға {\alpha&HFF&\blur8\t(780,950,\alpha&H00&\blur0)}дейін
+Dialogue: 0,0:00:29.50,0:00:32.53,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}барлық {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}процесс
+Dialogue: 0,0:00:30.28,0:00:32.53,H,,0,0,0,,{\pos(360,845)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}ӨЗ ӨНДІРІСІМІЗДЕ
+Dialogue: 0,0:00:31.56,0:00:32.53,N,,0,0,0,,{\pos(360,911)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}жүзеге {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}асырылады
+Dialogue: 0,0:00:32.54,0:00:35.29,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}Қазіргі {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}таңда
+Dialogue: 0,0:00:33.64,0:00:35.29,B,,0,0,0,,{\pos(360,841)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}BARAKA №1 ӨНІМДЕРІ
+Dialogue: 0,0:00:35.30,0:00:38.89,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}Қазақстан {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}бойынша
+Dialogue: 0,0:00:36.12,0:00:38.89,H,,0,0,0,,{\pos(360,845)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}20 МЫҢНАН АСТАМ
+Dialogue: 0,0:00:37.42,0:00:38.89,N,,0,0,0,,{\pos(360,911)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}сауда {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}нүктелерінде {\alpha&HFF&\blur8\t(520,690,\alpha&H00&\blur0)}сатылып,
+Dialogue: 0,0:00:38.90,0:00:42.95,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}Литва, {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}Латвия, {\alpha&HFF&\blur8\t(520,690,\alpha&H00&\blur0)}Өзбекстан
+Dialogue: 0,0:00:40.40,0:00:42.95,N,,0,0,0,,{\pos(360,835)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}және {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}Ауғанстан {\alpha&HFF&\blur8\t(520,690,\alpha&H00&\blur0)}елдеріне
+Dialogue: 0,0:00:42.14,0:00:42.95,H,,0,0,0,,{\pos(360,895)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}ЭКСПОРТТАЛАДЫ
+Dialogue: 0,0:00:42.96,0:00:47.19,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}Бүгінде {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}өндірісімізді
+Dialogue: 0,0:00:44.10,0:00:47.19,N,,0,0,0,,{\pos(360,835)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}кеңейту {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}мақсатында
+Dialogue: 0,0:00:45.26,0:00:47.19,B,,0,0,0,,{\pos(360,891)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}4,12 ГЕКТАР АУМАҚТА
+Dialogue: 0,0:00:47.20,0:00:49.19,H,,0,0,0,,{\pos(360,795)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}ЖАҢА ЗАУЫТ КЕШЕНІ
+Dialogue: 0,0:00:48.36,0:00:49.19,N,,0,0,0,,{\pos(360,861)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}салынып {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}жатыр
+Dialogue: 0,0:00:49.20,0:00:53.25,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}Көріп {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}тұрған {\alpha&HFF&\blur8\t(520,690,\alpha&H00&\blur0)}бұл {\alpha&HFF&\blur8\t(780,950,\alpha&H00&\blur0)}зауыт
+Dialogue: 0,0:00:51.18,0:00:53.25,H,,0,0,0,,{\pos(360,845)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}3 МЫҢ ШАРШЫ МЕТРДІ
+Dialogue: 0,0:00:52.70,0:00:53.25,N,,0,0,0,,{\pos(360,911)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}құрайды
+Dialogue: 0,0:00:53.26,0:00:55.91,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}Компаниямыз
+Dialogue: 0,0:00:54.22,0:00:55.91,H,,0,0,0,,{\pos(360,845)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}«АЛТЫН САПА»
+Dialogue: 0,0:00:55.10,0:00:55.91,N,,0,0,0,,{\pos(360,911)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}байқауында
+Dialogue: 0,0:00:55.92,0:00:59.75,N,,0,0,0,,{\pos(360,785)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}«Қазақстанда {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}жасалған»
+Dialogue: 0,0:00:57.38,0:00:59.75,N,,0,0,0,,{\pos(360,835)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}номинациясының
+Dialogue: 0,0:00:58.40,0:00:59.75,H,,0,0,0,,{\pos(360,895)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}ЖЕҢІМПАЗЫ АТАНДЫ
+Dialogue: 0,0:00:59.76,0:01:05.97,H,,0,0,0,,{\pos(360,795)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}BARAKA №1
+Dialogue: 0,0:01:01.30,0:01:05.97,N,,0,0,0,,{\pos(360,861)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}табиғи {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}өндіріс,
+Dialogue: 0,0:01:02.30,0:01:05.97,N,,0,0,0,,{\pos(360,911)\fad(0,140)}{\alpha&HFF&\blur8\t(0,170,\alpha&H00&\blur0)}отандық {\alpha&HFF&\blur8\t(260,430,\alpha&H00&\blur0)}бренд,
+Dialogue: 0,0:01:03.18,0:01:05.97,B,,0,0,0,,{\pos(360,967)\fad(0,140)\blur6\fscx60\fscy60\alpha&HFF&\t(0,90,\alpha&H00&\blur0\fscx108\fscy108)\t(90,190,\fscx100\fscy100)}ЖОҒАРЫ САПА
