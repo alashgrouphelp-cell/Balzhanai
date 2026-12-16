@@ -53,6 +53,19 @@ for st in [7.45,8.05,9.65,13.2,15.85,19.95]: pop(st)
 bell(21.35,84,0.10,6); bell(21.55,84,0.10,6)          # warning double ding
 whoosh(25.75,0.6); bell(25.9,86,0.10); bell(26.0,93,0.07)   # logo
 whoosh(29.6,0.8,0.14); bell(30.15,86,0.09); bell(30.3,90,0.07); bell(30.45,93,0.06)
+# chip intro: boing in, stamp thud on «Жоқ!», whoosh + crunch on the flick
+def boing(st,g=0.10):
+    n=int(0.35*SR); x=np.arange(n)/SR; f=220+180*np.sin(2*np.pi*9*x)*np.exp(-x*6)+260*x
+    add(sfx,st,np.sin(2*np.pi*np.cumsum(f)/SR)*env(n,0.004,9),g)
+def thud(st,g=0.35):
+    n=int(0.3*SR); x=np.arange(n)/SR; f=120*np.exp(-x*10)+50
+    add(sfx,st,(np.sin(2*np.pi*np.cumsum(f)/SR)+0.3*rng.normal(0,1,n)*np.exp(-x*60))*env(n,0.002,14),g)
+def crunch(st,g=0.22):
+    n=int(0.35*SR); w=np.zeros(n)
+    for k in range(40):
+        i=int(rng.uniform(0,0.28)*SR); L=int(0.006*SR); w[i:i+L]+=rng.normal(0,1,L)*np.exp(-np.arange(L)/60)*rng.uniform(.3,1)
+    add(sfx,st,w*np.exp(-np.arange(n)/SR*6),g)
+boing(0.02); thud(1.0); whoosh(1.42,0.5,0.16); crunch(1.45)
 # --- mix: duck bed under voice
 ve=np.abs(voice); k=int(0.15*SR); ve=np.convolve(ve,np.ones(k)/k,'same'); duck=1-0.45*np.clip(ve/0.05,0,1)
 mix=voice*1.0+mus*duck*0.55+sfx*0.9

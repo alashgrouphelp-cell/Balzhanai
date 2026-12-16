@@ -123,6 +123,85 @@ BADGES.forEach(b=>{const el=document.createElement('div');el.className='badge';e
 const logo=document.createElement('div');logo.id='logo';logo.innerHTML='<img src="assets/baraka_logo_crop.png"><span class="lshine"><i></i></span>';stage.appendChild(logo);
 const lsh=logo.querySelector('.lshine i');
 
+/* ---------- intro: smug chip gets a "Жоқ!" and is flicked away (0–2.3 s) ---------- */
+const chip=document.createElement('div');chip.id='chip';
+chip.style.cssText='position:absolute;left:0;top:0;width:520px;height:462px;margin:-231px 0 0 -260px;transform-origin:50% 55%;display:none';
+chip.innerHTML=`<svg viewBox="0 0 360 320" width="520" height="462" style="overflow:visible">
+<defs>
+ <radialGradient id="cg" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#FFE7A0"/><stop offset=".45" stop-color="#F5C24F"/><stop offset=".8" stop-color="#DD9A2E"/><stop offset="1" stop-color="#B66E1C"/></radialGradient>
+ <linearGradient id="cs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <path id="cp" d="M30 160C18 110 48 58 100 40c22-8 34 6 54-2 30-12 52-16 80-6 26 9 34 2 56 14 40 22 52 62 44 98-5 22 10 36 6 60-6 40-40 70-84 78-26 5-38-8-62 2-30 12-62 10-92-8-26-16-50-42-56-70-4-18 8-28 4-46-2-8-8-6-20-0z"/><clipPath id="cc"><use href="#cp"/></clipPath>
+ <clipPath id="el"><ellipse cx="0" cy="0" rx="34" ry="40"/></clipPath>
+ <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#5a3a10" flood-opacity=".45"/></filter>
+</defs>
+<g filter="url(#sh)">
+ <use href="#cp" fill="url(#cg)" stroke="#A9661A" stroke-width="5"/>
+ <g clip-path="url(#cc)" fill="none" stroke-linecap="round">
+  ${[0,1,2,3,4,5,6].map(i=>`<path d="M10 ${70+i*36}c50-26 90 22 150-4s110 20 190-8" stroke="#B9741E" stroke-opacity=".28" stroke-width="7"/><path d="M10 ${62+i*36}c50-26 90 22 150-4s110 20 190-8" stroke="#FFF1C2" stroke-opacity=".45" stroke-width="4"/>`).join('')}
+  ${[[90,90,9],[250,70,7],[290,200,10],[120,250,8],[210,268,6],[70,190,6]].map(s=>`<ellipse cx="${s[0]}" cy="${s[1]}" rx="${s[2]*1.6}" ry="${s[2]}" fill="#A8621A" fill-opacity=".35" stroke="none"/>`).join('')}
+  ${Array.from({length:22},(_,i)=>`<rect x="${30+((i*67)%290)}" y="${40+((i*113)%240)}" width="5" height="5" rx="1" fill="#fff" fill-opacity=".85" stroke="none" transform="rotate(${i*37} ${32+((i*67)%290)} ${42+((i*113)%240)})"/>`).join('')}
+  <path d="M60 110c20-50 70-70 120-66" stroke="url(#cs)" stroke-width="22" stroke-opacity=".9"/>
+ </g>
+</g>
+<g id="brows" stroke="#5B3510" stroke-width="9" stroke-linecap="round" fill="none"><path id="bl" d="M95 92l50 10"/><path id="br" d="M215 102l50-10"/></g>
+${[[125,140,'L'],[235,140,'R']].map(e=>`<g transform="translate(${e[0]} ${e[1]})"><g clip-path="url(#el)">
+  <ellipse rx="34" ry="40" fill="#fff"/><g class="pup"><circle r="17" fill="#2B1A0B"/><circle cx="6" cy="-7" r="6" fill="#fff"/></g>
+  <rect class="lid" x="-40" y="-90" width="80" height="50" fill="#EDB548"/><path class="lidl" d="M-40 -40h80" stroke="#8A5214" stroke-width="6"/></g>
+  <ellipse rx="34" ry="40" fill="none" stroke="#7A4A12" stroke-width="5"/></g>`).join('')}
+<path id="mouth" d="M150 220c20 14 46 14 70-6" fill="none" stroke="#5B3510" stroke-width="9" stroke-linecap="round"/>
+</svg>`;
+stage.appendChild(chip);
+const cLids=[...chip.querySelectorAll('.lid')],cLidL=[...chip.querySelectorAll('.lidl')],cPup=[...chip.querySelectorAll('.pup')];
+const cBl=chip.querySelector('#bl'),cBr=chip.querySelector('#br'),cMouth=chip.querySelector('#mouth');
+/* "no" stamp */
+const nosign=document.createElement('div');
+nosign.style.cssText='position:absolute;width:570px;height:570px;margin:-285px 0 0 -285px;display:none';
+nosign.innerHTML=`<svg viewBox="0 0 420 420" width="570" height="570" style="overflow:visible;filter:drop-shadow(0 10px 18px rgba(24,34,90,.5))">
+<circle cx="210" cy="210" r="170" fill="none" stroke="#fff" stroke-width="58"/><line x1="90" y1="90" x2="330" y2="330" stroke="#fff" stroke-width="58" stroke-linecap="round"/>
+<circle cx="210" cy="210" r="170" fill="none" stroke="#2D4289" stroke-width="38"/><line x1="90" y1="90" x2="330" y2="330" stroke="#2D4289" stroke-width="38" stroke-linecap="round"/>
+<circle cx="210" cy="210" r="170" fill="none" stroke="#5C7BE0" stroke-width="8" stroke-dasharray="40 600" stroke-dashoffset="-60" stroke-linecap="round" opacity=".9"/></svg>`;
+stage.appendChild(nosign);
+/* crumbs */
+const CR=Array.from({length:16},(_,i)=>{const e=document.createElement('div');
+  const s=14+((i*7)%18);e.style.cssText=`position:absolute;width:${s}px;height:${s*0.8}px;margin:-${s/2}px;border-radius:40% 55% 45% 60%;background:radial-gradient(circle at 35% 35%,#FFE39A,#E0A33A 60%,#B06C1C);box-shadow:0 3px 5px rgba(90,58,16,.35);display:none`;
+  stage.appendChild(e);const a=(-160+((i*53)%140))*Math.PI/180,v=700+((i*131)%700);
+  return {el:e,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:(i%2?1:-1)*(300+i*40)};});
+const C0={x:255,y:1640};          // resting spot: lower-left, over the belly, clear of the face
+const T_IN=0.0,T_NO=1.0,T_FLICK=1.45,T_GONE=1.95;
+function renderChip(t){
+  const on=t<T_GONE+0.05;show(chip,on);
+  if(on){
+    let x,y,r,s=1;
+    if(t<T_FLICK){
+      const p=lin(t,T_IN,T_IN+0.5),e=eBack(p);
+      x=-380+(C0.x+380)*e; y=C0.y+ (1-eOut(p))*120 - Math.sin(Math.PI*p)*140;
+      r=-35+(35-8)*eOut(p);
+      if(t>=T_IN+0.5&&t<T_NO){r=-8+Math.sin((t-0.5)*14)*7; y-=Math.abs(Math.sin((t-0.5)*7))*16;}   // smug wobble on «Чипсы ма?»
+      if(t>=T_NO){const k=t-T_NO;r=-8+Math.sin(k*60)*5*Math.exp(-k*6);s=1-0.06*Math.exp(-k*10);x-=k*30;}  // flinch
+    }else{                               // flicked away: arc up-left, spinning
+      const k=t-T_FLICK,p=lin(t,T_FLICK,T_GONE);
+      x=C0.x-15-900*p; y=C0.y-760*p+900*p*p; r=-8-760*p; s=1-0.35*p;
+    }
+    chip.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
+    // face: smug until the «Жоқ!», then shocked
+    const shocked=lin(t,T_NO+0.02,T_NO+0.14);
+    const lidY=-90+ (1-shocked)*48;     // smug: lids half down
+    cLids.forEach(l=>l.setAttribute('y',lidY)); cLidL.forEach(l=>l.setAttribute('d',`M-40 ${lidY+50}h80`));
+    cPup.forEach(p=>p.setAttribute('transform',`translate(${4-shocked*4} ${10-shocked*6}) scale(${1-shocked*0.35})`));
+    cBl.setAttribute('d',shocked>0.5?'M95 70l50-6':'M95 92l50 10'); cBr.setAttribute('d',shocked>0.5?'M215 64l50 6':'M215 102l50-10');
+    cMouth.setAttribute('d',shocked>0.5?'M165 222c0-22 34-22 34 0s-34 22-34 0z':'M150 220c20 14 46 14 70-6');
+  }
+  // stamp
+  const non=t>=T_NO&&t<T_FLICK+0.3;show(nosign,non);
+  if(non){const k=t-T_NO,p=lin(t,T_NO,T_NO+0.16),o=1-lin(t,T_FLICK,T_FLICK+0.3);
+    nosign.style.left=C0.x+'px';nosign.style.top=(C0.y-5)+'px';
+    nosign.style.transform=`scale(${1.7-0.7*eOut(p)+0.05*Math.sin(k*40)*Math.exp(-k*8)}) rotate(${Math.sin(k*50)*4*Math.exp(-k*7)}deg)`;nosign.style.opacity=Math.min(p*3,1)*o;}
+  // crumbs burst at the flick
+  for(const c of CR){const k=t-T_FLICK,on2=k>=0&&k<1.0;show(c.el,on2);if(!on2)continue;
+    c.el.style.left=(C0.x+c.vx*k)+'px';c.el.style.top=(C0.y+c.vy*k+1500*k*k)+'px';
+    c.el.style.transform=`rotate(${c.r*k}deg)`;c.el.style.opacity=1-lin(k,0.6,1.0);}
+}
+
 /* end card */
 const end=document.createElement('div');end.id='end';
 end.innerHTML=`<img class="bg" src="assets/last_frame.png"><div class="tint"></div>
@@ -151,6 +230,7 @@ window.ready=document.fonts.ready.then(()=>{
 function show(el,on){el.style.display=on?'block':'none';}
 
 window.render=function(t){
+  renderChip(t);
   /* captions */
   for(const c of CAPS){
     const on=t>=c.tin&&t<c.tout+0.3&&t<END;show(c.el,on);if(!on)continue;
