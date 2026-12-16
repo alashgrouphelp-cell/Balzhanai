@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>BARAKA overlay</title>
+<style>
+@font-face{font-family:NS;font-weight:900;src:url(fonts/noto-serif-cyrillic-ext-900-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:NS;font-weight:900;src:url(fonts/noto-serif-cyrillic-900-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:NS;font-weight:900;src:url(fonts/noto-serif-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--navy:#2D4289;--deep:#18225A;--sky:#7F9BFF;--gold:#E8B84A;--green:#169B4A}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+#stage{position:absolute;inset:0}
+.cap{position:absolute;left:540px;white-space:nowrap;font-family:NS;font-weight:900;line-height:1;transform-origin:50% 50%}
+.cap .l{position:relative;display:block;padding:40px;margin:-40px}
+.cap .st{position:absolute;left:40px;top:40px;color:transparent;-webkit-text-stroke:var(--sw) #fff;paint-order:stroke;
+  filter:drop-shadow(0 6px 10px rgba(24,34,90,.45)) drop-shadow(0 0 18px rgba(255,255,255,.55))}
+.cap .fi{position:relative;background:linear-gradient(180deg,#9DB4FF 0%,#4D69D6 34%,#2D4289 52%,#1A2766 70%,#3E5BC9 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.cap .fi b{background:linear-gradient(180deg,#FFFFFF 0%,#F2F5FF 55%,#D3DDFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+.cap .st b{font-weight:900;-webkit-text-stroke-color:#2D4289}
+.flare{position:absolute;top:50%;width:260px;height:260px;margin:-130px 0 0 -130px;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,1) 0%,rgba(200,215,255,.85) 10%,rgba(120,150,255,.35) 26%,rgba(120,150,255,0) 60%)}
+.flare::after{content:"";position:absolute;left:-180px;right:-180px;top:50%;height:6px;margin-top:-3px;
+  background:linear-gradient(90deg,rgba(160,185,255,0),rgba(235,242,255,.95),rgba(160,185,255,0));border-radius:3px}
+.div{position:absolute;left:0;width:1080px;height:40px}
+.div .ln{position:absolute;top:19px;height:3px;background:linear-gradient(90deg,rgba(45,66,137,0),#2D4289 30%,#2D4289);border-radius:2px}
+.div .ln.r{background:linear-gradient(270deg,rgba(45,66,137,0),#2D4289 30%,#2D4289)}
+.div .dm{position:absolute;left:540px;top:20px;width:26px;height:26px;margin:-13px;transform:rotate(45deg);
+  background:linear-gradient(135deg,#3BD27A,#0E7C3A);border:3px solid #fff;box-shadow:0 0 0 2px #2D4289,0 0 14px rgba(22,155,74,.6)}
+.badge{position:absolute;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#5674E0 0%,#2D4289 55%,#18225A 100%);
+  box-shadow:0 0 0 7px #fff,0 0 0 11px #2D4289,0 10px 26px rgba(24,34,90,.45),0 0 40px rgba(127,155,255,.6)}
+.badge svg{position:absolute;inset:30px;width:130px;height:130px;overflow:visible}
+.badge svg *{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.badge svg .g{stroke:var(--gold)}
+.badge .shine{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.badge .shine i{position:absolute;top:-20%;height:140%;width:40%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:skewX(-20deg)}
+#logo{position:absolute;left:540px;top:250px;width:620px;margin-left:-310px;margin-top:-157px}
+#logo img{width:100%;display:block;filter:drop-shadow(0 10px 22px rgba(24,34,90,.5)) drop-shadow(0 0 30px rgba(255,255,255,.7))}
+.lshine{position:absolute;inset:0;-webkit-mask:url(assets/baraka_logo_crop.png) center/100% 100% no-repeat;mask:url(assets/baraka_logo_crop.png) center/100% 100% no-repeat;overflow:hidden}
+.lshine i{position:absolute;top:-10%;height:120%;width:22%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));transform:skewX(-20deg)}
+#end{position:absolute;inset:0;overflow:hidden;display:none}
+#end .bg{position:absolute;inset:-60px;width:1200px;height:2040px;object-fit:cover}
+#end .tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#3D58B8 0%,#2D4289 38%,#18225A 100%)}
+#end .orn{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:.13}
+#elogo{position:absolute;left:540px;top:800px;width:880px;margin-left:-440px;margin-top:-222px}
+#elogo img{width:100%;display:block;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 40px rgba(170,195,255,.75))}
+.ecap{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-family:NS;font-weight:900;color:#fff;line-height:1;
+  text-shadow:0 4px 0 #18225A,0 0 30px rgba(140,170,255,.7)}
+.spk{position:absolute;width:46px;height:46px;margin:-23px}
+.spk::before,.spk::after{content:"";position:absolute;left:50%;top:50%;background:#fff;border-radius:50%;box-shadow:0 0 12px #fff}
+.spk::before{width:6px;height:46px;margin:-23px 0 0 -3px;border-radius:3px}
+.spk::after{width:46px;height:6px;margin:-3px 0 0 -23px;border-radius:3px}
+</style></head>
+<body><div id="stage"></div>
+<script>
+const W=1080,H=1920;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lin=(t,a,b)=>cl((t-a)/(b-a));
+const eOut=p=>1-Math.pow(1-p,3);
+const eInOut=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const eBack=p=>{const c=1.9;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+const stage=document.getElementById('stage');
+
+/* ---------- captions: text, center y, font size, in, out, reveal [a,b] (synced to the voice) ---------- */
+const CAPS=[
+ {h:'Чипсы ма?',y:150,s:86,tin:0.08,tout:3.65,r:[0.08,0.72]},
+ {h:'Жоқ, нағыз дәм — <b>ҚҰРТ!</b>',y:255,s:70,tin:0.98,tout:3.65,r:[0.98,3.25]},
+ {h:'Сәлем!',y:150,s:92,tin:3.78,tout:6.0,r:[3.78,4.3]},
+ {h:'Мен — <b>BARAKA</b> құртымын!',y:255,s:70,tin:4.45,tout:6.0,r:[4.45,5.85]},
+ {h:'ҚҰРАМЫ ТАЗА',y:175,s:96,tin:6.08,tout:8.7,r:[6.08,7.0]},
+ {h:'тек <b>сүт</b> пен <b>тұз</b>',y:285,s:72,tin:7.28,tout:8.7,r:[7.28,8.45]},
+ {h:'<b>1)</b> КАЛЬЦИЙ',y:175,s:96,tin:8.78,tout:12.1,r:[8.78,9.45]},
+ {h:'сүйекті нығайтамын',y:285,s:66,tin:9.6,tout:12.1,r:[9.6,11.8]},
+ {h:'<b>2)</b> ҰЗАҚ ТОҚТЫҚ',y:175,s:96,tin:12.18,tout:14.9,r:[12.18,12.8]},
+ {h:'ұзақ уақыт тоқ ұстаймын',y:285,s:62,tin:13.08,tout:14.9,r:[13.08,14.6]},
+ {h:'<b>3)</b> ЖОЛҒА СЕРІК',y:175,s:96,tin:14.98,tout:17.8,r:[14.98,15.6]},
+ {h:'таптырмас серікпін!',y:285,s:66,tin:15.8,tout:17.8,r:[15.8,17.55]},
+ {h:'КҮНІНЕ <b>2–3</b> ДАНА',y:175,s:96,tin:17.88,tout:21.1,r:[17.88,19.65]},
+ {h:'сумен бірге іш!',y:285,s:72,tin:19.88,tout:21.1,r:[19.88,20.9]},
+ {h:'ЕСКЕРТУ: <b>тұзы бар!</b>',y:175,s:88,tin:21.28,tout:25.75,r:[21.28,22.8]},
+ {h:'Қан қысымыңыз болса,',y:282,s:62,tin:23.18,tout:25.75,r:[23.18,24.3]},
+ {h:'мөлшерімен жеңіз.',y:356,s:62,tin:24.45,tout:25.75,r:[24.45,25.5]},
+ {h:'Табиғи дәм,',y:150,s:86,tin:27.58,tout:29.75,r:[27.58,28.3]},
+ {h:'отандық <b>сапа!</b>',y:255,s:80,tin:28.58,tout:29.75,r:[28.58,29.55]},
+];
+/* dividers under the heading (wide shots only) */
+const DIVS=[{y:352,tin:6.2,tout:8.7},{y:352,tin:8.9,tout:12.1},{y:352,tin:12.3,tout:14.9},{y:352,tin:15.1,tout:17.8},{y:352,tin:18.0,tout:21.1},{y:420,tin:21.4,tout:25.75}];
+
+/* line icons (130x130 box) */
+const IC={
+ milk:'<path d="M48 8h34M50 8v18l-14 20v68a8 8 0 0 0 8 8h42a8 8 0 0 0 8-8V46L80 26V8"/><path class="g" d="M36 66c12-6 22 6 34 0s16-4 24-2"/>',
+ salt:'<path d="M40 50c0-16 10-26 25-26s25 10 25 26v62a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8z"/><path d="M46 24c4-12 34-12 38 0"/><circle class="g" cx="56" cy="38" r="2"/><circle class="g" cx="65" cy="34" r="2"/><circle class="g" cx="74" cy="38" r="2"/><path class="g" d="M52 80h26"/>',
+ bone:'<path d="M42 30a13 13 0 1 0-16 16a13 13 0 1 0 16 16l38 38a13 13 0 1 0 16 16a13 13 0 1 0 16-16a13 13 0 1 0-16-16L58 46a13 13 0 1 0-16-16z" transform="rotate(0)"/><path class="g" d="M92 18l4 8 8 4-8 4-4 8-4-8-8-4 8-4z"/>',
+ hour:'<path d="M34 10h62M34 120h62M42 10c0 30 46 30 46 55s-46 25-46 55M88 10c0 30-46 30-46 55s46 25 46 55"/><path class="g" d="M52 104c6-8 20-8 26 0z"/><path class="g" d="M58 34h14"/>',
+ road:'<path d="M65 14a28 28 0 0 1 28 28c0 22-28 50-28 50S37 64 37 42a28 28 0 0 1 28-28z"/><circle class="g" cx="65" cy="42" r="10"/><path d="M22 118c18-14 68-14 86 0"/>',
+ drop:'<path d="M65 10C50 34 32 54 32 78a33 33 0 0 0 66 0c0-24-18-44-33-68z"/><path class="g" d="M50 82a16 16 0 0 0 14 16"/>',
+ warn:'<path d="M65 12L122 112H8z"/><path class="g" d="M65 48v32"/><circle class="g" cx="65" cy="96" r="3"/>',
+};
+const BADGES=[
+ {i:'milk',x:170,y:540,tin:7.45,tout:8.7},
+ {i:'salt',x:910,y:540,tin:8.05,tout:8.7},
+ {i:'bone',x:910,y:530,tin:9.65,tout:12.1},
+ {i:'hour',x:910,y:530,tin:13.2,tout:14.9},
+ {i:'road',x:910,y:530,tin:15.85,tout:17.8},
+ {i:'drop',x:170,y:530,tin:19.95,tout:21.1},
+ {i:'warn',x:910,y:560,tin:21.35,tout:25.75,shake:1},
+];
+const LOGO={tin:25.85,tout:27.5};
+const END=29.75;
+
+/* ---------- build DOM ---------- */
+function mkCap(c){
+  const el=document.createElement('div');el.className='cap';
+  el.innerHTML=`<span class="l"><span class="st">${c.h}</span><span class="fi">${c.h}</span></span><span class="flare"></span>`;
+  stage.appendChild(el);c.el=el;c.line=el.querySelector('.l');c.flare=el.querySelector('.flare');
+  el.style.fontSize=c.s+'px';el.style.setProperty('--sw',Math.round(c.s*0.16)+'px');
+}
+CAPS.forEach(mkCap);
+DIVS.forEach(d=>{const el=document.createElement('div');el.className='div';el.style.top=(d.y-20)+'px';
+  el.innerHTML='<span class="ln l"></span><span class="ln r"></span><span class="dm"></span>';stage.appendChild(el);d.el=el;
+  d.l=el.querySelector('.ln.l');d.r=el.querySelector('.ln.r');d.dm=el.querySelector('.dm');});
+BADGES.forEach(b=>{const el=document.createElement('div');el.className='badge';el.style.left=b.x+'px';el.style.top=b.y+'px';
+  el.innerHTML=`<svg viewBox="0 0 130 130">${IC[b.i]}</svg><span class="shine"><i></i></span>`;stage.appendChild(el);b.el=el;b.sh=el.querySelector('.shine i');});
+const logo=document.createElement('div');logo.id='logo';logo.innerHTML='<img src="assets/baraka_logo_crop.png"><span class="lshine"><i></i></span>';stage.appendChild(logo);
+const lsh=logo.querySelector('.lshine i');
+
+/* end card */
+const end=document.createElement('div');end.id='end';
+end.innerHTML=`<img class="bg" src="assets/last_frame.png"><div class="tint"></div>
+<svg class="orn" viewBox="0 0 1080 1920"><g fill="none" stroke="#fff" stroke-width="6">
+${[0,1,2].map(k=>`<path d="M${180+k*360} 300c-90 0-110-110-40-130s100 60 40 80-60-40-10-40M${180+k*360} 300c90 0 110-110 40-130s-100 60-40 80 60-40 10-40"/>`).join('')}
+${[0,1,2].map(k=>`<path d="M${180+k*360} 1620c-90 0-110 110-40 130s100-60 40-80-60 40-10 40M${180+k*360} 1620c90 0 110 110 40 130s-100-60-40-80 60 40 10 40"/>`).join('')}
+</g></svg>
+<div id="elogo"><img src="assets/baraka_logo_crop.png"><span class="lshine"><i></i></span></div>
+<div class="div" id="ediv" style="top:1078px"><span class="ln l" style="background:linear-gradient(90deg,rgba(255,255,255,0),#fff)"></span><span class="ln r" style="background:linear-gradient(270deg,rgba(255,255,255,0),#fff)"></span><span class="dm"></span></div>
+<div class="ecap" id="e1" style="font-size:84px;top:1150px">Табиғи дәм,</div>
+<div class="ecap" id="e2" style="font-size:84px;top:1262px">отандық сапа!</div>`;
+stage.appendChild(end);
+const SPK=[[170,610,0],[930,560,.25],[120,1020,.5],[960,990,.12],[300,420,.38],[800,1400,.6],[230,1430,.7]];
+SPK.forEach(s=>{const e=document.createElement('div');e.className='spk';e.style.left=s[0]+'px';e.style.top=s[1]+'px';end.appendChild(e);s.el=e;});
+const ediv=end.querySelector('#ediv'),eL=ediv.querySelector('.l'),eR=ediv.querySelector('.r'),eD=ediv.querySelector('.dm');
+const elogo=end.querySelector('#elogo'),elsh=elogo.querySelector('.lshine i'),e1=end.querySelector('#e1'),e2=end.querySelector('#e2');
+const ebg=end.querySelector('.bg'),etint=end.querySelector('.tint'),eorn=end.querySelector('.orn');
+
+/* fit widths (max 990px) once fonts are in */
+window.ready=document.fonts.ready.then(()=>{
+  for(const c of CAPS){c.el.style.display='block';const w=c.line.getBoundingClientRect().width-80;
+    if(w>990){c.s=Math.floor(c.s*990/w);c.el.style.fontSize=c.s+'px';c.el.style.setProperty('--sw',Math.round(c.s*0.16)+'px');}
+    c.w=c.line.getBoundingClientRect().width-80;}
+  return true;});
+
+function show(el,on){el.style.display=on?'block':'none';}
+
+window.render=function(t){
+  /* captions */
+  for(const c of CAPS){
+    const on=t>=c.tin&&t<c.tout+0.3&&t<END;show(c.el,on);if(!on)continue;
+    const p=eInOut(lin(t,c.r[0],Math.min(c.r[1],c.r[0]+0.75)));          // light-sweep reveal synced to speech
+    const pin=lin(t,c.tin,c.tin+0.45), pout=lin(t,c.tout,c.tout+0.3);
+    const edge=-6+p*112;
+    c.line.style.webkitMaskImage=`linear-gradient(90deg,#000 ${edge-10}%,rgba(0,0,0,0) ${edge+4}%)`;
+    c.flare.style.left=(edge-3)+'%';
+    c.flare.style.opacity=Math.max(0,Math.min(1,p*6,(1-p)*6));
+    const sc=(0.9+0.1*eBack(pin))*(1+0.04*pout);
+    c.el.style.top=(c.y-c.s*0.55)+'px';
+    c.el.style.marginLeft=(-c.w/2)+'px';
+    c.el.style.transform=`translateY(${(1-eOut(pin))*18-pout*14}px) scale(${sc})`;
+    c.el.style.opacity=(1-pout);
+    c.el.style.filter=pout>0?`blur(${pout*8}px)`:'none';
+  }
+  /* dividers */
+  for(const d of DIVS){
+    const on=t>=d.tin&&t<d.tout+0.3&&t<END;show(d.el,on);if(!on)continue;
+    const g=eOut(lin(t,d.tin,d.tin+0.6)),o=1-lin(t,d.tout,d.tout+0.3);
+    const len=240*g;
+    d.l.style.left=(522-len)+'px';d.l.style.width=len+'px';
+    d.r.style.left='558px';d.r.style.width=len+'px';
+    d.dm.style.transform=`rotate(${45+(1-g)*180}deg) scale(${eBack(lin(t,d.tin,d.tin+0.5))})`;
+    d.el.style.opacity=o;
+  }
+  /* icon badges */
+  for(const b of BADGES){
+    const on=t>=b.tin&&t<b.tout+0.3&&t<END;show(b.el,on);if(!on)continue;
+    const pin=lin(t,b.tin,b.tin+0.5),pout=lin(t,b.tout,b.tout+0.28);
+    let rot=(1-eOut(pin))*-25;
+    if(b.shake){const k=t-b.tin;rot+=Math.sin(k*38)*9*Math.exp(-k*3.2);}
+    const fl=Math.sin((t-b.tin)*2.4)*7;
+    b.el.style.transform=`translateY(${fl}px) rotate(${rot}deg) scale(${eBack(pin)*(1-pout*0.6)})`;
+    b.el.style.opacity=1-pout;
+    const sp=lin(t,b.tin+0.35,b.tin+1.0);b.sh.style.left=(-50+sp*170)+'%';b.sh.style.opacity=(sp>0&&sp<1)?1:0;
+  }
+  /* logo moment */
+  {const on=t>=LOGO.tin&&t<LOGO.tout+0.35;show(logo,on);
+   if(on){const pin=lin(t,LOGO.tin,LOGO.tin+0.6),pout=lin(t,LOGO.tout,LOGO.tout+0.35);
+     logo.style.transform=`scale(${eBack(pin)*(1+pout*0.25)}) rotate(${(1-eOut(pin))*-6}deg)`;logo.style.opacity=1-pout;
+     logo.style.filter=pout>0?`blur(${pout*10}px)`:'none';
+     const sp=lin(t,LOGO.tin+0.45,LOGO.tin+1.15);lsh.style.left=(-30+sp*140)+'%';}}
+  /* end card */
+  {const on=t>=END;show(end,on);
+   if(on){const k=t-END;
+     const a=eOut(lin(k,0,0.55));
+     ebg.style.filter=`blur(${4+a*22}px)`;ebg.style.transform=`scale(${1+a*0.06})`;
+     etint.style.opacity=0.0+a*0.9;eorn.style.display='none';
+     const lp=lin(k,0.3,0.95);elogo.style.opacity=lin(k,0.3,0.5);
+     elogo.style.transform=`translateY(${(1-eOut(lp))*40}px) scale(${0.55+0.45*eBack(lp)+0.015*Math.sin(k*2.2)})`;
+     const sp=lin(k,0.95,1.6);elsh.style.left=(-30+sp*140)+'%';
+     const g=eOut(lin(k,0.9,1.4));eL.style.left=(522-300*g)+'px';eL.style.width=300*g+'px';eR.style.left='558px';eR.style.width=300*g+'px';
+     eD.style.transform=`rotate(45deg) scale(${eBack(lin(k,0.9,1.3))})`;ediv.style.opacity=lin(k,0.85,1.0);
+     for(const [e,st] of [[e1,1.05],[e2,1.35]]){const q=lin(k,st,st+0.5);e.style.opacity=q;
+       e.style.transform=`translateY(${(1-eOut(q))*30}px)`;e.style.webkitMaskImage=`linear-gradient(90deg,#000 ${-6+eInOut(q)*112-10}%,rgba(0,0,0,0) ${-6+eInOut(q)*112+4}%)`;}
+     for(const s of SPK){const ph=((k-0.6-s[2])*1.1)%1;const v=k>0.6+s[2]?Math.sin(Math.PI*cl(ph)):0;
+       s.el.style.opacity=v;s.el.style.transform=`scale(${0.3+0.9*v}) rotate(${k*60}deg)`;}
+   }}
+};
+</script></body></html>
