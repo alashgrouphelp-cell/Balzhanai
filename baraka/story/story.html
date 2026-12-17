@@ -22,13 +22,13 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
   background:linear-gradient(180deg,#FFF5CF 0%,#F6CF62 45%,#D99A27 70%,#FBE08F 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 6px 14px rgba(8,12,40,.5))}
 .dash{position:absolute;width:12px;border-radius:6px;background:linear-gradient(#fff,#9FB6FF)}
-#glow{position:absolute;left:545px;top:1400px;width:1000px;height:1000px;margin:-500px;border-radius:50%;
+#glow{position:absolute;left:545px;top:1280px;width:1000px;height:1000px;margin:-500px;border-radius:50%;
   background:radial-gradient(circle,rgba(255,236,180,.85) 0%,rgba(255,210,120,.45) 22%,rgba(120,150,255,.18) 45%,rgba(120,150,255,0) 66%)}
-#rays{position:absolute;left:545px;top:1400px;width:1400px;height:1400px;margin:-700px;opacity:.16;
+#rays{position:absolute;left:545px;top:1280px;width:1400px;height:1400px;margin:-700px;opacity:.16;
   background:repeating-conic-gradient(from 0deg,#fff 0deg 4deg,transparent 4deg 15deg);
   -webkit-mask:radial-gradient(circle,#000 0%,transparent 62%);mask:radial-gradient(circle,#000 0%,transparent 62%)}
-#shadow{position:absolute;left:560px;top:1725px;width:460px;height:70px;margin-left:-260px;border-radius:50%;background:radial-gradient(ellipse,rgba(6,10,35,.6),rgba(6,10,35,0) 70%)}
-#pack{position:absolute;left:545px;top:1405px;height:670px;transform:translate(-50%,-50%) rotate(-5deg);
+#shadow{position:absolute;left:565px;top:1710px;width:560px;height:70px;margin-left:-260px;border-radius:50%;background:radial-gradient(ellipse,rgba(6,10,35,.6),rgba(6,10,35,0) 70%)}
+#pack{position:absolute;left:545px;top:1290px;height:880px;transform:translate(-50%,-50%) rotate(-5deg);
   filter:drop-shadow(0 26px 30px rgba(6,10,35,.55)) drop-shadow(0 0 22px rgba(255,220,140,.35))}
 .spk{position:absolute;width:var(--z);height:var(--z);margin:calc(var(--z)/-2)}
 .spk::before,.spk::after{content:"";position:absolute;left:50%;top:50%;background:#fff;border-radius:4px;box-shadow:0 0 14px #fff,0 0 30px #FFE6A0}
@@ -55,11 +55,10 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
  <div id="q"><span class="a">Готовы открыть<br>для себя</span><span class="b">настоящий<br>вкус?</span></div>
  <div id="rays"></div><div id="glow"></div><div id="shadow"></div>
  <img id="pack" src="assets/pack.png">
- <div class="spk" style="--z:70px;left:190px;top:1180px"></div>
- <div class="spk" style="--z:46px;left:905px;top:1130px"></div>
+ <div class="spk" style="--z:70px;left:180px;top:960px"></div>
+ <div class="spk" style="--z:46px;left:915px;top:900px"></div>
  <div class="spk" style="--z:56px;left:935px;top:1560px"></div>
  <div class="spk" style="--z:34px;left:170px;top:1560px"></div>
- <div id="poll"><div class="opt"><i></i>дааа😍</div><div class="opt"><i></i>конечно 🔥</div></div>
 </div>
 <script>
 const bk=document.getElementById('bk');let r=7;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
