@@ -1,104 +1,165 @@
-"""Builds index.html: word timings estimated from syllables + voice peaks, snapped to pauses.
+"""Builds index.html from captions.txt, timed to the speaker's words.
 
-Run: python3 build.py   (needs numpy; reads script.txt and assets/peaks.npy)
+Word times come from Whisper large-v3 (assets/whisper.json: "full" pass for the
+start, "tail" pass for the ending, where the full pass loses its way). Each
+caption word is matched to a recognised word by sequence alignment.
+
+Run: python3 build.py
 """
+import difflib
+import html
 import json
-import numpy as np
 
-VOWELS = set("аәеиоөұүуыіэюяёaeiouy")
-SPOKEN = {"1,8": 6, "7,6": 6, "FIRST": 1, "CONCRETE": 2, "COMPANY": 3, "ГОСТ": 1, "WhatsApp-қа": 3}
-# Sentence ends snapped to pauses measured in the voice track (seconds).
-SENT_END = [6.15, 9.75, 16.15, 20.15, 24.0, 28.75, 35.2, 36.6]
-SPEECH_START = 0.12
-KEYWORDS = {"FIRST", "CONCRETE", "COMPANY", "жабын", "плиталары", "беріктігі", "сапасының",
-            "1,8", "7,6", "метрден", "метрге", "ГОСТ", "делдалсыз,", "тікелей", "зауыттан",
-            "WhatsApp-қа", "жүктемеге", "төтеп", "тиімді", "бағамен"}
 VIDEO_LEN = 37.34
-TOTAL = 40.6
+END_START = 37.25          # end card comes in after the last spoken word
+END_DUR = 3.6
+TAIL_FROM = 30.5           # use the "tail" pass from here on
+PAGE_LEAD = 0.08           # page shows this much before its first word
+MAX_HOLD = 1.2             # longest a page stays after its last word
+
+# ---- recognised words ----------------------------------------------------
+wh = json.load(open("assets/whisper.json", encoding="utf-8"))
+rec = [w for w in wh["full"] if w["start"] < TAIL_FROM] + [w for w in wh["tail"] if w["start"] >= TAIL_FROM]
 
 
-def syl(w):
-    s = SPOKEN.get(w.strip("!,."))
-    return s if s is not None else max(1, sum(c.lower() in VOWELS for c in w))
+def norm(s):
+    return "".join(c for c in s.lower() if c.isalnum())
 
 
-lines = [l.split() for l in open("script.txt", encoding="utf-8") if l.strip()]
-peaks = np.load("assets/peaks.npy")
-
-words = []
-start = SPEECH_START
-for si, toks in enumerate(lines):
-    end = SENT_END[si]
-    ws = []
+# ---- caption pages -------------------------------------------------------
+pages, cur = [], []
+for raw in open("captions.txt", encoding="utf-8"):
+    line = raw.strip()
+    if line.startswith("#"):
+        continue
+    if not line:
+        if cur:
+            pages.append(cur)
+            cur = []
+        continue
+    style, text = line.split(":", 1)
+    toks = text.split()
+    words = []
     for t in toks:
-        if t == "—":
-            ws[-1]["text"] += " —"
-            continue
-        ws.append({"text": t, "s": syl(t), "sent": si})
-    # linear by syllables inside a sentence (peak warping proved too noisy)
-    cp = np.array([start, end])
-    idx = np.linspace(0, 1, len(cp))
-    tot = sum(w["s"] for w in ws)
-    c = 0
-    for w in ws:
-        w["start"] = round(float(np.interp(c / tot, idx, cp)), 2)
-        c += w["s"]
-        w["end"] = round(float(np.interp(c / tot, idx, cp)), 2)
-    words += ws
-    start = end + 0.12
+        if t == "—" and words:
+            words[-1]["text"] += " —"
+        else:
+            words.append({"text": t})
+    cur.append({"style": style.strip(), "words": words})
+if cur:
+    pages.append(cur)
 
-# caption groups: grow until the group can be read (~1 s), break at punctuation
-# and sentence ends, cap at 4 words / 30 letters
-MIN_DUR, MAX_WORDS, MAX_CHARS = 1.0, 4, 30
-FORCE_BREAK_BEFORE = {"WhatsApp-қа"}
-groups, cur = [], []
-for i, w in enumerate(words):
-    if cur and (len(cur) == MAX_WORDS or sum(len(x["text"]) + 1 for x in cur) + len(w["text"]) > MAX_CHARS):
-        groups.append(cur)
-        cur = []
-    if cur and w["text"] in FORCE_BREAK_BEFORE:
-        groups.append(cur)
-        cur = []
-    cur.append(w)
-    last = i == len(words) - 1
-    sent_break = last or words[i + 1]["sent"] != w["sent"]
-    dur = w["end"] - cur[0]["start"]
-    if sent_break or (w["text"][-1] in ",.!—" and dur >= 0.7) or dur >= MIN_DUR:
-        groups.append(cur)
-        cur = []
-# a too-short sentence tail joins the group before it when it fits
-for gi in range(len(groups) - 1, 0, -1):
-    g, prev = groups[gi], groups[gi - 1]
-    if (g[-1]["end"] - g[0]["start"] < 0.6 and prev[-1]["sent"] == g[0]["sent"]
-            and len(prev) + len(g) <= MAX_WORDS + 1
-            and sum(len(x["text"]) + 1 for x in prev + g) <= MAX_CHARS + 4):
-        groups[gi - 1] = prev + g
-        del groups[gi]
+cap_words = [w for p in pages for ln in p for w in ln["words"]]
 
-json.dump(words, open("assets/words.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+# ---- align caption words to recognised words (Needleman-Wunsch) ----------
+n, m = len(cap_words), len(rec)
+GAP = 0.6
+score = [[0.0] * (m + 1) for _ in range(n + 1)]
+back = [[None] * (m + 1) for _ in range(n + 1)]
+for i in range(1, n + 1):
+    score[i][0] = i * GAP
+    back[i][0] = "up"
+for j in range(1, m + 1):
+    score[0][j] = j * GAP
+    back[0][j] = "left"
+for i in range(1, n + 1):
+    a = norm(cap_words[i - 1]["text"])
+    for j in range(1, m + 1):
+        b = norm(rec[j - 1]["text"])
+        sim = difflib.SequenceMatcher(None, a, b).ratio() if a and b else 0.0
+        if any(ch.isdigit() for ch in a) and any(ch.isdigit() for ch in b):
+            sim = max(sim, 0.8)
+        opts = [(score[i - 1][j - 1] + (1 - sim) * 1.4, "diag"),
+                (score[i - 1][j] + GAP, "up"),
+                (score[i][j - 1] + GAP, "left")]
+        score[i][j], back[i][j] = min(opts)
+i, j, match = n, m, {}
+while i > 0 or j > 0:
+    mv = back[i][j]
+    if mv == "diag":
+        match[i - 1] = j - 1
+        i, j = i - 1, j - 1
+    elif mv == "up":
+        i -= 1
+    else:
+        j -= 1
 
-cap_html, cap_js = [], []
-for gi, g in enumerate(groups):
-    gs = g[0]["start"] - 0.05
-    ge = groups[gi + 1][0]["start"] - 0.05 if gi + 1 < len(groups) else g[-1]["end"] + 0.25
-    ge = min(ge, g[-1]["end"] + 0.6)
-    spans = []
-    for w in g:
-        key = w["text"].strip("!,.") in {k.strip(",") for k in KEYWORDS}
-        txt = w["text"].upper().replace("WHATSAPP-ҚА", "WHATSAPP-ҚА")
-        spans.append(f'<span class="w{" k" if key else ""}">{txt}</span>')
-    cap_html.append(
-        f'      <div id="cap{gi}" class="clip cap" data-start="{gs:.2f}" data-duration="{ge - gs:.2f}" '
-        f'data-track-index="5"><div class="cap-in">{" ".join(spans)}</div></div>'
-    )
-    cap_js.append(
-        f'tl.fromTo("#cap{gi} .cap-in", {{opacity:0, scale:0.82, y:18}}, '
-        f'{{opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}}, {gs:.2f});'
-    )
+prev_j = -1
+for k, w in enumerate(cap_words):
+    if k in match:
+        j = match[k]
+        # recognised words skipped just before this match belong to it
+        # ("бірде 8" -> "1,8", "дәлді алсыз" -> "делдалсыз")
+        first = prev_j + 1 if (j - prev_j) in (2, 3) and k - 1 in match else j
+        w["start"] = rec[first]["start"]
+        w["end"] = rec[j]["end"]
+        prev_j = j
+# unmatched words: spread between their matched neighbours
+for k, w in enumerate(cap_words):
+    if "start" in w:
+        continue
+    prev = next((cap_words[x] for x in range(k - 1, -1, -1) if "start" in cap_words[x]), None)
+    nxt = next((cap_words[x] for x in range(k + 1, n) if "start" in cap_words[x]), None)
+    lo = prev["end"] if prev else 0.1
+    hi = nxt["start"] if nxt else lo + 0.4
+    if prev and hi - lo < 0.15:
+        # no gap left: the word was swallowed by the one before it
+        lo = round((prev["start"] + prev["end"]) / 2, 2)
+    run = [x for x in range(k, n) if "start" not in cap_words[x]]
+    run = run[: next((r for r, x in enumerate(run) if x != k + r), len(run))]
+    for r, x in enumerate(run):
+        cap_words[x]["start"] = round(lo + (hi - lo) * r / len(run), 2)
+        cap_words[x]["end"] = round(lo + (hi - lo) * (r + 1) / len(run), 2)
+# a word never starts before the one before it
+for k in range(1, n):
+    cap_words[k]["start"] = max(cap_words[k]["start"], cap_words[k - 1]["start"] + 0.05)
+cap_words[0]["start"] = max(cap_words[0]["start"], 0.15)
 
-html = open("template.html.tpl", encoding="utf-8").read()
-html = html.replace("<!--CAPTIONS-->", "\n".join(cap_html)).replace("//CAPTIONS_JS", "\n      ".join(cap_js))
-html = html.replace("__TOTAL__", str(TOTAL)).replace("__VIDEO_LEN__", str(VIDEO_LEN))
-open("index.html", "w", encoding="utf-8").write(html)
-for gi, g in enumerate(groups):
-    print(f"{g[0]['start']:6.2f}-{g[-1]['end']:6.2f}  " + " ".join(w["text"] for w in g))
+# ---- html -----------------------------------------------------------------
+
+
+def big_size(text):
+    letters = len(text)
+    return int(max(84, min(200 if letters <= 4 else 150, 880 / (0.82 * letters))))
+
+
+cap_html, cap_js, report = [], [], []
+wid = 0
+for pi, page in enumerate(pages):
+    first = page[0]["words"][0]["start"]
+    last = page[-1]["words"][-1]["end"]
+    nxt_first = pages[pi + 1][0]["words"][0]["start"] if pi + 1 < len(pages) else END_START + 0.05
+    ps = round(max(0.1, first - PAGE_LEAD), 2)
+    pe = round(min(nxt_first - PAGE_LEAD - 0.02, last + MAX_HOLD), 2)
+    lines_html = []
+    for ln in page:
+        spans = []
+        for wi, w in enumerate(ln["words"]):
+            txt = w["text"].upper() if ln["style"] == "big" else w["text"]
+            sep = "" if wi == len(ln["words"]) - 1 or w["text"].endswith("-") else " "
+            spans.append(f'<span id="w{wid}" class="w">{html.escape(txt)}</span>{sep}')
+            ease = '"back.out(2.4)"' if ln["style"] == "big" else '"power2.out"'
+            frm = "{opacity:0, scale:1.35}" if ln["style"] == "big" else "{opacity:0, y:12}"
+            to = "{opacity:1, scale:1" if ln["style"] == "big" else "{opacity:1, y:0"
+            cap_js.append(f'tl.fromTo("#w{wid}", {frm}, {to}, duration:{0.22 if ln["style"] == "big" else 0.16}, ease:{ease}}}, {w["start"]:.2f});')
+            wid += 1
+        style = ""
+        if ln["style"] == "big":
+            style = f' style="font-size:{big_size(" ".join(w["text"] for w in ln["words"]))}px"'
+        lines_html.append(f'<div class="ln {ln["style"]}"{style}>{"".join(spans)}</div>')
+    cap_html.append(f'      <div id="page{pi}" class="clip page" data-start="{ps}" data-duration="{round(pe - ps, 2)}" '
+                    f'data-track-index="5">{"".join(lines_html)}</div>')
+    cap_js.append(f'tl.to("#page{pi}", {{opacity:0, duration:0.12, ease:"power2.in"}}, {pe - 0.12:.2f});')
+    report.append(f"{ps:6.2f}-{pe:6.2f}  " + " / ".join(" ".join(f'{w["text"]}@{w["start"]:.2f}' for w in ln["words"]) for ln in page))
+
+tpl = open("template.html.tpl", encoding="utf-8").read()
+out = (tpl.replace("<!--CAPTIONS-->", "\n".join(cap_html))
+          .replace("//CAPTIONS_JS", "\n      ".join(cap_js))
+          .replace("__TOTAL__", f"{END_START + END_DUR:.2f}")
+          .replace("__VIDEO_LEN__", str(VIDEO_LEN))
+          .replace("__END_START__", str(END_START))
+          .replace("__END_DUR__", str(END_DUR)))
+open("index.html", "w", encoding="utf-8").write(out)
+json.dump(cap_words, open("assets/caption_words.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("\n".join(report))
+print("unmatched:", [w["text"] for k, w in enumerate(cap_words) if k not in match])

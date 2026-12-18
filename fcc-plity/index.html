@@ -5,12 +5,18 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
+      @font-face { font-family: "Bad Script"; src: url("assets/fonts/badscript-cyrillic-ext.woff2") format("woff2");
+        unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+      @font-face { font-family: "Bad Script"; src: url("assets/fonts/badscript-cyrillic.woff2") format("woff2");
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Bad Script"; src: url("assets/fonts/badscript-latin.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
       :root {
         --brand: #3c4d7d;
         --brand-deep: #23305a;
-        --accent: #ffd23f;
         --ink: #ffffff;
         --font: "Montserrat", sans-serif;
+        --script: "Bad Script", cursive;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
@@ -19,52 +25,23 @@
       #frame { position: absolute; inset: 0; transform-origin: 50% 30%; }
       #src { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-      /* top brand tag */
-      #tag { position: absolute; left: 0; right: 0; top: 300px; text-align: center; z-index: 6; }
-      #tag .pill {
-        display: inline-flex; align-items: center; gap: 16px;
-        background: var(--brand); color: var(--ink);
-        padding: 18px 34px; border-radius: 999px;
-        font-weight: 800; font-size: 30px; letter-spacing: 0.05em;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      }
-      #tag .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
-      #tag .city { font-weight: 600; opacity: 0.85; letter-spacing: 0.04em; }
-
-      /* captions */
-      .cap { position: absolute; left: 0; right: 0; top: 1030px; height: 220px; z-index: 10;
-             display: flex; align-items: flex-end; justify-content: center; }
-      .cap-in {
-        width: 740px; text-align: center; line-height: 1.08;
-        font-weight: 900; font-size: 68px; color: var(--ink);
-        letter-spacing: -0.01em;
-        text-shadow: 0 4px 0 rgba(0,0,0,0.55), 0 0 18px rgba(0,0,0,0.55), 0 0 3px #000;
-        -webkit-text-stroke: 2px rgba(0,0,0,0.6);
-        paint-order: stroke fill;
-      }
-      .cap-in .k { color: var(--accent); }
-
-      /* size card */
-      #sizecard { position: absolute; left: 0; right: 0; top: 470px; z-index: 7; text-align: center; }
-      #sizecard .panel {
-        display: inline-block; width: 800px; padding: 40px 30px 46px;
-        background: rgba(35, 48, 90, 0.92); border-radius: 36px;
-        border: 3px solid rgba(255,255,255,0.18);
-        box-shadow: 0 24px 60px rgba(0,0,0,0.45);
-        color: var(--ink);
-      }
-      #sizecard .label { font-weight: 700; font-size: 32px; letter-spacing: 0.05em; opacity: 0.85; }
-      #sizecard .big { font-weight: 900; font-size: 150px; line-height: 1.05; letter-spacing: -0.03em; margin-top: 8px; }
-      #sizecard .big .u { font-size: 80px; color: var(--accent); }
-      #sizecard .gost {
-        display: inline-block; margin-top: 18px; padding: 12px 30px; border-radius: 16px;
-        background: var(--accent); color: var(--brand-deep); font-weight: 900; font-size: 44px; letter-spacing: 0.08em;
-      }
+      /* captions: one page at a time, stacked lines in the upper third */
+      .page { position: absolute; left: 0; right: 0; top: 330px; z-index: 10;
+              display: flex; flex-direction: column; align-items: center; }
+      .ln { max-width: 860px; text-align: center; color: var(--ink); }
+      .ln.small { text-align: left; }
+      .ln .w { display: inline-block; }
+      .small { font-weight: 600; font-size: 46px; line-height: 1.22;
+               text-shadow: 0 2px 6px rgba(0,0,0,0.65), 0 0 2px rgba(0,0,0,0.6); }
+      .big { font-weight: 900; line-height: 1.0; letter-spacing: 0.005em; margin: 4px 0;
+             text-shadow: 0 6px 18px rgba(0,0,0,0.55), 0 2px 0 rgba(0,0,0,0.35); }
+      .script { font-family: var(--script); font-weight: 400; font-size: 66px; line-height: 1.05;
+                text-shadow: 0 3px 10px rgba(0,0,0,0.6); }
 
       /* end card */
       #endcard { position: absolute; inset: 0; z-index: 20; }
       #endcard .bg { position: absolute; inset: 0; background: linear-gradient(180deg, var(--brand) 0%, var(--brand-deep) 100%); }
-      #endcard .content { position: absolute; left: 0; right: 0; top: 540px; text-align: center; color: var(--ink); padding: 0 170px; }
+      #endcard .content { position: absolute; left: 0; right: 0; top: 470px; text-align: center; color: var(--ink); padding: 0 170px; }
       #endcard .brand { font-weight: 900; font-size: 80px; line-height: 1.0; letter-spacing: 0.01em; }
       #endcard .sub { margin-top: 22px; font-weight: 600; font-size: 30px; opacity: 0.85; letter-spacing: 0.04em; }
       #endcard .cta {
@@ -78,57 +55,27 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="40.6" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40.85" data-width="1080" data-height="1920">
       <div id="frame">
         <video id="src" class="clip" src="assets/source.mp4" data-start="0" data-duration="37.34"
                data-has-audio="true" data-track-index="0" playsinline></video>
       </div>
 
-      <div id="tag" class="clip" data-start="0.3" data-duration="5.8" data-track-index="2">
-        <div class="pill"><span class="dot"></span><span>FIRST CONCRETE COMPANY</span><span class="city">· ШЫМКЕНТ</span></div>
-      </div>
+      <div id="page0" class="clip page" data-start="0.1" data-duration="1.42" data-track-index="5"><div class="ln script"><span id="w0" class="w">Бүгін</span> <span id="w1" class="w">біз</span></div><div class="ln big" style="font-size:200px"><span id="w2" class="w">FCC</span></div><div class="ln script"><span id="w3" class="w">зауытының</span></div></div>
+      <div id="page1" class="clip page" data-start="1.54" data-duration="1.68" data-track-index="5"><div class="ln big" style="font-size:89px"><span id="w4" class="w">ТЕМІР-</span><span id="w5" class="w">БЕТОН</span></div><div class="ln big" style="font-size:84px"><span id="w6" class="w">ЖАБЫН</span> <span id="w7" class="w">ПЛИТАЛАРЫН</span></div></div>
+      <div id="page2" class="clip page" data-start="3.24" data-duration="2.76" data-track-index="5"><div class="ln small"><span id="w8" class="w">орналастырған</span> <span id="w9" class="w">тұрғын</span> <span id="w10" class="w">үй</span> <span id="w11" class="w">нысанындамыз.</span></div></div>
+      <div id="page3" class="clip page" data-start="6.02" data-duration="4.24" data-track-index="5"><div class="ln small"><span id="w12" class="w">Біздің</span> <span id="w13" class="w">плиталарымыз</span></div><div class="ln big" style="font-size:84px"><span id="w14" class="w">ЖЕКЕ</span> <span id="w15" class="w">ТҰРҒЫН</span> <span id="w16" class="w">ҮЙ</span></div><div class="ln small"><span id="w17" class="w">құрылысында</span> <span id="w18" class="w">да</span> <span id="w19" class="w">кеңінен</span> <span id="w20" class="w">қолданылады.</span></div></div>
+      <div id="page4" class="clip page" data-start="10.28" data-duration="2.96" data-track-index="5"><div class="ln small"><span id="w21" class="w">Өздеріңіз</span> <span id="w22" class="w">көріп</span> <span id="w23" class="w">тұрғандай,</span></div><div class="ln small"><span id="w24" class="w">біздің</span> <span id="w25" class="w">жабын</span> <span id="w26" class="w">плиталарымыздың</span> <span id="w27" class="w">үстінде</span></div></div>
+      <div id="page5" class="clip page" data-start="13.26" data-duration="2.56" data-track-index="5"><div class="ln small"><span id="w28" class="w">біршама</span></div><div class="ln big" style="font-size:200px"><span id="w29" class="w">АУЫР</span></div><div class="ln small"><span id="w30" class="w">құрылыс</span> <span id="w31" class="w">материалдары</span> <span id="w32" class="w">қойылған.</span></div></div>
+      <div id="page6" class="clip page" data-start="15.84" data-duration="4.08" data-track-index="5"><div class="ln small"><span id="w33" class="w">Соған</span> <span id="w34" class="w">қарамастан,</span> <span id="w35" class="w">плиталар</span></div><div class="ln big" style="font-size:119px"><span id="w36" class="w">ЖҮКТЕМЕНІ</span></div><div class="ln small"><span id="w37" class="w">көтеріп</span> <span id="w38" class="w">тұр,</span> <span id="w39" class="w">өз</span> <span id="w40" class="w">қалпын</span> <span id="w41" class="w">сақтап</span> <span id="w42" class="w">тұр.</span></div></div>
+      <div id="page7" class="clip page" data-start="19.94" data-duration="3.78" data-track-index="5"><div class="ln small"><span id="w43" class="w">Бұл —</span> <span id="w44" class="w">өнімдеріміздің</span> <span id="w45" class="w">жоғары</span></div><div class="ln big" style="font-size:119px"><span id="w46" class="w">БЕРІКТІГІ</span></div><div class="ln small"><span id="w47" class="w">мен</span> <span id="w48" class="w">сапасының</span> <span id="w49" class="w">айқын</span> <span id="w50" class="w">көрінісі.</span></div></div>
+      <div id="page8" class="clip page" data-start="23.74" data-duration="4.72" data-track-index="5"><div class="ln small"><span id="w51" class="w">Зауытта</span> <span id="w52" class="w">ұзындығы</span></div><div class="ln big" style="font-size:97px"><span id="w53" class="w">1,8</span> <span id="w54" class="w">МЕТРДЕН</span></div><div class="ln big" style="font-size:107px"><span id="w55" class="w">7,6</span> <span id="w56" class="w">МЕТРГЕ</span></div><div class="ln small"><span id="w57" class="w">дейінгі</span> <span id="w58" class="w">жабын</span> <span id="w59" class="w">плиталары</span></div></div>
+      <div id="page9" class="clip page" data-start="28.48" data-duration="2.08" data-track-index="5"><div class="ln big" style="font-size:200px"><span id="w60" class="w">ГОСТ</span></div><div class="ln small"><span id="w61" class="w">стандартына</span> <span id="w62" class="w">сәйкес</span> <span id="w63" class="w">өндіріледі.</span></div></div>
+      <div id="page10" class="clip page" data-start="30.58" data-duration="1.74" data-track-index="5"><div class="ln small"><span id="w64" class="w">Егер</span> <span id="w65" class="w">сіз</span> <span id="w66" class="w">де</span> <span id="w67" class="w">үй</span> <span id="w68" class="w">салып</span> <span id="w69" class="w">жатсаңыз,</span></div></div>
+      <div id="page11" class="clip page" data-start="32.34" data-duration="2.72" data-track-index="5"><div class="ln small"><span id="w70" class="w">ешқандай</span></div><div class="ln big" style="font-size:119px"><span id="w71" class="w">ДЕЛДАЛСЫЗ</span></div><div class="ln big" style="font-size:84px"><span id="w72" class="w">ТІКЕЛЕЙ</span> <span id="w73" class="w">ЗАУЫТТАН</span></div><div class="ln small"><span id="w74" class="w">сатып</span> <span id="w75" class="w">алыңыз.</span></div></div>
+      <div id="page12" class="clip page" data-start="35.08" data-duration="2.12" data-track-index="5"><div class="ln small"><span id="w76" class="w">Бағасын</span> <span id="w77" class="w">білу</span> <span id="w78" class="w">үшін</span> <span id="w79" class="w">бізге</span></div><div class="ln big" style="font-size:89px"><span id="w80" class="w">WHATSAPP-ТАН</span></div><div class="ln small"><span id="w81" class="w">жазыңыз!</span></div></div>
 
-      <div id="sizecard" class="clip" data-start="24.1" data-duration="4.9" data-track-index="3">
-        <div class="panel">
-          <div class="label">ЖАБЫН ПЛИТАЛАРЫНЫҢ ҰЗЫНДЫҒЫ</div>
-          <div class="big">1,8 – 7,6<span class="u"> м</span></div>
-          <div class="gost">ГОСТ</div>
-        </div>
-      </div>
-
-      <div id="cap0" class="clip cap" data-start="0.07" data-duration="0.95" data-track-index="5"><div class="cap-in"><span class="w">БҮГІН</span> <span class="w">БІЗ</span> <span class="w k">FIRST</span> <span class="w k">CONCRETE</span></div></div>
-      <div id="cap1" class="clip cap" data-start="1.02" data-duration="1.27" data-track-index="5"><div class="cap-in"><span class="w k">COMPANY</span> <span class="w">ЗАУЫТЫНЫҢ</span></div></div>
-      <div id="cap2" class="clip cap" data-start="2.29" data-duration="1.59" data-track-index="5"><div class="cap-in"><span class="w k">ЖАБЫН</span> <span class="w k">ПЛИТАЛАРЫ</span> <span class="w">ОРНАТЫЛҒАН</span></div></div>
-      <div id="cap3" class="clip cap" data-start="3.88" data-duration="1.43" data-track-index="5"><div class="cap-in"><span class="w">ЖЕКЕ</span> <span class="w">ТҰРҒЫН</span> <span class="w">ҮЙДІҢ</span> <span class="w">ҚҰРЫЛЫС</span></div></div>
-      <div id="cap4" class="clip cap" data-start="5.31" data-duration="0.91" data-track-index="5"><div class="cap-in"><span class="w">НЫСАНЫНДАМЫЗ!</span></div></div>
-      <div id="cap5" class="clip cap" data-start="6.22" data-duration="1.20" data-track-index="5"><div class="cap-in"><span class="w">БІЗДІҢ</span> <span class="w">ПЛИТАЛАРЫМЫЗ</span> <span class="w">ЖЕКЕ</span></div></div>
-      <div id="cap6" class="clip cap" data-start="7.42" data-duration="1.08" data-track-index="5"><div class="cap-in"><span class="w">ТҰРҒЫН</span> <span class="w">ҮЙ</span> <span class="w">ҚҰРЫЛЫСЫНДА</span></div></div>
-      <div id="cap7" class="clip cap" data-start="8.50" data-duration="1.32" data-track-index="5"><div class="cap-in"><span class="w">ДА</span> <span class="w">КЕҢІНЕН</span> <span class="w">ҚОЛДАНЫЛАДЫ.</span></div></div>
-      <div id="cap8" class="clip cap" data-start="9.82" data-duration="1.41" data-track-index="5"><div class="cap-in"><span class="w">ӨЗДЕРІҢІЗ</span> <span class="w">КӨРІП</span> <span class="w">ТҰРҒАНДАЙ,</span></div></div>
-      <div id="cap9" class="clip cap" data-start="11.23" data-duration="1.57" data-track-index="5"><div class="cap-in"><span class="w">БІЗДІҢ</span> <span class="w k">ЖАБЫН</span> <span class="w">ПЛИТАЛАРЫМЫЗДЫҢ</span></div></div>
-      <div id="cap10" class="clip cap" data-start="12.80" data-duration="1.42" data-track-index="5"><div class="cap-in"><span class="w">ҮСТІНЕ</span> <span class="w">БІРШАМА</span> <span class="w">АУЫР</span></div></div>
-      <div id="cap11" class="clip cap" data-start="14.22" data-duration="2.00" data-track-index="5"><div class="cap-in"><span class="w">ҚҰРЫЛЫС</span> <span class="w">МАТЕРИАЛДАРЫ</span> <span class="w">ҚОЙЫЛҒАН.</span></div></div>
-      <div id="cap12" class="clip cap" data-start="16.22" data-duration="1.01" data-track-index="5"><div class="cap-in"><span class="w">СОҒАН</span> <span class="w">ҚАРАМАСТАН,</span></div></div>
-      <div id="cap13" class="clip cap" data-start="17.23" data-duration="1.18" data-track-index="5"><div class="cap-in"><span class="w">ПЛИТАЛАР</span> <span class="w k">ЖҮКТЕМЕГЕ</span></div></div>
-      <div id="cap14" class="clip cap" data-start="18.41" data-duration="1.18" data-track-index="5"><div class="cap-in"><span class="w k">ТӨТЕП</span> <span class="w">БЕРІП,</span> <span class="w">ӨЗ</span> <span class="w">ҚАЛПЫН</span></div></div>
-      <div id="cap15" class="clip cap" data-start="19.59" data-duration="0.63" data-track-index="5"><div class="cap-in"><span class="w">САҚТАП</span> <span class="w">ТҰР.</span></div></div>
-      <div id="cap16" class="clip cap" data-start="20.22" data-duration="1.04" data-track-index="5"><div class="cap-in"><span class="w">БҰЛ —</span> <span class="w">ӨНІМДЕРІМІЗДІҢ</span></div></div>
-      <div id="cap17" class="clip cap" data-start="21.26" data-duration="1.05" data-track-index="5"><div class="cap-in"><span class="w">ЖОҒАРЫ</span> <span class="w k">БЕРІКТІГІ</span></div></div>
-      <div id="cap18" class="clip cap" data-start="22.31" data-duration="1.04" data-track-index="5"><div class="cap-in"><span class="w">МЕН</span> <span class="w k">САПАСЫНЫҢ</span> <span class="w">АЙҚЫН</span></div></div>
-      <div id="cap19" class="clip cap" data-start="23.35" data-duration="0.72" data-track-index="5"><div class="cap-in"><span class="w">КӨРІНІСІ!</span></div></div>
-      <div id="cap20" class="clip cap" data-start="24.07" data-duration="1.44" data-track-index="5"><div class="cap-in"><span class="w">ЗАУЫТТА</span> <span class="w">ҰЗЫНДЫҒЫ</span> <span class="w k">1,8</span></div></div>
-      <div id="cap21" class="clip cap" data-start="25.51" data-duration="1.03" data-track-index="5"><div class="cap-in"><span class="w k">МЕТРДЕН</span> <span class="w k">7,6</span> <span class="w k">МЕТРГЕ</span></div></div>
-      <div id="cap22" class="clip cap" data-start="26.54" data-duration="1.03" data-track-index="5"><div class="cap-in"><span class="w">ДЕЙІНГІ</span> <span class="w k">ЖАБЫН</span> <span class="w k">ПЛИТАЛАРЫ</span> <span class="w k">ГОСТ</span></div></div>
-      <div id="cap23" class="clip cap" data-start="27.57" data-duration="1.25" data-track-index="5"><div class="cap-in"><span class="w">СТАНДАРТЫНА</span> <span class="w">СӘЙКЕС</span> <span class="w">ӨНДІРІЛЕДІ.</span></div></div>
-      <div id="cap24" class="clip cap" data-start="28.82" data-duration="0.75" data-track-index="5"><div class="cap-in"><span class="w">СІЗ</span> <span class="w">ДЕ</span> <span class="w">ҮЙ</span> <span class="w">САЛЫП</span></div></div>
-      <div id="cap25" class="clip cap" data-start="29.57" data-duration="1.21" data-track-index="5"><div class="cap-in"><span class="w">ЖАТСАҢЫЗ</span> <span class="w">САПАЛЫ</span> <span class="w">ӘРІ</span></div></div>
-      <div id="cap26" class="clip cap" data-start="30.78" data-duration="1.21" data-track-index="5"><div class="cap-in"><span class="w">БЕРІК</span> <span class="w k">ЖАБЫН</span> <span class="w">ПЛИТАЛАРЫН</span></div></div>
-      <div id="cap27" class="clip cap" data-start="31.99" data-duration="1.50" data-track-index="5"><div class="cap-in"><span class="w k">ДЕЛДАЛСЫЗ,</span> <span class="w k">ТІКЕЛЕЙ</span> <span class="w k">ЗАУЫТТАН</span></div></div>
-      <div id="cap28" class="clip cap" data-start="33.49" data-duration="1.78" data-track-index="5"><div class="cap-in"><span class="w k">ТИІМДІ</span> <span class="w k">БАҒАМЕН</span> <span class="w">САТЫП</span> <span class="w">АЛЫҢЫЗ!</span></div></div>
-      <div id="cap29" class="clip cap" data-start="35.27" data-duration="0.69" data-track-index="5"><div class="cap-in"><span class="w">БАҒАСЫН</span> <span class="w">БІЛУ</span> <span class="w">ҮШІН</span></div></div>
-      <div id="cap30" class="clip cap" data-start="35.96" data-duration="0.89" data-track-index="5"><div class="cap-in"><span class="w k">WHATSAPP-ҚА</span> <span class="w">ЖАЗЫҢЫЗ!</span></div></div>
-
-      <div id="endcard" class="clip" data-start="36.75" data-duration="3.85" data-track-index="8">
+      <div id="endcard" class="clip" data-start="37.25" data-duration="3.6" data-track-index="8">
         <div class="bg"></div>
         <div class="content">
           <div class="brand">FIRST<br />CONCRETE<br />COMPANY</div>
@@ -153,56 +100,112 @@
       tl.fromTo("#frame", { scale: 1.0 }, { scale: 1.07, duration: 6.3, ease: "none" }, 0);
       tl.set("#frame", { scale: 1.0 }, 6.3);
 
-      // brand tag
-      tl.fromTo("#tag .pill", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
-      tl.to("#tag .pill", { opacity: 0, y: -30, duration: 0.3, ease: "power2.in" }, 5.75);
-
-      // size card
-      tl.fromTo("#sizecard .panel", { opacity: 0, scale: 0.85, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 24.1);
-      tl.fromTo("#sizecard .gost", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 25.9);
-      tl.to("#sizecard .panel", { opacity: 0, scale: 0.95, duration: 0.25, ease: "power2.in" }, 28.75);
-
-      // captions
-      tl.fromTo("#cap0 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 0.07);
-      tl.fromTo("#cap1 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 1.02);
-      tl.fromTo("#cap2 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 2.29);
-      tl.fromTo("#cap3 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 3.88);
-      tl.fromTo("#cap4 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 5.31);
-      tl.fromTo("#cap5 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 6.22);
-      tl.fromTo("#cap6 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 7.42);
-      tl.fromTo("#cap7 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 8.50);
-      tl.fromTo("#cap8 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 9.82);
-      tl.fromTo("#cap9 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 11.23);
-      tl.fromTo("#cap10 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 12.80);
-      tl.fromTo("#cap11 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 14.22);
-      tl.fromTo("#cap12 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 16.22);
-      tl.fromTo("#cap13 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 17.23);
-      tl.fromTo("#cap14 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 18.41);
-      tl.fromTo("#cap15 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 19.59);
-      tl.fromTo("#cap16 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 20.22);
-      tl.fromTo("#cap17 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 21.26);
-      tl.fromTo("#cap18 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 22.31);
-      tl.fromTo("#cap19 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 23.35);
-      tl.fromTo("#cap20 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 24.07);
-      tl.fromTo("#cap21 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 25.51);
-      tl.fromTo("#cap22 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 26.54);
-      tl.fromTo("#cap23 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 27.57);
-      tl.fromTo("#cap24 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 28.82);
-      tl.fromTo("#cap25 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 29.57);
-      tl.fromTo("#cap26 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 30.78);
-      tl.fromTo("#cap27 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 31.99);
-      tl.fromTo("#cap28 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 33.49);
-      tl.fromTo("#cap29 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 35.27);
-      tl.fromTo("#cap30 .cap-in", {opacity:0, scale:0.82, y:18}, {opacity:1, scale:1, y:0, duration:0.16, ease:"back.out(2.2)"}, 35.96);
+      // captions: every word appears when it is spoken
+      tl.fromTo("#w0", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 0.15);
+      tl.fromTo("#w1", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 0.30);
+      tl.fromTo("#w2", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 0.54);
+      tl.fromTo("#w3", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 0.76);
+      tl.to("#page0", {opacity:0, duration:0.12, ease:"power2.in"}, 1.40);
+      tl.fromTo("#w4", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 1.62);
+      tl.fromTo("#w5", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 1.92);
+      tl.fromTo("#w6", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 2.34);
+      tl.fromTo("#w7", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 2.82);
+      tl.to("#page1", {opacity:0, duration:0.12, ease:"power2.in"}, 3.10);
+      tl.fromTo("#w8", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 3.32);
+      tl.fromTo("#w9", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 4.18);
+      tl.fromTo("#w10", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 4.62);
+      tl.fromTo("#w11", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 5.06);
+      tl.to("#page2", {opacity:0, duration:0.12, ease:"power2.in"}, 5.88);
+      tl.fromTo("#w12", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 6.10);
+      tl.fromTo("#w13", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 6.70);
+      tl.fromTo("#w14", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 7.34);
+      tl.fromTo("#w15", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 7.58);
+      tl.fromTo("#w16", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 8.04);
+      tl.fromTo("#w17", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 8.20);
+      tl.fromTo("#w18", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 8.88);
+      tl.fromTo("#w19", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 9.04);
+      tl.fromTo("#w20", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 9.56);
+      tl.to("#page3", {opacity:0, duration:0.12, ease:"power2.in"}, 10.14);
+      tl.fromTo("#w21", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 10.36);
+      tl.fromTo("#w22", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 10.88);
+      tl.fromTo("#w23", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 11.18);
+      tl.fromTo("#w24", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 11.54);
+      tl.fromTo("#w25", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 11.84);
+      tl.fromTo("#w26", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 12.12);
+      tl.fromTo("#w27", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 12.92);
+      tl.to("#page4", {opacity:0, duration:0.12, ease:"power2.in"}, 13.12);
+      tl.fromTo("#w28", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 13.34);
+      tl.fromTo("#w29", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 13.80);
+      tl.fromTo("#w30", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 14.42);
+      tl.fromTo("#w31", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 14.82);
+      tl.fromTo("#w32", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 15.46);
+      tl.to("#page5", {opacity:0, duration:0.12, ease:"power2.in"}, 15.70);
+      tl.fromTo("#w33", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 15.92);
+      tl.fromTo("#w34", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 16.50);
+      tl.fromTo("#w35", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 16.94);
+      tl.fromTo("#w36", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 17.48);
+      tl.fromTo("#w37", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 17.86);
+      tl.fromTo("#w38", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 18.44);
+      tl.fromTo("#w39", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 18.60);
+      tl.fromTo("#w40", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 19.08);
+      tl.fromTo("#w41", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 19.40);
+      tl.fromTo("#w42", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 19.82);
+      tl.to("#page6", {opacity:0, duration:0.12, ease:"power2.in"}, 19.80);
+      tl.fromTo("#w43", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 20.02);
+      tl.fromTo("#w44", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 20.46);
+      tl.fromTo("#w45", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 21.10);
+      tl.fromTo("#w46", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 21.44);
+      tl.fromTo("#w47", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 21.74);
+      tl.fromTo("#w48", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 22.04);
+      tl.fromTo("#w49", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 22.64);
+      tl.fromTo("#w50", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 23.16);
+      tl.to("#page7", {opacity:0, duration:0.12, ease:"power2.in"}, 23.60);
+      tl.fromTo("#w51", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 23.82);
+      tl.fromTo("#w52", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 24.48);
+      tl.fromTo("#w53", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 25.00);
+      tl.fromTo("#w54", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 25.52);
+      tl.fromTo("#w55", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 26.10);
+      tl.fromTo("#w56", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 26.76);
+      tl.fromTo("#w57", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 27.26);
+      tl.fromTo("#w58", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 27.60);
+      tl.fromTo("#w59", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 28.04);
+      tl.to("#page8", {opacity:0, duration:0.12, ease:"power2.in"}, 28.34);
+      tl.fromTo("#w60", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 28.56);
+      tl.fromTo("#w61", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 28.98);
+      tl.fromTo("#w62", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 29.50);
+      tl.fromTo("#w63", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 29.90);
+      tl.to("#page9", {opacity:0, duration:0.12, ease:"power2.in"}, 30.44);
+      tl.fromTo("#w64", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 30.66);
+      tl.fromTo("#w65", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 31.30);
+      tl.fromTo("#w66", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 31.47);
+      tl.fromTo("#w67", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 31.64);
+      tl.fromTo("#w68", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 31.82);
+      tl.fromTo("#w69", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 32.02);
+      tl.to("#page10", {opacity:0, duration:0.12, ease:"power2.in"}, 32.20);
+      tl.fromTo("#w70", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 32.42);
+      tl.fromTo("#w71", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 32.98);
+      tl.fromTo("#w72", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 33.50);
+      tl.fromTo("#w73", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 33.92);
+      tl.fromTo("#w74", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 34.36);
+      tl.fromTo("#w75", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 34.84);
+      tl.to("#page11", {opacity:0, duration:0.12, ease:"power2.in"}, 34.94);
+      tl.fromTo("#w76", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 35.16);
+      tl.fromTo("#w77", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 35.62);
+      tl.fromTo("#w78", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 35.78);
+      tl.fromTo("#w79", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 35.88);
+      tl.fromTo("#w80", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 36.08);
+      tl.fromTo("#w81", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 36.58);
+      tl.to("#page12", {opacity:0, duration:0.12, ease:"power2.in"}, 37.08);
 
       // end card
-      tl.fromTo("#endcard .bg", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 36.75);
-      tl.fromTo("#endcard .brand", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 36.95);
-      tl.fromTo("#endcard .sub", { opacity: 0 }, { opacity: 0.85, duration: 0.4 }, 37.2);
-      tl.fromTo("#endcard .cta", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 37.4);
-      tl.fromTo("#endcard .ctanote", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, 37.7);
-      tl.fromTo("#endcard .meta", { opacity: 0 }, { opacity: 0.9, duration: 0.4 }, 37.9);
-      tl.to("#endcard .cta", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, 38.6);
+      const E = 37.25;
+      tl.fromTo("#endcard .bg", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, E);
+      tl.fromTo("#endcard .brand", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, E + 0.2);
+      tl.fromTo("#endcard .sub", { opacity: 0 }, { opacity: 0.85, duration: 0.4 }, E + 0.45);
+      tl.fromTo("#endcard .cta", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, E + 0.65);
+      tl.fromTo("#endcard .ctanote", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, E + 0.95);
+      tl.fromTo("#endcard .meta", { opacity: 0 }, { opacity: 0.9, duration: 0.4 }, E + 1.15);
+      tl.to("#endcard .cta", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, E + 1.85);
 
       window.__timelines["main"] = tl;
     </script>

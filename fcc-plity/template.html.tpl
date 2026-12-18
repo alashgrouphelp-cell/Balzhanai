@@ -5,12 +5,18 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
+      @font-face { font-family: "Bad Script"; src: url("assets/fonts/badscript-cyrillic-ext.woff2") format("woff2");
+        unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+      @font-face { font-family: "Bad Script"; src: url("assets/fonts/badscript-cyrillic.woff2") format("woff2");
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Bad Script"; src: url("assets/fonts/badscript-latin.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
       :root {
         --brand: #3c4d7d;
         --brand-deep: #23305a;
-        --accent: #ffd23f;
         --ink: #ffffff;
         --font: "Montserrat", sans-serif;
+        --script: "Bad Script", cursive;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
@@ -19,52 +25,23 @@
       #frame { position: absolute; inset: 0; transform-origin: 50% 30%; }
       #src { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-      /* top brand tag */
-      #tag { position: absolute; left: 0; right: 0; top: 300px; text-align: center; z-index: 6; }
-      #tag .pill {
-        display: inline-flex; align-items: center; gap: 16px;
-        background: var(--brand); color: var(--ink);
-        padding: 18px 34px; border-radius: 999px;
-        font-weight: 800; font-size: 30px; letter-spacing: 0.05em;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      }
-      #tag .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
-      #tag .city { font-weight: 600; opacity: 0.85; letter-spacing: 0.04em; }
-
-      /* captions */
-      .cap { position: absolute; left: 0; right: 0; top: 1030px; height: 220px; z-index: 10;
-             display: flex; align-items: flex-end; justify-content: center; }
-      .cap-in {
-        width: 740px; text-align: center; line-height: 1.08;
-        font-weight: 900; font-size: 68px; color: var(--ink);
-        letter-spacing: -0.01em;
-        text-shadow: 0 4px 0 rgba(0,0,0,0.55), 0 0 18px rgba(0,0,0,0.55), 0 0 3px #000;
-        -webkit-text-stroke: 2px rgba(0,0,0,0.6);
-        paint-order: stroke fill;
-      }
-      .cap-in .k { color: var(--accent); }
-
-      /* size card */
-      #sizecard { position: absolute; left: 0; right: 0; top: 470px; z-index: 7; text-align: center; }
-      #sizecard .panel {
-        display: inline-block; width: 800px; padding: 40px 30px 46px;
-        background: rgba(35, 48, 90, 0.92); border-radius: 36px;
-        border: 3px solid rgba(255,255,255,0.18);
-        box-shadow: 0 24px 60px rgba(0,0,0,0.45);
-        color: var(--ink);
-      }
-      #sizecard .label { font-weight: 700; font-size: 32px; letter-spacing: 0.05em; opacity: 0.85; }
-      #sizecard .big { font-weight: 900; font-size: 150px; line-height: 1.05; letter-spacing: -0.03em; margin-top: 8px; }
-      #sizecard .big .u { font-size: 80px; color: var(--accent); }
-      #sizecard .gost {
-        display: inline-block; margin-top: 18px; padding: 12px 30px; border-radius: 16px;
-        background: var(--accent); color: var(--brand-deep); font-weight: 900; font-size: 44px; letter-spacing: 0.08em;
-      }
+      /* captions: one page at a time, stacked lines in the upper third */
+      .page { position: absolute; left: 0; right: 0; top: 330px; z-index: 10;
+              display: flex; flex-direction: column; align-items: center; }
+      .ln { max-width: 860px; text-align: center; color: var(--ink); }
+      .ln.small { text-align: left; }
+      .ln .w { display: inline-block; }
+      .small { font-weight: 600; font-size: 46px; line-height: 1.22;
+               text-shadow: 0 2px 6px rgba(0,0,0,0.65), 0 0 2px rgba(0,0,0,0.6); }
+      .big { font-weight: 900; line-height: 1.0; letter-spacing: 0.005em; margin: 4px 0;
+             text-shadow: 0 6px 18px rgba(0,0,0,0.55), 0 2px 0 rgba(0,0,0,0.35); }
+      .script { font-family: var(--script); font-weight: 400; font-size: 66px; line-height: 1.05;
+                text-shadow: 0 3px 10px rgba(0,0,0,0.6); }
 
       /* end card */
       #endcard { position: absolute; inset: 0; z-index: 20; }
       #endcard .bg { position: absolute; inset: 0; background: linear-gradient(180deg, var(--brand) 0%, var(--brand-deep) 100%); }
-      #endcard .content { position: absolute; left: 0; right: 0; top: 540px; text-align: center; color: var(--ink); padding: 0 170px; }
+      #endcard .content { position: absolute; left: 0; right: 0; top: 470px; text-align: center; color: var(--ink); padding: 0 170px; }
       #endcard .brand { font-weight: 900; font-size: 80px; line-height: 1.0; letter-spacing: 0.01em; }
       #endcard .sub { margin-top: 22px; font-weight: 600; font-size: 30px; opacity: 0.85; letter-spacing: 0.04em; }
       #endcard .cta {
@@ -84,21 +61,9 @@
                data-has-audio="true" data-track-index="0" playsinline></video>
       </div>
 
-      <div id="tag" class="clip" data-start="0.3" data-duration="5.8" data-track-index="2">
-        <div class="pill"><span class="dot"></span><span>FIRST CONCRETE COMPANY</span><span class="city">· ШЫМКЕНТ</span></div>
-      </div>
-
-      <div id="sizecard" class="clip" data-start="24.1" data-duration="4.9" data-track-index="3">
-        <div class="panel">
-          <div class="label">ЖАБЫН ПЛИТАЛАРЫНЫҢ ҰЗЫНДЫҒЫ</div>
-          <div class="big">1,8 – 7,6<span class="u"> м</span></div>
-          <div class="gost">ГОСТ</div>
-        </div>
-      </div>
-
 <!--CAPTIONS-->
 
-      <div id="endcard" class="clip" data-start="36.75" data-duration="3.85" data-track-index="8">
+      <div id="endcard" class="clip" data-start="__END_START__" data-duration="__END_DUR__" data-track-index="8">
         <div class="bg"></div>
         <div class="content">
           <div class="brand">FIRST<br />CONCRETE<br />COMPANY</div>
@@ -123,26 +88,18 @@
       tl.fromTo("#frame", { scale: 1.0 }, { scale: 1.07, duration: 6.3, ease: "none" }, 0);
       tl.set("#frame", { scale: 1.0 }, 6.3);
 
-      // brand tag
-      tl.fromTo("#tag .pill", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
-      tl.to("#tag .pill", { opacity: 0, y: -30, duration: 0.3, ease: "power2.in" }, 5.75);
-
-      // size card
-      tl.fromTo("#sizecard .panel", { opacity: 0, scale: 0.85, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 24.1);
-      tl.fromTo("#sizecard .gost", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 25.9);
-      tl.to("#sizecard .panel", { opacity: 0, scale: 0.95, duration: 0.25, ease: "power2.in" }, 28.75);
-
-      // captions
+      // captions: every word appears when it is spoken
       //CAPTIONS_JS
 
       // end card
-      tl.fromTo("#endcard .bg", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 36.75);
-      tl.fromTo("#endcard .brand", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 36.95);
-      tl.fromTo("#endcard .sub", { opacity: 0 }, { opacity: 0.85, duration: 0.4 }, 37.2);
-      tl.fromTo("#endcard .cta", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 37.4);
-      tl.fromTo("#endcard .ctanote", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, 37.7);
-      tl.fromTo("#endcard .meta", { opacity: 0 }, { opacity: 0.9, duration: 0.4 }, 37.9);
-      tl.to("#endcard .cta", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, 38.6);
+      const E = __END_START__;
+      tl.fromTo("#endcard .bg", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, E);
+      tl.fromTo("#endcard .brand", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, E + 0.2);
+      tl.fromTo("#endcard .sub", { opacity: 0 }, { opacity: 0.85, duration: 0.4 }, E + 0.45);
+      tl.fromTo("#endcard .cta", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, E + 0.65);
+      tl.fromTo("#endcard .ctanote", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, E + 0.95);
+      tl.fromTo("#endcard .meta", { opacity: 0 }, { opacity: 0.9, duration: 0.4 }, E + 1.15);
+      tl.to("#endcard .cta", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, E + 1.85);
 
       window.__timelines["main"] = tl;
     </script>

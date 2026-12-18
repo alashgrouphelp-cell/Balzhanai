@@ -1,0 +1,50 @@
+# Caption pages, in the words the speaker actually says.
+# A blank line starts a new page. Each line is "style: text".
+# Styles: script (hand-written accent), big (heavy, important words), small (regular text).
+
+script: Бүгін біз
+big: FCC
+script: зауытының
+
+big: темір- бетон
+big: жабын плиталарын
+
+small: орналастырған тұрғын үй нысанындамыз.
+
+small: Біздің плиталарымыз
+big: жеке тұрғын үй
+small: құрылысында да кеңінен қолданылады.
+
+small: Өздеріңіз көріп тұрғандай,
+small: біздің жабын плиталарымыздың үстінде
+
+small: біршама
+big: ауыр
+small: құрылыс материалдары қойылған.
+
+small: Соған қарамастан, плиталар
+big: жүктемені
+small: көтеріп тұр, өз қалпын сақтап тұр.
+
+small: Бұл — өнімдеріміздің жоғары
+big: беріктігі
+small: мен сапасының айқын көрінісі.
+
+small: Зауытта ұзындығы
+big: 1,8 метрден
+big: 7,6 метрге
+small: дейінгі жабын плиталары
+
+big: ГОСТ
+small: стандартына сәйкес өндіріледі.
+
+small: Егер сіз де үй салып жатсаңыз,
+
+small: ешқандай
+big: делдалсыз
+big: тікелей зауыттан
+small: сатып алыңыз.
+
+small: Бағасын білу үшін бізге
+big: WhatsApp-тан
+small: жазыңыз!
