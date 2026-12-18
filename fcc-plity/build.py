@@ -14,6 +14,7 @@ VIDEO_LEN = 37.34
 END_START = 37.25          # end card comes in after the last spoken word
 END_DUR = 3.6
 TAIL_FROM = 30.5           # use the "tail" pass from here on
+COUNT_FROM = {"1,8": 1.0, "7,6": 1.8}   # numbers roll up in 0,1 steps
 PAGE_LEAD = 0.08           # page shows this much before its first word
 MAX_HOLD = 1.2             # longest a page stays after its last word
 
@@ -137,7 +138,15 @@ for pi, page in enumerate(pages):
         for wi, w in enumerate(ln["words"]):
             txt = w["text"].upper() if ln["style"] == "big" else w["text"]
             sep = "" if wi == len(ln["words"]) - 1 or w["text"].endswith("-") else " "
-            spans.append(f'<span id="w{wid}" class="w">{html.escape(txt)}</span>{sep}')
+            num = w["text"] in COUNT_FROM
+            spans.append(f'<span id="w{wid}" class="w{" num" if num else ""}">{html.escape(txt)}</span>{sep}')
+            if num:
+                nxt_w = cap_words[cap_words.index(w) + 1]["start"] if w is not cap_words[-1] else w["start"] + 0.6
+                target = float(w["text"].replace(",", "."))
+                cap_js.append(
+                    f'(() => {{ const el = document.getElementById("w{wid}"), c = {{ v: {COUNT_FROM[w["text"]]} }}; '
+                    f'tl.fromTo(c, {{ v: {COUNT_FROM[w["text"]]} }}, {{ v: {target}, duration: {max(0.3, nxt_w - w["start"] - 0.05):.2f}, ease: "power1.out", '
+                    f'onUpdate: () => {{ el.textContent = (Math.round(c.v * 10) / 10).toFixed(1).replace(".", ","); }} }}, {w["start"]:.2f}); }})();')
             ease = '"back.out(2.4)"' if ln["style"] == "big" else '"power2.out"'
             frm = "{opacity:0, scale:1.35}" if ln["style"] == "big" else "{opacity:0, y:12}"
             to = "{opacity:1, scale:1" if ln["style"] == "big" else "{opacity:1, y:0"

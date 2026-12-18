@@ -1,10 +1,10 @@
 # Caption pages, in the words the speaker actually says.
 # A blank line starts a new page. Each line is "style: text".
-# Styles: script (hand-written accent), big (heavy, important words), small (regular text).
+# Styles: script (blue calligraphy), scriptsoft (smaller, lighter), big (heavy, important words), small (regular text).
 
 script: Бүгін біз
 big: FCC
-script: зауытының
+scriptsoft: зауытының
 
 big: темір- бетон
 big: жабын плиталарын
@@ -42,6 +42,7 @@ small: Егер сіз де үй салып жатсаңыз,
 
 small: ешқандай
 big: делдалсыз
+
 big: тікелей зауыттан
 small: сатып алыңыз.
 

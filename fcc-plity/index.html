@@ -5,18 +5,15 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      @font-face { font-family: "Bad Script"; src: url("assets/fonts/badscript-cyrillic-ext.woff2") format("woff2");
-        unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
-      @font-face { font-family: "Bad Script"; src: url("assets/fonts/badscript-cyrillic.woff2") format("woff2");
-        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-      @font-face { font-family: "Bad Script"; src: url("assets/fonts/badscript-latin.woff2") format("woff2");
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      /* the script from the reference reel, supplied by the client */
+      @font-face { font-family: "KZ Klementina"; src: url("assets/fonts/KZKlementina-Regular.otf") format("opentype"); }
       :root {
         --brand: #3c4d7d;
         --brand-deep: #23305a;
         --ink: #ffffff;
         --font: "Montserrat", sans-serif;
-        --script: "Bad Script", cursive;
+        --script: "KZ Klementina", cursive;
+        --script-ink: #2a4a9e;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
@@ -26,7 +23,7 @@
       #src { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
       /* captions: one page at a time, stacked lines in the upper third */
-      .page { position: absolute; left: 0; right: 0; top: 330px; z-index: 10;
+      .page { position: absolute; left: 0; right: 0; top: 250px; z-index: 10;
               display: flex; flex-direction: column; align-items: center; }
       .ln { max-width: 860px; text-align: center; color: var(--ink); }
       .ln.small { text-align: left; }
@@ -35,8 +32,12 @@
                text-shadow: 0 2px 6px rgba(0,0,0,0.65), 0 0 2px rgba(0,0,0,0.6); }
       .big { font-weight: 900; line-height: 1.0; letter-spacing: 0.005em; margin: 4px 0;
              text-shadow: 0 6px 18px rgba(0,0,0,0.55), 0 2px 0 rgba(0,0,0,0.35); }
-      .script { font-family: var(--script); font-weight: 400; font-size: 66px; line-height: 1.05;
-                text-shadow: 0 3px 10px rgba(0,0,0,0.6); }
+      .script { font-family: var(--script); font-weight: 400; font-size: 104px; line-height: 1.0;
+                color: var(--script-ink);
+                text-shadow: 0 0 14px #fff, 0 0 5px #fff, 0 0 2px #fff; }
+      .scriptsoft { font-family: var(--script); font-weight: 400; font-size: 72px; line-height: 1.0;
+                color: var(--script-ink); text-shadow: 0 0 12px #fff, 0 0 4px #fff; }
+      .num { font-variant-numeric: tabular-nums; }
 
       /* end card */
       #endcard { position: absolute; inset: 0; z-index: 20; }
@@ -61,7 +62,7 @@
                data-has-audio="true" data-track-index="0" playsinline></video>
       </div>
 
-      <div id="page0" class="clip page" data-start="0.1" data-duration="1.42" data-track-index="5"><div class="ln script"><span id="w0" class="w">Бүгін</span> <span id="w1" class="w">біз</span></div><div class="ln big" style="font-size:200px"><span id="w2" class="w">FCC</span></div><div class="ln script"><span id="w3" class="w">зауытының</span></div></div>
+      <div id="page0" class="clip page" data-start="0.1" data-duration="1.42" data-track-index="5"><div class="ln script"><span id="w0" class="w">Бүгін</span> <span id="w1" class="w">біз</span></div><div class="ln big" style="font-size:200px"><span id="w2" class="w">FCC</span></div><div class="ln scriptsoft"><span id="w3" class="w">зауытының</span></div></div>
       <div id="page1" class="clip page" data-start="1.54" data-duration="1.68" data-track-index="5"><div class="ln big" style="font-size:89px"><span id="w4" class="w">ТЕМІР-</span><span id="w5" class="w">БЕТОН</span></div><div class="ln big" style="font-size:84px"><span id="w6" class="w">ЖАБЫН</span> <span id="w7" class="w">ПЛИТАЛАРЫН</span></div></div>
       <div id="page2" class="clip page" data-start="3.24" data-duration="2.76" data-track-index="5"><div class="ln small"><span id="w8" class="w">орналастырған</span> <span id="w9" class="w">тұрғын</span> <span id="w10" class="w">үй</span> <span id="w11" class="w">нысанындамыз.</span></div></div>
       <div id="page3" class="clip page" data-start="6.02" data-duration="4.24" data-track-index="5"><div class="ln small"><span id="w12" class="w">Біздің</span> <span id="w13" class="w">плиталарымыз</span></div><div class="ln big" style="font-size:84px"><span id="w14" class="w">ЖЕКЕ</span> <span id="w15" class="w">ТҰРҒЫН</span> <span id="w16" class="w">ҮЙ</span></div><div class="ln small"><span id="w17" class="w">құрылысында</span> <span id="w18" class="w">да</span> <span id="w19" class="w">кеңінен</span> <span id="w20" class="w">қолданылады.</span></div></div>
@@ -69,11 +70,12 @@
       <div id="page5" class="clip page" data-start="13.26" data-duration="2.56" data-track-index="5"><div class="ln small"><span id="w28" class="w">біршама</span></div><div class="ln big" style="font-size:200px"><span id="w29" class="w">АУЫР</span></div><div class="ln small"><span id="w30" class="w">құрылыс</span> <span id="w31" class="w">материалдары</span> <span id="w32" class="w">қойылған.</span></div></div>
       <div id="page6" class="clip page" data-start="15.84" data-duration="4.08" data-track-index="5"><div class="ln small"><span id="w33" class="w">Соған</span> <span id="w34" class="w">қарамастан,</span> <span id="w35" class="w">плиталар</span></div><div class="ln big" style="font-size:119px"><span id="w36" class="w">ЖҮКТЕМЕНІ</span></div><div class="ln small"><span id="w37" class="w">көтеріп</span> <span id="w38" class="w">тұр,</span> <span id="w39" class="w">өз</span> <span id="w40" class="w">қалпын</span> <span id="w41" class="w">сақтап</span> <span id="w42" class="w">тұр.</span></div></div>
       <div id="page7" class="clip page" data-start="19.94" data-duration="3.78" data-track-index="5"><div class="ln small"><span id="w43" class="w">Бұл —</span> <span id="w44" class="w">өнімдеріміздің</span> <span id="w45" class="w">жоғары</span></div><div class="ln big" style="font-size:119px"><span id="w46" class="w">БЕРІКТІГІ</span></div><div class="ln small"><span id="w47" class="w">мен</span> <span id="w48" class="w">сапасының</span> <span id="w49" class="w">айқын</span> <span id="w50" class="w">көрінісі.</span></div></div>
-      <div id="page8" class="clip page" data-start="23.74" data-duration="4.72" data-track-index="5"><div class="ln small"><span id="w51" class="w">Зауытта</span> <span id="w52" class="w">ұзындығы</span></div><div class="ln big" style="font-size:97px"><span id="w53" class="w">1,8</span> <span id="w54" class="w">МЕТРДЕН</span></div><div class="ln big" style="font-size:107px"><span id="w55" class="w">7,6</span> <span id="w56" class="w">МЕТРГЕ</span></div><div class="ln small"><span id="w57" class="w">дейінгі</span> <span id="w58" class="w">жабын</span> <span id="w59" class="w">плиталары</span></div></div>
+      <div id="page8" class="clip page" data-start="23.74" data-duration="4.72" data-track-index="5"><div class="ln small"><span id="w51" class="w">Зауытта</span> <span id="w52" class="w">ұзындығы</span></div><div class="ln big" style="font-size:97px"><span id="w53" class="w num">1,8</span> <span id="w54" class="w">МЕТРДЕН</span></div><div class="ln big" style="font-size:107px"><span id="w55" class="w num">7,6</span> <span id="w56" class="w">МЕТРГЕ</span></div><div class="ln small"><span id="w57" class="w">дейінгі</span> <span id="w58" class="w">жабын</span> <span id="w59" class="w">плиталары</span></div></div>
       <div id="page9" class="clip page" data-start="28.48" data-duration="2.08" data-track-index="5"><div class="ln big" style="font-size:200px"><span id="w60" class="w">ГОСТ</span></div><div class="ln small"><span id="w61" class="w">стандартына</span> <span id="w62" class="w">сәйкес</span> <span id="w63" class="w">өндіріледі.</span></div></div>
       <div id="page10" class="clip page" data-start="30.58" data-duration="1.74" data-track-index="5"><div class="ln small"><span id="w64" class="w">Егер</span> <span id="w65" class="w">сіз</span> <span id="w66" class="w">де</span> <span id="w67" class="w">үй</span> <span id="w68" class="w">салып</span> <span id="w69" class="w">жатсаңыз,</span></div></div>
-      <div id="page11" class="clip page" data-start="32.34" data-duration="2.72" data-track-index="5"><div class="ln small"><span id="w70" class="w">ешқандай</span></div><div class="ln big" style="font-size:119px"><span id="w71" class="w">ДЕЛДАЛСЫЗ</span></div><div class="ln big" style="font-size:84px"><span id="w72" class="w">ТІКЕЛЕЙ</span> <span id="w73" class="w">ЗАУЫТТАН</span></div><div class="ln small"><span id="w74" class="w">сатып</span> <span id="w75" class="w">алыңыз.</span></div></div>
-      <div id="page12" class="clip page" data-start="35.08" data-duration="2.12" data-track-index="5"><div class="ln small"><span id="w76" class="w">Бағасын</span> <span id="w77" class="w">білу</span> <span id="w78" class="w">үшін</span> <span id="w79" class="w">бізге</span></div><div class="ln big" style="font-size:89px"><span id="w80" class="w">WHATSAPP-ТАН</span></div><div class="ln small"><span id="w81" class="w">жазыңыз!</span></div></div>
+      <div id="page11" class="clip page" data-start="32.34" data-duration="1.06" data-track-index="5"><div class="ln small"><span id="w70" class="w">ешқандай</span></div><div class="ln big" style="font-size:119px"><span id="w71" class="w">ДЕЛДАЛСЫЗ</span></div></div>
+      <div id="page12" class="clip page" data-start="33.42" data-duration="1.64" data-track-index="5"><div class="ln big" style="font-size:84px"><span id="w72" class="w">ТІКЕЛЕЙ</span> <span id="w73" class="w">ЗАУЫТТАН</span></div><div class="ln small"><span id="w74" class="w">сатып</span> <span id="w75" class="w">алыңыз.</span></div></div>
+      <div id="page13" class="clip page" data-start="35.08" data-duration="2.12" data-track-index="5"><div class="ln small"><span id="w76" class="w">Бағасын</span> <span id="w77" class="w">білу</span> <span id="w78" class="w">үшін</span> <span id="w79" class="w">бізге</span></div><div class="ln big" style="font-size:89px"><span id="w80" class="w">WHATSAPP-ТАН</span></div><div class="ln small"><span id="w81" class="w">жазыңыз!</span></div></div>
 
       <div id="endcard" class="clip" data-start="37.25" data-duration="3.6" data-track-index="8">
         <div class="bg"></div>
@@ -162,8 +164,10 @@
       tl.to("#page7", {opacity:0, duration:0.12, ease:"power2.in"}, 23.60);
       tl.fromTo("#w51", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 23.82);
       tl.fromTo("#w52", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 24.48);
+      (() => { const el = document.getElementById("w53"), c = { v: 1.0 }; tl.fromTo(c, { v: 1.0 }, { v: 1.8, duration: 0.47, ease: "power1.out", onUpdate: () => { el.textContent = (Math.round(c.v * 10) / 10).toFixed(1).replace(".", ","); } }, 25.00); })();
       tl.fromTo("#w53", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 25.00);
       tl.fromTo("#w54", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 25.52);
+      (() => { const el = document.getElementById("w55"), c = { v: 1.8 }; tl.fromTo(c, { v: 1.8 }, { v: 7.6, duration: 0.61, ease: "power1.out", onUpdate: () => { el.textContent = (Math.round(c.v * 10) / 10).toFixed(1).replace(".", ","); } }, 26.10); })();
       tl.fromTo("#w55", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 26.10);
       tl.fromTo("#w56", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 26.76);
       tl.fromTo("#w57", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 27.26);
@@ -184,18 +188,19 @@
       tl.to("#page10", {opacity:0, duration:0.12, ease:"power2.in"}, 32.20);
       tl.fromTo("#w70", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 32.42);
       tl.fromTo("#w71", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 32.98);
+      tl.to("#page11", {opacity:0, duration:0.12, ease:"power2.in"}, 33.28);
       tl.fromTo("#w72", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 33.50);
       tl.fromTo("#w73", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 33.92);
       tl.fromTo("#w74", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 34.36);
       tl.fromTo("#w75", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 34.84);
-      tl.to("#page11", {opacity:0, duration:0.12, ease:"power2.in"}, 34.94);
+      tl.to("#page12", {opacity:0, duration:0.12, ease:"power2.in"}, 34.94);
       tl.fromTo("#w76", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 35.16);
       tl.fromTo("#w77", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 35.62);
       tl.fromTo("#w78", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 35.78);
       tl.fromTo("#w79", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 35.88);
       tl.fromTo("#w80", {opacity:0, scale:1.35}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.4)"}, 36.08);
       tl.fromTo("#w81", {opacity:0, y:12}, {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 36.58);
-      tl.to("#page12", {opacity:0, duration:0.12, ease:"power2.in"}, 37.08);
+      tl.to("#page13", {opacity:0, duration:0.12, ease:"power2.in"}, 37.08);
 
       // end card
       const E = 37.25;

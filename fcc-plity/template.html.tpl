@@ -5,18 +5,15 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      @font-face { font-family: "Bad Script"; src: url("assets/fonts/badscript-cyrillic-ext.woff2") format("woff2");
-        unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
-      @font-face { font-family: "Bad Script"; src: url("assets/fonts/badscript-cyrillic.woff2") format("woff2");
-        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-      @font-face { font-family: "Bad Script"; src: url("assets/fonts/badscript-latin.woff2") format("woff2");
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      /* the script from the reference reel, supplied by the client */
+      @font-face { font-family: "KZ Klementina"; src: url("assets/fonts/KZKlementina-Regular.otf") format("opentype"); }
       :root {
         --brand: #3c4d7d;
         --brand-deep: #23305a;
         --ink: #ffffff;
         --font: "Montserrat", sans-serif;
-        --script: "Bad Script", cursive;
+        --script: "KZ Klementina", cursive;
+        --script-ink: #2a4a9e;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
@@ -26,7 +23,7 @@
       #src { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
       /* captions: one page at a time, stacked lines in the upper third */
-      .page { position: absolute; left: 0; right: 0; top: 330px; z-index: 10;
+      .page { position: absolute; left: 0; right: 0; top: 250px; z-index: 10;
               display: flex; flex-direction: column; align-items: center; }
       .ln { max-width: 860px; text-align: center; color: var(--ink); }
       .ln.small { text-align: left; }
@@ -35,8 +32,12 @@
                text-shadow: 0 2px 6px rgba(0,0,0,0.65), 0 0 2px rgba(0,0,0,0.6); }
       .big { font-weight: 900; line-height: 1.0; letter-spacing: 0.005em; margin: 4px 0;
              text-shadow: 0 6px 18px rgba(0,0,0,0.55), 0 2px 0 rgba(0,0,0,0.35); }
-      .script { font-family: var(--script); font-weight: 400; font-size: 66px; line-height: 1.05;
-                text-shadow: 0 3px 10px rgba(0,0,0,0.6); }
+      .script { font-family: var(--script); font-weight: 400; font-size: 104px; line-height: 1.0;
+                color: var(--script-ink);
+                text-shadow: 0 0 14px #fff, 0 0 5px #fff, 0 0 2px #fff; }
+      .scriptsoft { font-family: var(--script); font-weight: 400; font-size: 72px; line-height: 1.0;
+                color: var(--script-ink); text-shadow: 0 0 12px #fff, 0 0 4px #fff; }
+      .num { font-variant-numeric: tabular-nums; }
 
       /* end card */
       #endcard { position: absolute; inset: 0; z-index: 20; }
