@@ -124,6 +124,23 @@ def big_size(text):
     return int(max(84, min(200 if letters <= 4 else 150, 880 / (0.82 * letters))))
 
 
+# entrance per line style: (from, to-without-closing-brace, duration, ease)
+ENTRANCE = {
+    "big": ("{opacity:0, scale:1.35}", "{opacity:1, scale:1", 0.22, '"back.out(2.4)"'),
+    "small": ("{opacity:0, y:12}", "{opacity:1, y:0", 0.16, '"power2.out"'),
+    "script": ("{opacity:0, x:-70}", "{opacity:1, x:0", 0.32, '"power3.out"'),       # slides in from the left
+    "scriptsoft": ("{opacity:0, x:70}", "{opacity:1, x:0", 0.32, '"power3.out"'),    # slides in from the right
+}
+HOOK_GAP = 0.3   # on the hook page each line waits for the one before it to land
+
+# hook page: lines come one after another, not all in the first second
+hook_t = None
+for ln in pages[0]:
+    for w in ln["words"]:
+        if hook_t is not None:
+            w["start"] = round(max(w["start"], hook_t), 2)
+    hook_t = ln["words"][-1]["start"] + HOOK_GAP
+
 cap_html, cap_js, report = [], [], []
 wid = 0
 for pi, page in enumerate(pages):
@@ -147,10 +164,8 @@ for pi, page in enumerate(pages):
                     f'(() => {{ const el = document.getElementById("w{wid}"), c = {{ v: {COUNT_FROM[w["text"]]} }}; '
                     f'tl.fromTo(c, {{ v: {COUNT_FROM[w["text"]]} }}, {{ v: {target}, duration: {max(0.3, nxt_w - w["start"] - 0.05):.2f}, ease: "power1.out", '
                     f'onUpdate: () => {{ el.textContent = (Math.round(c.v * 10) / 10).toFixed(1).replace(".", ","); }} }}, {w["start"]:.2f}); }})();')
-            ease = '"back.out(2.4)"' if ln["style"] == "big" else '"power2.out"'
-            frm = "{opacity:0, scale:1.35}" if ln["style"] == "big" else "{opacity:0, y:12}"
-            to = "{opacity:1, scale:1" if ln["style"] == "big" else "{opacity:1, y:0"
-            cap_js.append(f'tl.fromTo("#w{wid}", {frm}, {to}, duration:{0.22 if ln["style"] == "big" else 0.16}, ease:{ease}}}, {w["start"]:.2f});')
+            frm, to, dur, ease = ENTRANCE[ln["style"]]
+            cap_js.append(f'tl.fromTo("#w{wid}", {frm}, {to}, duration:{dur}, ease:{ease}}}, {w["start"]:.2f});')
             wid += 1
         style = ""
         if ln["style"] == "big":
