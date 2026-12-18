@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body.bg{background:#556}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.grp{position:absolute;left:0;width:1080px;top:1250px;display:flex;flex-direction:column;align-items:center}
+.ln{white-space:nowrap;color:#fff;font-family:M;line-height:1}
+.n{font-weight:500;font-size:60px;text-shadow:0 2px 8px rgba(0,0,0,.7),0 0 22px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.5)}
+.i{font-weight:500;font-style:italic;font-size:60px;text-shadow:0 2px 8px rgba(0,0,0,.7),0 0 22px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.5)}
+.B{font-weight:800;font-size:86px;text-transform:uppercase;text-shadow:0 4px 14px rgba(0,0,0,.6),0 0 26px rgba(0,0,0,.45),0 0 3px rgba(0,0,0,.4)}
+.N{font-weight:800;font-size:200px;text-shadow:0 5px 18px rgba(0,0,0,.6),0 0 30px rgba(0,0,0,.4)}
+.box{position:relative;display:inline-block;transform:rotate(-1.6deg)}
+.box .bgk{position:absolute;inset:0;border-radius:6px;transform-origin:0 50%;box-shadow:0 5px 16px rgba(0,0,0,.3)}
+.box .tx{position:relative;display:block;padding:14px 24px 16px;font-family:M;font-weight:800;font-size:70px;line-height:1;white-space:nowrap}
+.wb .bgk{background:#FBF8F1}.wb .tx{color:#283E8C}
+.bb .bgk{background:#233C93}.bb .tx{color:#fff;font-style:italic;font-size:66px}
+/* intro badge */
+#badge{position:absolute;left:540px;top:190px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:18px 40px 18px 26px;border-radius:60px;
+ background:#233C93;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 5px rgba(255,255,255,.9);font-family:M;font-weight:800;font-size:64px;color:#fff;letter-spacing:.04em}
+#badge svg{width:74px;height:74px}
+/* title card */
+#card{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 50%,#4A68D2 0%,#2D4289 45%,#16205A 100%);display:flex;flex-direction:column;align-items:center;justify-content:center}
+#card .t1{font-family:M;font-weight:800;font-size:118px;color:#fff;line-height:1.02;text-align:center;text-shadow:0 8px 24px rgba(0,0,0,.35)}
+#card .gift{width:250px;height:250px;margin-bottom:50px}
+/* checklist */
+#list{position:absolute;left:60px;width:960px;top:1060px;padding:44px 44px 30px;border-radius:44px;background:rgba(251,248,241,.97);box-shadow:0 22px 50px rgba(0,0,0,.4)}
+#list .h{position:absolute;left:44px;top:-38px;padding:12px 30px 14px;border-radius:40px;background:#233C93;color:#fff;font-family:M;font-weight:800;font-size:46px;transform:rotate(-1.6deg)}
+.it{display:flex;align-items:center;gap:28px;margin:12px 0 18px}
+.ck{flex:none;width:78px;height:78px;border-radius:50%;background:#233C93;display:flex;align-items:center;justify-content:center;font-family:M;font-weight:800;font-size:44px;color:#fff;position:relative}
+.ck svg{position:absolute;width:52px;height:52px}
+.it .tx{font-family:M;font-weight:700;font-size:48px;line-height:1.12;color:#1B2763}
+.it .tx b{font-weight:800;color:#233C93}
+</style></head>
+<body>
+<div id="stage">
+ <div id="badge"><svg viewBox="0 0 64 64"><g fill="#FFD45A"><rect x="8" y="26" width="48" height="32" rx="4"/><rect x="4" y="16" width="56" height="12" rx="3"/></g><rect x="28" y="16" width="8" height="42" fill="#E53950"/><path d="M32 16c-6-12-20-10-16-2 3 5 16 2 16 2zm0 0c6-12 20-10 16-2-3 5-16 2-16 2z" fill="none" stroke="#E53950" stroke-width="5"/></svg>ҰТЫС</div>
+ <div id="list"><div class="h">Қатысу шарттары</div></div>
+ <div id="card"><svg class="gift" viewBox="0 0 64 64"><g fill="#FFD45A"><rect x="8" y="26" width="48" height="32" rx="4"/><rect x="4" y="16" width="56" height="12" rx="3"/></g><rect x="28" y="16" width="8" height="42" fill="#E53950"/><path d="M32 16c-6-12-20-10-16-2 3 5 16 2 16 2zm0 0c6-12 20-10 16-2-3 5-16 2-16 2z" fill="none" stroke="#E53950" stroke-width="5"/></svg>
+  <div class="t1">ҚАТЫСУ<br>ШАРТТАРЫ</div></div>
+</div>
+<script src="overlay.js"></script>
+</body></html>
