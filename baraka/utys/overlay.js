@@ -1,7 +1,8 @@
 // Overlay graphics for the BARAKA giveaway reel. render(t): t = output seconds (30 fps).
 // All cue times below are SOURCE seconds (word timings of the raw video) and are mapped through the cuts.
 const SEGS=[[0,1.62],[1.74,3.80],[3.80,5.86],[5.96,19.80],[20.14,22.00],[22.00,28.00],[28.00,33.46],[33.46,35.80],[35.80,37.90]];
-function o(s){let acc=0;for(const [a,b] of SEGS){if(s<a)return acc;if(s<=b)return acc+s-a;acc+=b-a;}return acc;}
+function o(s){return o0(s)-0.06;}
+function o0(s){let acc=0;for(const [a,b] of SEGS){if(s<a)return acc;if(s<=b)return acc+s-a;acc+=b-a;}return acc;}
 const G=[
  {out:1.58,L:[{s:'n',t:'Достар,',at:0.02},{s:'B',t:'сіздерге жақсы',at:.36},{s:'wb',t:'жаңалығымыз бар!',at:.96}]},
  {out:3.36,L:[{s:'bb',t:'BARAKA №1',at:1.78},{s:'n',t:'компаниясы',at:2.72}]},
