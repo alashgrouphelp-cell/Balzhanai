@@ -15,3 +15,6 @@ Raw selfie video (720x1280, 38 s) → edited 1080x1920 30 fps reel, `out/baraka_
 - `render_overlay.js`: transparent PNG frames of the overlay.
 - `sfx.py`: SFX only (no music), driven by the overlay cues.
 - The final mux: voice at loudnorm −15 plus SFX, about −14.8 LUFS.
+
+## Cover
+`cover/cover.html`: products cut out (birefnet) from the client photos, hands removed; render with `node cover/shot.js cover.html ../out/baraka_utys_cover.png`.
