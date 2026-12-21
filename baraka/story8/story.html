@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;font-weight:500;src:url(fonts/inter-cyrillic-500-normal.woff2)}
+@font-face{font-family:I;font-weight:500;src:url(fonts/inter-cyrillic-ext-500-normal.woff2)}
+@font-face{font-family:I;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:700;src:url(fonts/inter-cyrillic-700-normal.woff2)}
+@font-face{font-family:I;font-weight:700;src:url(fonts/inter-cyrillic-ext-700-normal.woff2)}
+@font-face{font-family:I;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-cyrillic-800-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-cyrillic-ext-800-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:900;src:url(fonts/inter-cyrillic-900-normal.woff2)}
+@font-face{font-family:I;font-weight:900;src:url(fonts/inter-cyrillic-ext-900-normal.woff2)}
+@font-face{font-family:I;font-weight:900;src:url(fonts/inter-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#102a6b}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.card{position:absolute;left:50px;right:50px;background:rgba(255,255,255,.93);border-radius:44px;
+ box-shadow:0 18px 50px rgba(8,20,60,.35);padding:34px 44px 38px}
+.pill{display:inline-block;font-weight:900;font-size:40px;letter-spacing:.02em;color:#fff;padding:10px 30px 12px;border-radius:999px}
+.blue{background:#1f8be0}.green{background:#2f9a3c}.navy{background:#16348f}
+h1{font-weight:900;font-size:58px;line-height:1.08;letter-spacing:-.01em;margin-top:18px}
+h2{font-weight:800;font-size:46px;line-height:1.14;margin-top:16px}
+p{font-weight:500;font-size:34px;line-height:1.32;color:#22345f}
+p b{font-weight:800;color:#102a6b}
+.chips{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+.chip{font-weight:900;font-size:30px;color:#fff;padding:12px 24px;border-radius:20px;letter-spacing:.02em}
+.vs{color:#1f8be0}.vb{color:#2f9a3c}
+.quote{position:absolute;background:#ffd23f;color:#102a6b;border-radius:30px;padding:20px 24px;font-weight:800;font-size:31px;line-height:1.18;
+ box-shadow:0 12px 30px rgba(8,20,60,.35);transform:rotate(4deg)}
+.quote small{display:block;font-weight:700;font-size:24px;margin-top:8px;opacity:.75}
+.s{display:none}
+</style></head><body>
+
+<!-- 1: intro -->
+<div class="s" id="s1">
+ <div class="bg" style="background-image:url(assets/bg_duo.jpg)"></div>
+ <div class="card" style="top:200px;text-align:center">
+  <span class="pill navy">Жиі қойылатын сұрақ</span>
+  <h1><span class="vb">BIO QURT</span> пен <span class="vs" style="white-space:nowrap">PREMIUM QURT-тың</span><br>айырмашылығы неде?</h1>
+ </div>
+</div>
+
+<!-- 2: premium -->
+<div class="s" id="s2">
+ <div class="bg" style="background-image:url(assets/bg_premium.jpg)"></div>
+ <div class="card" style="top:150px;padding:28px 40px 30px">
+  <span class="pill blue">PREMIUM QURT</span>
+  <h2>Табиғи сүзбеден жасалатын дәстүрлі құрт</h2>
+ </div>
+ <div class="quote" style="left:848px;top:650px;width:210px">Міне, менің кезімдегі дәм!<small>— Ата</small></div>
+ <div class="card" style="top:1568px;padding:28px 40px 30px">
+  <p>Айран мен қатық <b>қыздырылмай</b>, мата қапшықтарға құйылып, табиғи жолмен <b>ұзақ сүзіледі</b>. Кейін бабымен кептіріледі.</p>
+  <div class="chips"><span class="chip blue">ҚАТТЫ</span><span class="chip blue">ТЫҒЫЗ</span><span class="chip blue">ҚЫШҚЫЛ-ТҰЗДЫ</span></div>
+ </div>
+</div>
+
+<!-- 3: bio -->
+<div class="s" id="s3">
+ <div class="bg" style="background-image:url(assets/bg_bio.jpg)"></div>
+ <div class="card" style="top:170px;padding:28px 40px 32px">
+  <span class="pill green">BIO QURT</span>
+  <h2>Заманауи технология бойынша табиғи творогтан дайындалған нәзік өнім</h2>
+ </div>
+ <div class="card" style="top:1400px;padding:30px 40px 34px">
+  <p>Дәстүрлі құрттан басты айырмашылығы — <b>табиғи творогтан жасалады</b>. Осының арқасында құрт қатты болмай:</p>
+  <div class="chips"><span class="chip green">ЖҰМСАҚ</span><span class="chip green">ИІЛГІШ</span><span class="chip green">КІЛЕГЕЙЛІ ДӘМ</span></div>
+ </div>
+</div>
+
+<script>
+const n=new URLSearchParams(location.search).get('s')||'1';
+document.getElementById('s'+n).style.display='block';
+</script>
+</body></html>
