@@ -5,19 +5,20 @@
 html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
 body.bg{background:#556}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
-.grp{position:absolute;left:0;width:1080px;top:1390px;display:flex;flex-direction:column;align-items:center}
+/* safe frame (1080x1920): x 78-999, y 222-1542; below y 1194 the right edge is x 888 */
+.grp{position:absolute;left:78px;width:810px;bottom:396px;display:flex;flex-direction:column;align-items:center}
 .ln{white-space:nowrap;color:#fff;font-family:M;line-height:1}
-.n{font-weight:500;font-size:60px;text-shadow:0 2px 8px rgba(0,0,0,.7),0 0 22px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.5)}
-.i{font-weight:500;font-style:italic;font-size:60px;text-shadow:0 2px 8px rgba(0,0,0,.7),0 0 22px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.5)}
-.B{font-weight:800;font-size:86px;text-transform:uppercase;text-shadow:0 4px 14px rgba(0,0,0,.6),0 0 26px rgba(0,0,0,.45),0 0 3px rgba(0,0,0,.4)}
-.N{font-weight:800;font-size:200px;text-shadow:0 5px 18px rgba(0,0,0,.6),0 0 30px rgba(0,0,0,.4)}
+.n{font-weight:500;font-size:46px;text-shadow:0 2px 8px rgba(0,0,0,.7),0 0 22px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.5)}
+.i{font-weight:500;font-style:italic;font-size:46px;text-shadow:0 2px 8px rgba(0,0,0,.7),0 0 22px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.5)}
+.B{font-weight:800;font-size:64px;text-transform:uppercase;text-shadow:0 4px 14px rgba(0,0,0,.6),0 0 26px rgba(0,0,0,.45),0 0 3px rgba(0,0,0,.4)}
+.N{font-weight:800;font-size:150px;text-shadow:0 5px 18px rgba(0,0,0,.6),0 0 30px rgba(0,0,0,.4)}
 .box{position:relative;display:inline-block;transform:rotate(-1.6deg)}
 .box .bgk{position:absolute;inset:0;border-radius:6px;transform-origin:0 50%;box-shadow:0 5px 16px rgba(0,0,0,.3)}
-.box .tx{position:relative;display:block;padding:14px 24px 16px;font-family:M;font-weight:800;font-size:70px;line-height:1;white-space:nowrap}
+.box .tx{position:relative;display:block;padding:11px 19px 13px;font-family:M;font-weight:800;font-size:52px;line-height:1;white-space:nowrap}
 .wb .bgk{background:#FBF8F1}.wb .tx{color:#283E8C}
-.bb .bgk{background:#233C93}.bb .tx{color:#fff;font-style:italic;font-size:66px}
+.bb .bgk{background:#233C93}.bb .tx{color:#fff;font-style:italic;font-size:50px}
 /* intro badge */
-#badge{position:absolute;left:540px;top:190px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:18px 40px 18px 26px;border-radius:60px;
+#badge{position:absolute;left:540px;top:250px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:18px 40px 18px 26px;border-radius:60px;
  background:#233C93;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 5px rgba(255,255,255,.9);font-family:M;font-weight:800;font-size:64px;color:#fff;letter-spacing:.04em}
 #badge svg{width:74px;height:74px}
 /* title card */
@@ -25,12 +26,12 @@ body.bg{background:#556}
 #card .t1{font-family:M;font-weight:800;font-size:118px;color:#fff;line-height:1.02;text-align:center;text-shadow:0 8px 24px rgba(0,0,0,.35)}
 #card .gift{width:250px;height:250px;margin-bottom:50px}
 /* checklist */
-#list{position:absolute;left:50px;width:980px;top:1330px;padding:40px 34px 18px;border-radius:44px;background:rgba(251,248,241,.97);box-shadow:0 22px 50px rgba(0,0,0,.4)}
+#list{position:absolute;box-sizing:border-box;left:84px;width:790px;bottom:412px;padding:36px 24px 12px;border-radius:40px;background:rgba(251,248,241,.97);box-shadow:0 8px 16px rgba(0,0,0,.3)}
 #list .h{position:absolute;left:34px;top:-32px;padding:10px 26px 12px;border-radius:40px;background:#233C93;color:#fff;font-family:M;font-weight:800;font-size:40px;transform:rotate(-1.6deg)}
-.it{display:flex;align-items:center;gap:22px;margin:8px 0 14px}
-.ck{flex:none;width:60px;height:60px;border-radius:50%;background:#233C93;display:flex;align-items:center;justify-content:center;font-family:M;font-weight:800;font-size:34px;color:#fff;position:relative}
+.it{display:flex;align-items:center;gap:18px;margin:6px 0 12px}
+.ck{flex:none;width:52px;height:52px;border-radius:50%;background:#233C93;display:flex;align-items:center;justify-content:center;font-family:M;font-weight:800;font-size:34px;color:#fff;position:relative}
 .ck svg{position:absolute;width:40px;height:40px}
-.it .tx{font-family:M;font-weight:700;font-size:37px;line-height:1.12;white-space:nowrap;color:#1B2763}
+.it .tx{font-family:M;font-weight:700;font-size:29px;line-height:1.12;min-width:0;color:#1B2763}
 .it .tx b{font-weight:800;color:#233C93}
 </style></head>
 <body>

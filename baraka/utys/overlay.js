@@ -20,7 +20,7 @@ const G=[
  {out:30.55,L:[{s:'N',t:'28',cnt:28,at:28.77},{s:'bb',t:'ЖЕЛТОҚСАН',at:29.97}]},
  {out:33.88,L:[{s:'n',t:'күні',at:30.59},{s:'B',t:'жеңімпазды',at:31.15},{s:'i',t:'бірге анықтаймыз',at:32.69}]},
  {out:35.82,L:[{s:'n',t:'рандомайзер арқылы',at:33.91},{s:'wb',t:'кездейсоқ',at:34.71},{s:'i',t:'таңдаймыз',at:35.35}]},
- {out:99,L:[{s:'B',t:'бақ сынаңыз!',at:35.91},{s:'bb',t:'Сәттілік!',at:36.37},{s:'n',t:'қатысып үлгеріңіздер',at:36.79}]},
+ {out:99,L:[{s:'B',t:'Баршаңызға',at:35.85},{s:'bb',t:'сәттілік!',at:36.17},{s:'n',t:'қатысып үлгеріңіздер',at:36.45}]},
 ];
 const LIST=[ // [source time, html]
  [22.07,'<b>BARAKA SHOP №1</b> парақшасына тіркеліңіз'],
@@ -54,7 +54,7 @@ window.render=function(t){
    else{const p=cl(k/.25);n.style.opacity=p;n.style.filter=p<1?`blur(${(1-p)*10}px)`:'none';n.style.transform=`translateY(${(1-eo(p))*26}px)`;}}}
  // badge
  const bi=cl((t-BADGE[0])/.35),bo=cl((t-o(BADGE[1]))/.25);badge.style.opacity=bi*(1-bo);
- badge.style.transform=`translateX(-50%) translateY(${(1-eo(bi))*-80-bo*40}px) scale(${.7+.3*eb(bi,2)}) rotate(${Math.sin(t*3)*2}deg)`;
+ badge.style.transform=`translateX(-50%) translateY(${(1-eo(bi))*-20-bo*20}px) scale(${.7+.3*eb(bi,2)}) rotate(${Math.sin(t*3)*2}deg)`;
  // title card: circular reveal in, slide up out
  const [ci,co]=CUES.card,p=cl((t-ci)/.35),q=cl((t-co)/.3);
  if(t<ci||q>=1)card.style.display='none';else{card.style.display='flex';card.style.clipPath=`circle(${eo(p)*1200}px at 540px 960px)`;card.style.transform=`translateY(${-eo(q)*1920}px)`;
@@ -63,7 +63,7 @@ window.render=function(t){
  // checklist
  const [li,lo]=CUES.list,lp=cl((t-li)/.4),lq=cl((t-lo)/.25);
  if(t<li||lq>=1)list.style.display='none';else{list.style.display='block';list.style.opacity=cl((t-li)/.15)*(1-lq);
-  list.style.transform=`translateY(${(1-eo(lp))*500+lq*60}px) scale(${1-lq*.05})`;list.style.filter=lq>0?`blur(${lq*12}px)`:'none';
+  list.style.transform=`translateY(${(1-eo(lp))*20}px) scale(${(.94+.06*eo(lp))*(1-lq*.05)})`;list.style.filter=lq>0?`blur(${lq*12}px)`:'none';
   rows.forEach(({r,at},i)=>{const k=cl((t-at)/.3);r.style.opacity=k;r.style.transform=`translateX(${(1-eo(k))*-60}px)`;
    const tick=cl((t-(rows[i+1]?rows[i+1].at:lo-.25)+.25)/.3);const ck=r.querySelector('.ck');ck.style.background=tick>0?'#2DBE6C':'#233C93';
    ck.querySelector('span').style.opacity=1-tick;ck.querySelector('path').style.strokeDashoffset=1-eo(tick);ck.style.transform=`scale(${1+.25*Math.sin(Math.PI*tick)})`;});}
