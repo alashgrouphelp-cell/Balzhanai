@@ -143,5 +143,6 @@ let r=7+ +n;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};const C=['#0
 const band={1:[[60,200],[950,1010]],2:[[40,190]],3:[[40,200],[1600,1760]],4:[[40,220],[1630,1780]]}[n];
 for(let i=0;i<24;i++){const d=document.createElement('div');d.className='cf';const b=band[i%band.length];
  d.style.cssText=`left:${rnd()*1060}px;top:${b[0]+rnd()*(b[1]-b[0])}px;background:${C[i%5]};transform:rotate(${rnd()*360}deg) scale(${.6+rnd()*.6});opacity:.9`;st.appendChild(d);}
+if(new URLSearchParams(location.search).get('anim')){const sc=document.createElement('script');sc.src='anim.js';document.body.appendChild(sc);}
 </script>
 </body></html>
