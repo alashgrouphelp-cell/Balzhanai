@@ -26,7 +26,7 @@ for gr in C['groups']:
 whoosh(C['cuts'][1]-.25,.5,.32)            # face -> products
 ci,co=C['card'];whoosh(ci-.1,.45,.35);pop(ci+.15,.25);bell(ci+.2,84,.12);whoosh(co-.05,.4,.3,1800)
 li,lo=C['list'];whoosh(li-.05,.4,.22,2000);whoosh(lo-.05,.35,.15)
-R=C['rows'];ticks=[R[i+1]-.25 for i in range(len(R)-1)]+[lo-.85]
+R=C['rows'];ticks=[R[i+1]-.25 for i in range(len(R)-1)]+[lo-.5]
 for i,t in enumerate(ticks):bell(t,88+i*2,.12,7);pop(t,.1,1300)
 n28=[g for g in C['groups'] if g[0][1]=='N'][0][0][0];riser(n28,.7,.16);impact(n28+.05,.45);bell(n28+.08,81,.08)
 last=C['groups'][-1];shimmer(last[1][0],.9,.06);bell(last[1][0]+.05,91,.08);bell(last[1][0]+.2,96,.06)

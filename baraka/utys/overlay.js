@@ -1,33 +1,34 @@
 // Overlay graphics for the BARAKA giveaway reel. render(t): t = output seconds (30 fps).
 // All cue times below are SOURCE seconds (word timings of the raw video) and are mapped through the cuts.
-const SEGS=[[0,1.62],[1.74,3.80],[3.80,5.86],[5.96,19.80],[20.14,22.00],[22.00,28.00],[28.00,33.46],[33.46,35.80],[35.80,37.90]];
-function o(s){return o0(s)-0.06;}
-function o0(s){let acc=0;for(const [a,b] of SEGS){if(s<a)return acc;if(s<=b)return acc+s-a;acc+=b-a;}return acc;}
+const SEGS=[[0,1.70],[1.80,3.80],[3.80,5.84],[5.93,19.95],[20.40,22.00],[22.00,28.50],[28.50,33.89],[33.89,35.85],[35.85,37.90]];
+function o(s){return o0(s)-0.04;}  // captions land 40 ms before the word
+function o0(s){let acc=0;for(const [a0,b0] of SEGS){const a=Math.round(a0*30)/30,b=Math.round(b0*30)/30;if(s<a)return acc;if(s<=b)return acc+s-a;acc+=b-a;}return acc;}
+// cue times = word starts from forced alignment (align.py -> spoken.txt chunks), source seconds
 const G=[
- {out:1.58,L:[{s:'n',t:'Достар,',at:0.02},{s:'B',t:'сіздерге жақсы',at:.36},{s:'wb',t:'жаңалығымыз бар!',at:.96}]},
- {out:3.36,L:[{s:'bb',t:'BARAKA №1',at:1.78},{s:'n',t:'компаниясы',at:2.72}]},
- {out:5.80,L:[{s:'wb',t:'жаңа өнімдерін',at:3.36},{s:'n',t:'сіздерге',at:4.38},{s:'B',t:'сыйға тартпақ',at:4.82}]},
- {out:8.38,L:[{s:'n',t:'Бұл жолы біз',at:5.96},{s:'bb',t:'2 жеңімпазды',at:6.46},{s:'i',t:'анықтайтын боламыз',at:7.06}]},
- {out:9.62,L:[{s:'n',t:'Екі',at:8.52},{s:'B',t:'ұтыс иесі',at:8.72},{s:'i',t:'болады',at:9.30}]},
- {out:11.70,L:[{s:'n',t:'Сыйлыққа:',at:9.70},{s:'bb',t:'BARAKA семечкасы',at:10.52}]},
- {out:13.22,L:[{s:'wb',t:'сухарики',at:11.82},{s:'i',t:'со вкусом шашлыка',at:12.40}]},
- {out:14.86,L:[{s:'B',t:'премиум құрт,',at:13.34},{s:'B',t:'био құрт,',at:14.32}]},
- {out:15.66,L:[{s:'bb',t:'Crispy сухарик',at:14.92}]},
- {out:17.92,L:[{s:'n',t:'және',at:15.70},{s:'wb',t:'груша құрт',at:16.00},{s:'i',t:'смайликтерімен',at:17.10}]},
- {out:19.60,L:[{s:'bb',t:'WOW Taste',at:17.94},{s:'n',t:'кукурузы бар',at:18.84}]},
- {out:21.95,L:[{s:'B',t:'өте оңай!',at:21.34}]},
- {out:30.50,L:[{s:'N',t:'28',cnt:28,at:28.68},{s:'bb',t:'ЖЕЛТОҚСАН',at:29.60}]},
- {out:33.44,L:[{s:'n',t:'күні',at:30.62},{s:'B',t:'жеңімпазды',at:30.90},{s:'i',t:'бірге анықтаймыз',at:31.86}]},
- {out:35.78,L:[{s:'n',t:'рандомайзер арқылы',at:33.50},{s:'wb',t:'кездейсоқ',at:34.74},{s:'i',t:'таңдаймыз',at:35.26}]},
- {out:99,L:[{s:'B',t:'бақ сынаңыз!',at:35.82},{s:'bb',t:'Сәттілік!',at:36.20},{s:'n',t:'қатысып үлгеріңіздер',at:36.68}]},
+ {out:1.80,L:[{s:'n',t:'Достар,',at:0.00},{s:'B',t:'сіздерге жақсы',at:.28},{s:'wb',t:'жаңалығымыз бар!',at:.96}]},
+ {out:3.34,L:[{s:'bb',t:'BARAKA №1',at:1.88},{s:'n',t:'компаниясы',at:2.66}]},
+ {out:5.80,L:[{s:'wb',t:'жаңа өнімдерін',at:3.36},{s:'n',t:'сіздерге',at:4.28},{s:'B',t:'сыйға тартпақ',at:4.64}]},
+ {out:8.14,L:[{s:'n',t:'Бұл жолы біз',at:5.94},{s:'bb',t:'2 жеңімпазды',at:6.48},{s:'i',t:'анықтайтын боламыз',at:7.40}]},
+ {out:9.50,L:[{s:'n',t:'Екі',at:8.20},{s:'B',t:'ұтыс иесі',at:8.82},{s:'i',t:'болады',at:9.08}]},
+ {out:11.65,L:[{s:'n',t:'Сыйлыққа:',at:9.52},{s:'bb',t:'BARAKA семечкасы',at:10.68}]},
+ {out:13.10,L:[{s:'wb',t:'сухарики',at:11.80},{s:'i',t:'со вкусом шашлыка',at:12.30}]},
+ {out:15.10,L:[{s:'B',t:'премиум құрт,',at:13.12},{s:'B',t:'био құрт,',at:14.52}]},
+ {out:15.62,L:[{s:'bb',t:'Crispy сухарик',at:15.12}]},
+ {out:17.90,L:[{s:'n',t:'және',at:15.66},{s:'wb',t:'груша құрт',at:16.34},{s:'i',t:'смайликтерімен',at:17.24}]},
+ {out:19.98,L:[{s:'bb',t:'WOW Taste',at:18.30},{s:'n',t:'кукурузы бар',at:19.27}]},
+ {out:21.98,L:[{s:'B',t:'өте оңай!',at:21.48}]},
+ {out:30.55,L:[{s:'N',t:'28',cnt:28,at:28.77},{s:'bb',t:'ЖЕЛТОҚСАН',at:29.97}]},
+ {out:33.88,L:[{s:'n',t:'күні',at:30.59},{s:'B',t:'жеңімпазды',at:31.15},{s:'i',t:'бірге анықтаймыз',at:32.69}]},
+ {out:35.82,L:[{s:'n',t:'рандомайзер арқылы',at:33.91},{s:'wb',t:'кездейсоқ',at:34.71},{s:'i',t:'таңдаймыз',at:35.35}]},
+ {out:99,L:[{s:'B',t:'бақ сынаңыз!',at:35.91},{s:'bb',t:'Сәттілік!',at:36.37},{s:'n',t:'қатысып үлгеріңіздер',at:36.79}]},
 ];
 const LIST=[ // [source time, html]
- [22.02,'<b>BARAKA SHOP №1</b> парақшасына тіркеліңіз'],
- [24.16,'Соңғы 5 рилске <b>лайк</b> басыңыз'],
- [25.96,'<b>Коммент</b> жазыңыз'],
- [26.66,'Комментарийге <b>5 досыңызды</b> белгілеңіз'],
+ [22.07,'<b>BARAKA SHOP №1</b> парақшасына тіркеліңіз'],
+ [24.15,'Соңғы 5 рилске <b>лайк</b> басыңыз'],
+ [25.99,'<b>Коммент</b> жазыңыз'],
+ [26.51,'Комментарийге <b>5 досыңызды</b> белгілеңіз'],
 ];
-const LIST_IN=21.88, LIST_OUT=28.55, CARD_IN=19.50, CARD_OUT=21.0, BADGE=[0.15,5.75];
+const LIST_IN=21.98, LIST_OUT=28.45, CARD_IN=19.90, CARD_OUT=21.0, BADGE=[0.15,5.75];
 const GAP={n:10,i:10,B:6,N:-10,wb:16,bb:14};
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-cl(x),3),eb=(p,c=1.8)=>{p=cl(p);return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
 const stage=document.getElementById('stage'),groups=[];
@@ -41,7 +42,7 @@ const list=document.getElementById('list'),rows=LIST.map(([s,h],i)=>{const r=doc
  r.innerHTML=`<div class="ck"><span>${i+1}</span><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div><div class="tx">${h}</div>`;
  list.appendChild(r);return {r,at:o(s)};});
 const card=document.getElementById('card'),badge=document.getElementById('badge');
-window.CUES={card:[o(CARD_IN),o(CARD_OUT)],list:[o(LIST_IN),o(LIST_OUT)],rows:rows.map(r=>r.at),groups:groups.map(g=>g.items.map(i=>[i.at,i.l.s])),cuts:[o(1.62),o(5.86),o(19.80),o(28.0),o(33.46),o(35.80)]};
+window.CUES={card:[o(CARD_IN),o(CARD_OUT)],list:[o(LIST_IN),o(LIST_OUT)],rows:rows.map(r=>r.at),groups:groups.map(g=>g.items.map(i=>[i.at,i.l.s])),cuts:[o(1.70),o(5.84),o(19.95),o(28.5),o(33.89),o(35.85)]};
 window.render=function(t){
  // captions
  for(const g of groups){const f0=g.items[0].at;if(t<f0-.05||t>g.out+.3){g.el.style.display='none';continue;}g.el.style.display='flex';
@@ -64,7 +65,7 @@ window.render=function(t){
  if(t<li||lq>=1)list.style.display='none';else{list.style.display='block';list.style.opacity=cl((t-li)/.15)*(1-lq);
   list.style.transform=`translateY(${(1-eo(lp))*500+lq*60}px) scale(${1-lq*.05})`;list.style.filter=lq>0?`blur(${lq*12}px)`:'none';
   rows.forEach(({r,at},i)=>{const k=cl((t-at)/.3);r.style.opacity=k;r.style.transform=`translateX(${(1-eo(k))*-60}px)`;
-   const tick=cl((t-(rows[i+1]?rows[i+1].at:lo-.6)+.25)/.3);const ck=r.querySelector('.ck');ck.style.background=tick>0?'#2DBE6C':'#233C93';
+   const tick=cl((t-(rows[i+1]?rows[i+1].at:lo-.25)+.25)/.3);const ck=r.querySelector('.ck');ck.style.background=tick>0?'#2DBE6C':'#233C93';
    ck.querySelector('span').style.opacity=1-tick;ck.querySelector('path').style.strokeDashoffset=1-eo(tick);ck.style.transform=`scale(${1+.25*Math.sin(Math.PI*tick)})`;});}
 };
 window.ready=document.fonts.ready;

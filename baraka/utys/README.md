@@ -4,6 +4,7 @@ Raw selfie video (720x1280, 38 s) → edited 1080x1920 30 fps reel, `out/baraka_
 
 - `edit.json`: the cuts (pauses and camera-flip flashes removed) with a punch-in zoom per segment.
 - `build_base.py`: trims, zooms, upscales, grades and cleans the voice → base video.
+- `align.py` + `spoken.txt`: forced alignment (MMS-300m aligner, ONNX) of the spoken text, chunked between pauses; gives the word starts used as caption cues.
 - `overlay.html` / `overlay.js`: the graphics.
   - Captions in the zauyt reel style.
   - The «ҰТЫС» badge.

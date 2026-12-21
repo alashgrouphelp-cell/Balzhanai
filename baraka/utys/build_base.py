@@ -2,7 +2,8 @@
 import json,subprocess,sys
 E=json.load(open(__file__.rsplit('/',1)[0]+'/edit.json'));src,out=sys.argv[1:3]
 fc=[];cat=''
-for i,(a,b,z) in enumerate(E['segs']):
+for i,(a,b,z) in enumerate(E["segs"]):
+    a,b=round(a*30)/30,round(b*30)/30  # whole frames: no audio/video drift across cuts
     w=round(720/z/2)*2;h=round(1280/z/2)*2;x=(720-w)//2;y=int((1280-h)*0.35)
     fc.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,fps=30,crop={w}:{h}:{x}:{y},scale=1080:1920:flags=lanczos,setsar=1[v{i}]")
     fc.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.015,afade=t=out:st={b-a-0.015:.3f}:d=0.015[a{i}]")
