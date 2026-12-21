@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet" />
+<style>
+  /* Reel cover, 1080x1920. The profile grid shows the middle 1080x1440 (y 240-1680),
+     so every word sits inside that band. Style follows the account's existing covers. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  .cover { position: relative; width: 1080px; height: 1920px; font-family: "Montserrat", sans-serif; }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .shade { position: absolute; inset: 0;
+    background: linear-gradient(180deg,
+      rgba(22, 32, 64, 0.92) 0%, rgba(30, 44, 86, 0.82) 22%, rgba(40, 56, 100, 0.45) 40%,
+      rgba(40, 56, 100, 0) 55%, rgba(0, 0, 0, 0) 78%, rgba(15, 22, 45, 0.55) 100%); }
+  .text { position: absolute; left: 0; right: 0; top: 370px; text-align: center; color: #fff; }
+  .pill { display: inline-block; padding: 14px 40px 16px; border-radius: 22px;
+    background: #3d4e7d; border: 3px solid rgba(255, 255, 255, 0.85);
+    font-weight: 800; font-size: 46px; letter-spacing: 0.04em;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+  h1 { margin-top: 34px; font-weight: 900; font-size: 108px; line-height: 1.02; letter-spacing: -0.005em;
+    text-transform: uppercase; text-shadow: 0 6px 22px rgba(0, 0, 0, 0.45); }
+  .sub { margin-top: 30px; font-weight: 600; font-size: 38px; letter-spacing: 0.06em; opacity: 0.92;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5); }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <img class="photo" src="photo.jpg" alt="" />
+    <div class="shade"></div>
+    <div class="text">
+      <div class="pill">FCC</div>
+      <h1>Жеке тұрғын<br />үй кешені</h1>
+      <div class="sub">ЖАБЫН ПЛИТАЛАРЫ ОРНАТЫЛДЫ</div>
+    </div>
+  </div>
+</body>
+</html>
