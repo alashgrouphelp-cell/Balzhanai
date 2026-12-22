@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><title>Reel cover (grid style)</title>
+<style>
+@font-face{font-family:R;font-weight:900;src:url(fonts/rubik-cyrillic-900-normal.woff2)}
+@font-face{font-family:R;font-weight:900;src:url(fonts/rubik-cyrillic-ext-900-normal.woff2)}
+@font-face{font-family:R;font-weight:900;src:url(fonts/rubik-latin-900-normal.woff2)}
+@font-face{font-family:L;src:url(fonts/lobster-cyrillic-400-normal.woff2)}
+@font-face{font-family:L;src:url(fonts/lobster-cyrillic-ext-400-normal.woff2)}
+@font-face{font-family:L;src:url(fonts/lobster-latin-400-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#s{position:absolute;inset:0;background:#2D4289}
+svg{position:absolute;left:0;top:0}
+#head{position:absolute;left:0;top:290px;width:1080px;transform:rotate(-4deg);display:flex;flex-direction:column;align-items:center}
+.ln{display:flex;justify-content:center;line-height:1.05}
+.b{font-family:R;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.005em;white-space:nowrap;
+ text-shadow:0 6px 0 rgba(15,25,70,.35)}
+.sc{font-family:L;color:#fff;white-space:nowrap;text-shadow:0 5px 0 rgba(15,25,70,.3)}
+#photo{position:absolute;left:105px;top:790px;width:870px;height:850px;border-radius:42px;overflow:hidden;
+ background:url(src/photo.jpg) center/cover;box-shadow:0 26px 50px rgba(10,18,55,.55)}
+</style></head><body>
+<div id="s">
+ <!-- dotted swirls -->
+ <svg width="1080" height="1920" fill="none" stroke-linecap="round">
+  <g stroke="#ffffff" stroke-opacity=".55" stroke-width="7" stroke-dasharray="1 20">
+   <path d="M-20 700 C 60 640, 40 560, 20 480"/>
+   <path d="M1100 1520 C 1010 1600, 1060 1700, 990 1780"/>
+   <path d="M40 1700 C 120 1660, 160 1740, 260 1720"/>
+  </g>
+  <!-- green rays near the first line -->
+  <g stroke="#2FBF5B" stroke-width="12">
+   <path d="M70 250 L105 305"/><path d="M150 215 L155 285"/><path d="M230 230 L200 290"/>
+  </g>
+  <g stroke="#2FBF5B" stroke-width="12">
+   <path d="M930 700 L965 745"/><path d="M985 660 L1045 690"/>
+  </g>
+ </svg>
+ <div id="head">
+  <div class="ln"><span class="b" style="font-size:118px">Ендігі жолы</span></div>
+  <div class="ln" style="margin-top:-6px;gap:26px;align-items:baseline"><span class="sc" style="font-size:128px">точно</span><span class="b" style="font-size:112px">мен</span></div>
+  <div class="ln" style="margin-top:4px;position:relative"><span class="b" style="font-size:124px;position:relative;z-index:1">төлеймін</span>
+   <svg viewBox="0 0 800 200" width="800" height="200" fill="none" stroke="#2FBF5B" stroke-width="9" stroke-linecap="round" style="position:absolute;left:50%;top:50%;margin:-100px 0 0 -400px;overflow:visible">
+    <path d="M60 118 C 70 60, 330 30, 520 38 C 700 46, 790 92, 760 140 C 720 196, 330 200, 160 178 C 40 162, 10 116, 70 84 C 160 38, 420 28, 600 44"/>
+   </svg></div>
+ </div>
+ <div id="photo"></div>
+</div>
+</body></html>
