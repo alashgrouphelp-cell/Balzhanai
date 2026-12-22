@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><title>Reel cover (text behind player)</title>
+<style>
+@font-face{font-family:R;font-weight:900;src:url(fonts/rubik-cyrillic-900-normal.woff2)}
+@font-face{font-family:R;font-weight:900;src:url(fonts/rubik-cyrillic-ext-900-normal.woff2)}
+@font-face{font-family:R;font-weight:900;src:url(fonts/rubik-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+.ph{position:absolute;left:0;top:-20px;width:1080px}
+#big{position:absolute;left:0;width:1080px;top:262px;text-align:center;font-family:R;font-weight:900;font-size:214px;line-height:1;color:#2D4289;letter-spacing:-.01em;
+ text-shadow:0 10px 30px rgba(20,25,60,.25)}
+#shade{position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(to top,rgba(8,14,40,.85) 0%,rgba(8,14,40,.55) 45%,rgba(8,14,40,0) 100%)}
+#txt{position:absolute;left:0;width:1080px;top:1548px;text-align:center;font-family:R;font-weight:900;text-transform:uppercase;color:#fff;font-size:58px;
+ line-height:1.1;text-shadow:0 4px 18px rgba(0,0,0,.55)}
+#txt .g{display:inline-block;background:#009346;padding:0 20px 4px;border-radius:14px;margin-left:4px;text-shadow:none}
+</style></head><body>
+<img class="ph" src="src/frame.jpg">
+<div id="big">BARAKA</div>
+<img class="ph" src="src/player.png">
+<div id="shade"></div>
+<div id="txt">— алға ұмтылғандарға<br>күш беретін <span class="g">таңдау</span></div>
+</body></html>
