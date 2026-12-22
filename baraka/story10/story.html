@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><title>BARAKA team story</title>
+<style>
+@font-face{font-family:R;font-weight:900;src:url(fonts/rubik-cyrillic-900-normal.woff2)}
+@font-face{font-family:R;font-weight:900;src:url(fonts/rubik-cyrillic-ext-900-normal.woff2)}
+@font-face{font-family:R;font-weight:900;src:url(fonts/rubik-latin-900-normal.woff2)}
+@font-face{font-family:L;src:url(fonts/lobster-cyrillic-400-normal.woff2)}
+@font-face{font-family:L;src:url(fonts/lobster-cyrillic-ext-400-normal.woff2)}
+@font-face{font-family:L;src:url(fonts/lobster-latin-400-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#bg{position:absolute;inset:0;background:url(src/blur.jpg) center/cover}
+#tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(45,66,137,.92) 0%,rgba(45,66,137,.78) 45%,rgba(45,66,137,.92) 100%)}
+#head{position:absolute;left:0;width:1080px;top:270px;text-align:center;color:#fff}
+.b{font-family:R;font-weight:900;text-transform:uppercase;text-shadow:0 6px 0 rgba(15,25,70,.35)}
+.sc{font-family:L;text-shadow:0 5px 0 rgba(15,25,70,.3)}
+#photo{position:absolute;left:40px;top:700px;width:1000px;height:666px;border-radius:40px;overflow:hidden;
+ background:url(src/team.jpg) center/cover;box-shadow:0 28px 60px rgba(8,14,45,.6);border:6px solid #fff}
+.g{display:inline-block;background:#009346;padding:4px 26px 10px;border-radius:18px;transform:rotate(-2deg);text-shadow:none;box-shadow:0 10px 24px rgba(8,14,45,.4)}
+#logo{position:absolute;left:390px;top:1470px;width:300px;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 10px 20px rgba(8,14,45,.5))}
+</style></head><body>
+<div id="bg"></div><div id="tint"></div>
+<div id="head">
+ <div class="b" style="font-size:120px;line-height:1">BARAKA —</div>
+ <div class="b" style="font-size:66px;line-height:1.1;margin-top:18px">алға ұмтылғандарға</div>
+ <div style="margin-top:10px;display:flex;justify-content:center;align-items:center;gap:22px">
+  <span class="sc" style="font-size:84px">күш беретін</span>
+  <span class="b g" style="font-size:70px">таңдау</span>
+ </div>
+</div>
+<div id="photo"></div>
+<img id="logo" src="src/logo.png">
+</body></html>
