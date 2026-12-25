@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="kk" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Story for FCC. Photo = a clean crop of the client's clip (assets/source.mov, frame at 3 s,
+         below their burned-in caption); logo = cut from the same frame. */
+      @font-face { font-family: "Gotham"; font-style: italic; font-weight: 500;
+                   src: url("assets/fonts/Gotham-MediumItalic.ttf") format("truetype"); }
+      :root {
+        --brand: #3c4d7d;
+        --brand-deep: #1f2b52;
+        --ink: #ffffff;
+        --font: "Gotham", sans-serif;
+        --heavy: "Montserrat", sans-serif;
+        --wa: #14a34c;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-deep); }
+      #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: var(--font);
+              background: linear-gradient(180deg, #2c3a68 0%, var(--brand) 22%, var(--brand-deep) 100%); }
+
+      #photoWrap { position: absolute; left: 0; right: 0; top: 520px; height: 1400px; overflow: hidden; }
+      #photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+               transform-origin: 55% 45%; }
+      /* photo melts into the blue panel above and gets a soft floor below */
+      #photoWrap::after { content: ""; position: absolute; inset: 0;
+        background: linear-gradient(180deg, var(--brand) 0%, rgba(60,77,125,0.55) 9%, rgba(60,77,125,0) 22%,
+                                    rgba(15,22,45,0) 70%, rgba(15,22,45,0.55) 100%); }
+
+      .scene { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+      .top { position: absolute; left: 70px; right: 70px; top: 240px;
+             display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--ink); }
+      .small { font-style: italic; font-weight: 500; font-size: 50px; line-height: 1.2;
+               text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+      .big { font-family: var(--heavy); font-weight: 900; text-transform: uppercase; line-height: 1.0;
+             text-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+      .q .big { font-size: 104px; margin: 10px 0; }
+      .mark { display: inline-block; background: #fff; color: var(--brand); padding: 4px 22px 8px; border-radius: 16px;
+              text-shadow: none; }
+
+      .brandRow { display: flex; align-items: center; gap: 30px; }
+      #logo { width: 168px; height: 168px; border-radius: 50%; border: 5px solid #fff;
+              box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+      .fcc { font-size: 170px; letter-spacing: 0.02em; }
+      .tag { margin-top: 18px; font-family: var(--heavy); font-weight: 800; font-size: 52px; text-transform: uppercase; }
+
+      .gost { font-size: 150px; }
+      .range { font-size: 112px; margin-top: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+      /* CTA card sits over the photo, clear of the story UI at the bottom */
+      .card { position: absolute; left: 80px; right: 80px; top: 1010px; padding: 54px 50px 50px;
+              border-radius: 40px; background: rgba(255,255,255,0.96); color: var(--brand-deep); text-align: center;
+              box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+      .card .k { font-family: var(--heavy); font-weight: 800; font-size: 46px; text-transform: uppercase; line-height: 1.1; }
+      .pill { display: inline-flex; align-items: center; gap: 18px; margin-top: 30px; padding: 22px 44px;
+              border-radius: 999px; background: var(--wa); color: #fff; font-family: var(--heavy); font-weight: 900;
+              font-size: 64px; letter-spacing: 0.01em; box-shadow: 0 10px 24px rgba(37,211,102,0.4); }
+      .pill svg { width: 66px; height: 66px; }
+      .card .addr { margin-top: 28px; font-style: italic; font-weight: 500; font-size: 34px; color: #3c4d7d; }
+      .card .ig { margin-top: 8px; font-family: var(--heavy); font-weight: 700; font-size: 34px; color: #3c4d7d; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
+      <div id="photoWrap"><img id="photo" src="assets/slabs.jpg" alt="" /></div>
+
+      <!-- 1 · the question from their clip -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="4.2" data-track-index="1">
+        <div class="top q">
+          <div class="small l1">Жабын плиталарын</div>
+          <div class="big l2"><span class="mark">қай зауыттан</span></div>
+          <div class="small l3">аларыңызды білмей жүрсіз бе?</div>
+        </div>
+      </div>
+
+      <!-- 2 · answer -->
+      <div id="s2" class="scene clip" data-start="4.2" data-duration="3.9" data-track-index="1">
+        <div class="top">
+          <div class="brandRow b1"><img id="logo" src="assets/logo.png" alt="" /><div class="big fcc">FCC</div></div>
+          <div class="tag b2">тікелей зауыттан</div>
+          <div class="small b3">делдалсыз · Шымкент</div>
+        </div>
+      </div>
+
+      <!-- 3 · facts -->
+      <div id="s3" class="scene clip" data-start="8.1" data-duration="3.6" data-track-index="1">
+        <div class="top">
+          <div class="big gost g1">ГОСТ</div>
+          <div class="small g2">бойынша жабын плиталары</div>
+          <div class="big range g3"><span id="nA">1,8</span> – <span id="nB">7,6</span> м</div>
+        </div>
+      </div>
+
+      <!-- 4 · call to action -->
+      <div id="s4" class="scene clip" data-start="11.7" data-duration="4.3" data-track-index="1">
+        <div class="top">
+          <div class="big gost c0" style="font-size:96px">Бағасын</div>
+          <div class="small c00">білу үшін жазыңыз</div>
+        </div>
+        <div class="card c1">
+          <div class="k">WhatsApp</div>
+          <div class="pill c2">
+            <svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>
+            8 700 408 55 55
+          </div>
+          <div class="addr">Жұлдыз индустриялық аймағы, 165/3, Шымкент</div>
+          <div class="ig">@first_concrete_company</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out";
+
+      // slow camera push on the still photo across the whole story
+      tl.fromTo("#photo", { scale: 1.0 }, { scale: 1.12, duration: 16, ease: "none" }, 0);
+
+      // 1
+      tl.from("#s1 .l1", { y: 30, opacity: 0, duration: 0.5, ease: E }, 0.2);
+      tl.from("#s1 .l2", { scale: 1.35, opacity: 0, duration: 0.55, ease: "back.out(1.8)" }, 0.6);
+      tl.from("#s1 .l3", { y: 30, opacity: 0, duration: 0.5, ease: E }, 1.1);
+      tl.to("#s1 .top", { y: -30, opacity: 0, duration: 0.35, ease: "power2.in" }, 3.85);
+
+      // 2
+      tl.from("#s2 .b1", { scale: 1.3, opacity: 0, duration: 0.55, ease: "back.out(1.7)" }, 4.3);
+      tl.from("#logo", { rotation: -120, duration: 0.8, ease: E }, 4.3);
+      tl.from("#s2 .b2", { y: 30, opacity: 0, duration: 0.45, ease: E }, 4.9);
+      tl.from("#s2 .b3", { y: 30, opacity: 0, duration: 0.45, ease: E }, 5.3);
+      tl.to("#s2 .top", { y: -30, opacity: 0, duration: 0.35, ease: "power2.in" }, 7.75);
+
+      // 3 — numbers roll 1,0→1,8 and 1,8→7,6
+      tl.from("#s3 .g1", { scale: 1.35, opacity: 0, duration: 0.5, ease: "back.out(1.8)" }, 8.2);
+      tl.from("#s3 .g2", { y: 30, opacity: 0, duration: 0.45, ease: E }, 8.6);
+      tl.from("#s3 .g3", { y: 40, opacity: 0, duration: 0.45, ease: E }, 9.0);
+      const fmt = (v) => v.toFixed(1).replace(".", ",");
+      const a = { v: 1.0 }, b = { v: 1.8 };
+      const nA = document.getElementById("nA"), nB = document.getElementById("nB");
+      tl.fromTo(a, { v: 1.0 }, { v: 1.8, duration: 0.8, ease: "power2.out",
+        onUpdate: () => { nA.textContent = fmt(a.v); } }, 9.0);
+      tl.fromTo(b, { v: 1.8 }, { v: 7.6, duration: 1.3, ease: "power2.out",
+        onUpdate: () => { nB.textContent = fmt(b.v); } }, 9.4);
+      tl.to("#s3 .top", { y: -30, opacity: 0, duration: 0.35, ease: "power2.in" }, 11.35);
+
+      // 4
+      tl.from("#s4 .c0", { scale: 1.3, opacity: 0, duration: 0.5, ease: "back.out(1.8)" }, 11.8);
+      tl.from("#s4 .c00", { y: 30, opacity: 0, duration: 0.45, ease: E }, 12.1);
+      tl.from("#s4 .c1", { y: 120, opacity: 0, duration: 0.6, ease: E }, 12.3);
+      tl.from("#s4 .c2", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(2)" }, 12.75);
+      tl.to("#s4 .c2", { scale: 1.06, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, 13.6);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
