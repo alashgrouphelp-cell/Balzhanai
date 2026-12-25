@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="kk" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Story 3 for FCC. Photo = the client's clip (assets/source.mov, static), cropped above its
+         burned-in caption. The client asked for text straight on the photo: no panels, no cards. */
+      @font-face { font-family: "Gotham"; font-style: italic; font-weight: 500;
+                   src: url("assets/fonts/Gotham-MediumItalic.ttf") format("truetype"); }
+      :root { --ink: #fff; --font: "Gotham", sans-serif; --heavy: "Montserrat", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: var(--font); }
+      #photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 40%; }
+
+      .scene { position: absolute; inset: 0; }
+      .txt { position: absolute; left: 60px; right: 60px; top: 300px;
+             display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--ink); }
+      .small { font-style: italic; font-weight: 500; font-size: 52px; line-height: 1.2;
+               text-shadow: 0 2px 4px rgba(0,0,0,0.9), 0 0 18px rgba(0,0,0,0.75), 0 0 36px rgba(0,0,0,0.4); }
+      .big { font-family: var(--heavy); font-weight: 900; text-transform: uppercase; line-height: 1.0; margin: 6px 0;
+             text-shadow: 0 3px 0 rgba(0,0,0,0.35), 0 6px 26px rgba(0,0,0,0.7), 0 0 50px rgba(0,0,0,0.35); }
+      .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .wa { display: inline-flex; align-items: center; gap: 20px; }
+      .wa svg { width: 92px; height: 92px; filter: drop-shadow(0 4px 14px rgba(0,0,0,0.6)); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+      <img id="photo" src="assets/photo.jpg" alt="" />
+
+      <div id="s1" class="scene clip" data-start="0" data-duration="2.9" data-track-index="1">
+        <div class="txt">
+          <div class="small a1">First Concrete Company</div>
+          <div class="big a2" style="font-size:118px">тікелей</div>
+          <div class="big a3" style="font-size:118px">зауыттан</div>
+        </div>
+      </div>
+
+      <div id="s2" class="scene clip" data-start="2.9" data-duration="2.7" data-track-index="1">
+        <div class="txt">
+          <div class="big b1" style="font-size:150px">тиімді</div>
+          <div class="small b2" style="font-size:72px">бағамен!</div>
+        </div>
+      </div>
+
+      <div id="s3" class="scene clip" data-start="5.6" data-duration="2.9" data-track-index="1">
+        <div class="txt">
+          <div class="big c1" style="font-size:150px">ГОСТ</div>
+          <div class="small c2">бойынша жабын плиталары</div>
+          <div class="big num c3" style="font-size:112px"><span id="nA">1,8</span> – <span id="nB">7,6</span> м</div>
+        </div>
+      </div>
+
+      <div id="s4" class="scene clip" data-start="8.5" data-duration="3.5" data-track-index="1">
+        <div class="txt">
+          <div class="small d1">Бағасын білу үшін жазыңыз</div>
+          <div class="big wa d2" style="font-size:104px">
+            <svg viewBox="0 0 32 32" fill="#25d366" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>
+            WhatsApp
+          </div>
+          <div class="big num d3" style="font-size:96px">8 700 408 55 55</div>
+          <div class="small d4" style="font-size:40px;margin-top:10px">@first_concrete_company</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", POP = "back.out(1.8)";
+      const IN = (sel, t) => tl.from(sel, { y: 30, opacity: 0, duration: 0.35, ease: E }, t);
+      const BIG = (sel, t) => tl.from(sel, { scale: 1.35, opacity: 0, duration: 0.4, ease: POP }, t);
+      const OUT = (sel, t) => tl.to(sel, { y: -30, opacity: 0, duration: 0.25, ease: "power2.in" }, t);
+
+      // slow push on the still photo
+      tl.fromTo("#photo", { scale: 1.0 }, { scale: 1.1, duration: 12, ease: "none" }, 0);
+
+      IN("#s1 .a1", 0.1); BIG("#s1 .a2", 0.35); BIG("#s1 .a3", 0.6);
+      OUT("#s1 .txt", 2.65);
+
+      BIG("#s2 .b1", 2.95); IN("#s2 .b2", 3.3);
+      OUT("#s2 .txt", 5.35);
+
+      BIG("#s3 .c1", 5.65); IN("#s3 .c2", 5.9); IN("#s3 .c3", 6.15);
+      const fmt = (v) => v.toFixed(1).replace(".", ",");
+      const a = { v: 1.0 }, b = { v: 1.8 };
+      const nA = document.getElementById("nA"), nB = document.getElementById("nB");
+      tl.fromTo(a, { v: 1.0 }, { v: 1.8, duration: 0.6, ease: "power2.out", onUpdate: () => { nA.textContent = fmt(a.v); } }, 6.15);
+      tl.fromTo(b, { v: 1.8 }, { v: 7.6, duration: 0.9, ease: "power2.out", onUpdate: () => { nB.textContent = fmt(b.v); } }, 6.45);
+      OUT("#s3 .txt", 8.25);
+
+      IN("#s4 .d1", 8.55); BIG("#s4 .d2", 8.8); IN("#s4 .d3", 9.1); IN("#s4 .d4", 9.35);
+      tl.to("#s4 .d3", { scale: 1.06, duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 9.8);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
