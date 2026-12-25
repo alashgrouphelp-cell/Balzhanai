@@ -42,7 +42,7 @@
               text-shadow: none; }
 
       .brandRow { display: flex; align-items: center; gap: 30px; }
-      #logo { width: 168px; height: 168px; border-radius: 50%; border: 5px solid #fff;
+      #logo { width: 176px; height: 176px; border-radius: 50%; border: 6px solid #fff; background: #fff;
               box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
       .fcc { font-size: 170px; letter-spacing: 0.02em; }
       .tag { margin-top: 18px; font-family: var(--heavy); font-weight: 800; font-size: 52px; text-transform: uppercase; }
@@ -64,11 +64,11 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
       <div id="photoWrap"><img id="photo" src="assets/slabs.jpg" alt="" /></div>
 
       <!-- 1 · the question from their clip -->
-      <div id="s1" class="scene clip" data-start="0" data-duration="4.2" data-track-index="1">
+      <div id="s1" class="scene clip" data-start="0" data-duration="2.8" data-track-index="1">
         <div class="top q">
           <div class="small l1">Жабын плиталарын</div>
           <div class="big l2"><span class="mark">қай зауыттан</span></div>
@@ -77,7 +77,7 @@
       </div>
 
       <!-- 2 · answer -->
-      <div id="s2" class="scene clip" data-start="4.2" data-duration="3.9" data-track-index="1">
+      <div id="s2" class="scene clip" data-start="2.8" data-duration="2.5" data-track-index="1">
         <div class="top">
           <div class="brandRow b1"><img id="logo" src="assets/logo.png" alt="" /><div class="big fcc">FCC</div></div>
           <div class="tag b2">тікелей зауыттан</div>
@@ -86,7 +86,7 @@
       </div>
 
       <!-- 3 · facts -->
-      <div id="s3" class="scene clip" data-start="8.1" data-duration="3.6" data-track-index="1">
+      <div id="s3" class="scene clip" data-start="5.3" data-duration="2.7" data-track-index="1">
         <div class="top">
           <div class="big gost g1">ГОСТ</div>
           <div class="small g2">бойынша жабын плиталары</div>
@@ -95,7 +95,7 @@
       </div>
 
       <!-- 4 · call to action -->
-      <div id="s4" class="scene clip" data-start="11.7" data-duration="4.3" data-track-index="1">
+      <div id="s4" class="scene clip" data-start="8.0" data-duration="4.0" data-track-index="1">
         <div class="top">
           <div class="big gost c0" style="font-size:96px">Бағасын</div>
           <div class="small c00">білу үшін жазыңыз</div>
@@ -118,41 +118,41 @@
       const E = "power3.out";
 
       // slow camera push on the still photo across the whole story
-      tl.fromTo("#photo", { scale: 1.0 }, { scale: 1.12, duration: 16, ease: "none" }, 0);
+      tl.fromTo("#photo", { scale: 1.0 }, { scale: 1.1, duration: 12, ease: "none" }, 0);
+      const OUT = (sel, t) => tl.to(sel, { y: -30, opacity: 0, duration: 0.25, ease: "power2.in" }, t);
 
       // 1
-      tl.from("#s1 .l1", { y: 30, opacity: 0, duration: 0.5, ease: E }, 0.2);
-      tl.from("#s1 .l2", { scale: 1.35, opacity: 0, duration: 0.55, ease: "back.out(1.8)" }, 0.6);
-      tl.from("#s1 .l3", { y: 30, opacity: 0, duration: 0.5, ease: E }, 1.1);
-      tl.to("#s1 .top", { y: -30, opacity: 0, duration: 0.35, ease: "power2.in" }, 3.85);
+      tl.from("#s1 .l1", { y: 30, opacity: 0, duration: 0.35, ease: E }, 0.05);
+      tl.from("#s1 .l2", { scale: 1.35, opacity: 0, duration: 0.4, ease: "back.out(1.8)" }, 0.3);
+      tl.from("#s1 .l3", { y: 30, opacity: 0, duration: 0.35, ease: E }, 0.6);
+      OUT("#s1 .top", 2.55);
 
       // 2
-      tl.from("#s2 .b1", { scale: 1.3, opacity: 0, duration: 0.55, ease: "back.out(1.7)" }, 4.3);
-      tl.from("#logo", { rotation: -120, duration: 0.8, ease: E }, 4.3);
-      tl.from("#s2 .b2", { y: 30, opacity: 0, duration: 0.45, ease: E }, 4.9);
-      tl.from("#s2 .b3", { y: 30, opacity: 0, duration: 0.45, ease: E }, 5.3);
-      tl.to("#s2 .top", { y: -30, opacity: 0, duration: 0.35, ease: "power2.in" }, 7.75);
+      tl.from("#s2 .b1", { scale: 1.3, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 2.82);
+      tl.from("#logo", { rotation: -120, duration: 0.6, ease: E }, 2.82);
+      tl.from("#s2 .b2", { y: 30, opacity: 0, duration: 0.35, ease: E }, 3.15);
+      tl.from("#s2 .b3", { y: 30, opacity: 0, duration: 0.35, ease: E }, 3.4);
+      OUT("#s2 .top", 5.05);
 
       // 3 — numbers roll 1,0→1,8 and 1,8→7,6
-      tl.from("#s3 .g1", { scale: 1.35, opacity: 0, duration: 0.5, ease: "back.out(1.8)" }, 8.2);
-      tl.from("#s3 .g2", { y: 30, opacity: 0, duration: 0.45, ease: E }, 8.6);
-      tl.from("#s3 .g3", { y: 40, opacity: 0, duration: 0.45, ease: E }, 9.0);
+      tl.from("#s3 .g1", { scale: 1.35, opacity: 0, duration: 0.4, ease: "back.out(1.8)" }, 5.32);
+      tl.from("#s3 .g2", { y: 30, opacity: 0, duration: 0.35, ease: E }, 5.55);
+      tl.from("#s3 .g3", { y: 40, opacity: 0, duration: 0.35, ease: E }, 5.8);
       const fmt = (v) => v.toFixed(1).replace(".", ",");
       const a = { v: 1.0 }, b = { v: 1.8 };
       const nA = document.getElementById("nA"), nB = document.getElementById("nB");
-      tl.fromTo(a, { v: 1.0 }, { v: 1.8, duration: 0.8, ease: "power2.out",
-        onUpdate: () => { nA.textContent = fmt(a.v); } }, 9.0);
-      tl.fromTo(b, { v: 1.8 }, { v: 7.6, duration: 1.3, ease: "power2.out",
-        onUpdate: () => { nB.textContent = fmt(b.v); } }, 9.4);
-      tl.to("#s3 .top", { y: -30, opacity: 0, duration: 0.35, ease: "power2.in" }, 11.35);
+      tl.fromTo(a, { v: 1.0 }, { v: 1.8, duration: 0.6, ease: "power2.out",
+        onUpdate: () => { nA.textContent = fmt(a.v); } }, 5.8);
+      tl.fromTo(b, { v: 1.8 }, { v: 7.6, duration: 0.9, ease: "power2.out",
+        onUpdate: () => { nB.textContent = fmt(b.v); } }, 6.1);
+      OUT("#s3 .top", 7.75);
 
       // 4
-      tl.from("#s4 .c0", { scale: 1.3, opacity: 0, duration: 0.5, ease: "back.out(1.8)" }, 11.8);
-      tl.from("#s4 .c00", { y: 30, opacity: 0, duration: 0.45, ease: E }, 12.1);
-      tl.from("#s4 .c1", { y: 120, opacity: 0, duration: 0.6, ease: E }, 12.3);
-      tl.from("#s4 .c2", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(2)" }, 12.75);
-      tl.to("#s4 .c2", { scale: 1.06, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, 13.6);
-
+      tl.from("#s4 .c0", { scale: 1.3, opacity: 0, duration: 0.4, ease: "back.out(1.8)" }, 8.02);
+      tl.from("#s4 .c00", { y: 30, opacity: 0, duration: 0.35, ease: E }, 8.2);
+      tl.from("#s4 .c1", { y: 120, opacity: 0, duration: 0.45, ease: E }, 8.3);
+      tl.from("#s4 .c2", { scale: 0.7, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 8.6);
+      tl.to("#s4 .c2", { scale: 1.06, duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 9.2);
       window.__timelines["main"] = tl;
     </script>
   </body>
