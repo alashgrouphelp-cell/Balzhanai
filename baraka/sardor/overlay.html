@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Sardor interview overlay</title>
+<style>
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-cyrillic-800-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:900;src:url(fonts/inter-cyrillic-900-normal.woff2)}
+@font-face{font-family:I;font-weight:900;src:url(fonts/inter-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:I,sans-serif}
+#top{position:absolute;left:0;width:1080px;top:180px;display:flex;flex-direction:column;align-items:center;gap:14px}
+#q{background:#fff;color:#2D4289;font-weight:900;font-size:48px;line-height:1.15;text-align:center;padding:18px 34px 22px;border-radius:26px;max-width:960px;
+ box-shadow:0 12px 30px rgba(5,10,35,.35)}
+#n{background:#009346;color:#fff;font-weight:800;font-size:38px;padding:8px 28px 12px;border-radius:999px;box-shadow:0 10px 24px rgba(5,10,35,.35)}
+#sub{position:absolute;left:60px;right:60px;top:1330px;text-align:center;color:#fff;font-weight:900;font-size:60px;line-height:1.12;
+ -webkit-text-stroke:10px #0d1430;paint-order:stroke fill;text-shadow:0 6px 16px rgba(0,0,0,.45)}
+</style></head><body>
+<div id="top"><div id="q">Что сегодня происходит<br>в BARAKA GROUP?</div><div id="n">Сардор Юлчиев</div></div>
+<div id="sub"></div>
+<script>
+const SUB=[[0.00,'Всем привет, дорогие друзья!'],[1.04,'Мы сегодня собрались'],[2.30,'с топ-менеджерами компании'],[4.36,'Baraka Group.'],
+[5.22,'Сегодня будем согласовывать'],[6.58,'стратегические цели организации,'],[8.84,'которые последние четыре месяца'],[11.60,'были согласованы'],
+[13.22,'с советом учредителей,'],[15.90,'собственников, можно сказать.'],[17.26,'Я, по сути, сегодня'],[18.16,'фасилитирую этот процесс.'],
+[20.24,'Все воодушевлены,'],[22.86,'я вижу.'],[24.14,'Настрой у нас'],[24.86,'максимально боевой.'],[26.62,'Мы готовы добиваться'],
+[28.62,'поставленных целей.'],[30.64,'Команда, можно сказать,'],[32.00,'что она собрана.'],[32.96,'На этом работа'],[33.92,'продолжается у нас.'],
+[35.66,'Спасибо!'],[36.80,'']];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eBk=(p,c=1.8)=>1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2);
+const sub=document.getElementById('sub'),top_=document.getElementById('top');let cur=-1;
+window.render=t=>{
+ const k=Math.max(0,cl(t/.45));top_.style.opacity=cl(t/.2);top_.style.transform=`translateY(${(1-eBk(k,1.6))*-30}px)`;
+ let i=0;while(i+1<SUB.length&&SUB[i+1][0]<=t)i++;
+ if(i!==cur){sub.textContent=SUB[i][1];cur=i;}
+ const p=cl((t-SUB[i][0])/.18);sub.style.transform=`scale(${.85+.15*eBk(p,2)})`;sub.style.opacity=cl((t-SUB[i][0])/.06);
+};
+window.ready=document.fonts.ready;
+</script>
+</body></html>
