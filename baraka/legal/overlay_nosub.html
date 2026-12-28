@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Legal interview overlay</title>
+<style>
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-cyrillic-800-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:900;src:url(fonts/inter-cyrillic-900-normal.woff2)}
+@font-face{font-family:I;font-weight:900;src:url(fonts/inter-cyrillic-ext-900-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:I;font-weight:800;src:url(fonts/inter-cyrillic-ext-800-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:I;font-weight:900;src:url(fonts/inter-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:I,sans-serif}
+#top{position:absolute;left:78px;width:921px;top:236px;display:flex;flex-direction:column;align-items:center;gap:8px}
+#q{background:#fff;color:#2D4289;font-weight:900;font-size:38px;line-height:1.12;text-align:center;padding:12px 28px 15px;border-radius:22px;max-width:900px;
+ box-shadow:0 12px 30px rgba(5,10,35,.35)}
+#n{background:#009346;color:#fff;font-weight:800;font-size:31px;padding:5px 22px 8px;border-radius:999px;box-shadow:0 10px 24px rgba(5,10,35,.35)}
+#sub{position:absolute;left:204px;width:672px;top:1300px;text-align:center;color:#fff;font-weight:900;font-size:50px;line-height:1.12;
+ -webkit-text-stroke:10px #0d1430;paint-order:stroke fill;text-shadow:0 6px 16px rgba(0,0,0,.45)}
+</style></head><body>
+<div id="top"><div id="q"></div><div id="n">Ерден Ерғалиевич</div></div>
+<div id="sub"></div>
+<script>
+const SUB=[[0,""]];
+const QS=[[0,"Насколько юридическая защита<br>актуальна для больших компаний?"],[35.667,"Какие у вас планы<br>в BARAKA GROUP?"]];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eBk=(p,c=1.8)=>1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2);
+const sub=document.getElementById('sub'),top_=document.getElementById('top');let cur=-1;
+const q=document.getElementById('q');let cq=-1;
+window.render=t=>{
+ let j=0;while(j+1<QS.length&&QS[j+1][0]<=t)j++;
+ if(j!==cq){q.innerHTML=QS[j][1];cq=j;}
+ const tq=t-QS[j][0],k=cl(tq/.45);top_.style.opacity=j===0?cl(tq/.2):1;
+ top_.style.transform=j===0?`translateY(${(1-eBk(k,1.6))*-30}px)`:'none';
+ q.style.transform=`scale(${.8+.2*eBk(k,1.8)})`;
+ let i=0;while(i+1<SUB.length&&SUB[i+1][0]<=t)i++;
+ if(i!==cur){sub.textContent=SUB[i][1];cur=i;}
+ const p=cl((t-SUB[i][0])/.18);sub.style.transform=`scale(${.85+.15*eBk(p,2)})`;sub.style.opacity=cl((t-SUB[i][0])/.06);
+};
+window.ready=document.fonts.ready;
+</script>
+</body></html>
