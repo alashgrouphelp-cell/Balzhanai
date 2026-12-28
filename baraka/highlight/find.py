@@ -29,7 +29,8 @@ for row in SEL:
         A=[n(x) for x in a.split()];Bw=[n(x) for x in b.split()]
         i=next(i for i in range(pos,len(toks)) if [x[2] for x in toks[i:i+len(A)]]==A)
         j=next(j for j in range(i,len(toks)) if [x[2] for x in toks[j:j+len(Bw)]]==Bw)+len(Bw)-1
-        out.append([k,round(toks[i][0]-0.08,2),round(toks[j][1]+0.15,2),' '.join(x[3] for x in toks[i:j+1])]);pos=j+1
+        nx=toks[j+1][0] if j+1<len(toks) else toks[j][1]+0.6;pv=toks[i-1][1] if i>0 else 0
+        out.append([k,round(max(pv+0.02,toks[i][0]-0.2),2),round(min(nx-0.03,toks[j][1]+0.45),2),' '.join(x[3] for x in toks[i:j+1])]);pos=j+1
 json.dump(out,open(sys.argv[1].replace('sel.json','segs.json'),'w'),ensure_ascii=False,indent=0)
 for o in out: print('%-9s %6.2f %6.2f %s'%tuple(o))
 print('total %.1f s'%sum(o[2]-o[1] for o in out))

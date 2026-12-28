@@ -10,7 +10,7 @@ for i,(k,a,b) in enumerate(M):
     a,b=q(a),q(b);d=b-a;first=i==0 or M[i-1][0]!=k;last=i==len(M)-1 or M[i+1][0]!=k
     vf=['fps=30'];af=[]
     vf+= [f'fade=t=in:d={F}'] if first and i>0 else [];vf+= [f'fade=t=out:st={d-F:.3f}:d={F}'] if last and i<len(M)-1 else []
-    af=[f'afade=t=in:d={F if first and i>0 else 0.04}',f'afade=t=out:st={d-(F if last else 0.06):.3f}:d={F if last else 0.06}']
+    af=[f'afade=t=in:d=0.03',f'afade=t=out:st={d-0.05:.3f}:d=0.05']
     o=f'{tmp}/p{i:03d}.mov'
     subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(a),'-to',str(b),'-i',f'../all/nosub/{k}.mp4','-vf',','.join(vf),'-af',','.join(af),
       '-c:v','libx264','-crf','12','-preset','medium','-pix_fmt','yuv420p','-c:a','pcm_s16le','-ar','48000',o],check=True);L.append(f"file '{o}'")
