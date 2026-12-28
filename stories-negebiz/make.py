@@ -1,7 +1,7 @@
 """Builds index.html for the two text stories (stories-negebiz, stories-kuat).
 
-Footage = the client's clip cropped above its burned-in caption (assets/top.mp4), over a blurred
-copy of the same crop (assets/blur.mp4) so the frame stays full of the real scene, not a colour panel.
+Footage = the client's clip cropped above its burned-in caption and scaled to fill the frame
+(assets/full.mp4): one picture, no colour panel, no blurred copy.
 The client's own caption is re-set on top, all at once, no box behind it (their requests:
 "фон қоймай", "басқа артық текст қоспа", "барлық сөзді бірден шығар", "көк қоса бер",
 "арттағы заттар көрінсін").
@@ -47,10 +47,6 @@ TPL = """<!doctype html>
       html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #000; }}
       #root {{ width: 100%; height: 100%; position: relative; overflow: hidden; }}
       #bg {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
-      #topWrap {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1276px; overflow: hidden;
-                 -webkit-mask-image: linear-gradient(180deg, #000 90%, transparent 100%);
-                 mask-image: linear-gradient(180deg, #000 90%, transparent 100%); }}
-      #top {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
 
       .txt {{ position: absolute; left: 70px; right: 70px; bottom: 280px; text-align: center; }}
       /* brand blue heading lifted off the footage by a white halo, as on story 3 */
@@ -65,10 +61,7 @@ TPL = """<!doctype html>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{dur}" data-width="1080" data-height="1920">
-      <video id="bg" class="clip" src="assets/blur.mp4" data-start="0" data-duration="{dur}" data-track-index="0" muted playsinline></video>
-      <div id="topWrap">
-        <video id="top" class="clip" src="assets/top.mp4" data-start="0" data-duration="{dur}" data-track-index="1" muted playsinline></video>
-      </div>
+      <video id="bg" class="clip" src="assets/full.mp4" data-start="0" data-duration="{dur}" data-track-index="0" muted playsinline></video>
       <div id="txt" class="txt clip" style="{style}" data-start="0" data-duration="{dur}" data-track-index="2">
         <div class="head">{head}</div>
         <div class="body">{body}</div>
