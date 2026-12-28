@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STORIES = {
     "stories-negebiz": dict(
         dur=22.3,
-        style="--hs:54px;--bs:46px;--top:1110px",
+        style="--hs:40px;--bs:36px",
         head="Неге көп кәсіпкерлер<br />бізді таңдайды",
         body=[
             "Біріншіден, өнімдер мемлекеттік стандарт талаптарына сәйкес өндіріледі.",
@@ -24,7 +24,7 @@ STORIES = {
     ),
     "stories-kuat": dict(
         dur=15.3,
-        style="--hs:42px;--bs:40px;--top:1070px",
+        style="--hs:36px;--bs:34px",
         head="Үшіншіден, өндіріс қуатымыз ірі көлемдегі тапсырыстарды орындауға мүмкіндік береді",
         body=[
             "Ал 100 данадан жоғары тапсырыстарға жеңілдік қарастырылған!",
@@ -47,20 +47,20 @@ TPL = """<!doctype html>
       html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #000; }}
       #root {{ width: 100%; height: 100%; position: relative; overflow: hidden; }}
       #bg {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
-      #topWrap {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1140px; overflow: hidden;
-                 -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
-                 mask-image: linear-gradient(180deg, #000 86%, transparent 100%); }}
+      #topWrap {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1276px; overflow: hidden;
+                 -webkit-mask-image: linear-gradient(180deg, #000 90%, transparent 100%);
+                 mask-image: linear-gradient(180deg, #000 90%, transparent 100%); }}
       #top {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
 
-      .txt {{ position: absolute; left: 70px; right: 70px; top: var(--top); text-align: center; }}
+      .txt {{ position: absolute; left: 70px; right: 70px; bottom: 280px; text-align: center; }}
       /* brand blue heading lifted off the footage by a white halo, as on story 3 */
       .head {{ font-family: "Montserrat", sans-serif; font-weight: 900; font-size: var(--hs); line-height: 1.12;
                text-transform: uppercase; color: #2a4a9e;
                text-shadow: 0 0 2px #fff, 0 0 6px #fff, 0 0 14px rgba(255,255,255,0.95), 0 0 30px rgba(255,255,255,0.8); }}
-      .body {{ margin-top: 26px; font-family: "Gotham", sans-serif; font-style: italic; font-weight: 500;
+      .body {{ margin-top: 18px; font-family: "Gotham", sans-serif; font-style: italic; font-weight: 500;
                font-size: var(--bs); line-height: 1.25; color: #fff;
                text-shadow: 0 2px 4px rgba(0,0,0,0.9), 0 0 16px rgba(0,0,0,0.7), 0 0 34px rgba(0,0,0,0.45); }}
-      .body p + p {{ margin-top: 22px; }}
+      .body p + p {{ margin-top: 14px; }}
     </style>
   </head>
   <body>
